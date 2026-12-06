@@ -349,6 +349,637 @@ textarea.wiz-input{min-height:98px;resize:vertical}
   .stats{gap:8px}
   .stat .num{font-size:18px}
 }
+
+/* ================= PULIDO VISUAL TIPO APP NATIVA ================= */
+*{-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:118px;
+}
+.wrap{padding:16px 15px 32px}
+nav.bottom{
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-top:1px solid rgba(139,92,246,.16);
+  box-shadow:0 -12px 32px rgba(91,33,182,.10);
+}
+nav.bottom .inner{gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{
+  min-height:56px;border-radius:16px;padding:7px 2px;
+  font-size:11px;letter-spacing:.1px;user-select:none;
+}
+nav.bottom button .e{font-size:21px;transition:transform .2s}
+nav.bottom button.active .e{transform:translateY(-1px) scale(1.08)}
+.hero-banner{
+  background:linear-gradient(135deg,#7c3aed 0%,#8b5cf6 48%,#a78bfa 100%);
+  border-radius:26px;padding:24px 20px 22px;
+  box-shadow:0 20px 44px rgba(124,58,237,.28), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.hero-banner .badge{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.card{
+  border-radius:22px;padding:18px 17px;
+  border:1px solid rgba(139,92,246,.14);
+  box-shadow:0 10px 28px rgba(91,33,182,.06), 0 2px 6px rgba(91,33,182,.03);
+}
+.stat{
+  border-radius:20px;padding:14px 8px;
+  border:1px solid rgba(139,92,246,.14);
+  box-shadow:0 8px 22px rgba(91,33,182,.06);
+}
+.check-item{
+  border-radius:18px;padding:14px 14px;
+  border:1px solid rgba(139,92,246,.15);
+  box-shadow:0 4px 12px rgba(91,33,182,.04);
+  user-select:none;
+}
+.check-item:active:not(.done){transform:scale(.985)}
+.check-item.done{
+  cursor:default;
+  background:linear-gradient(135deg,#ecfdf5,#f0fdf9);
+  border-color:#86efac;
+  box-shadow:0 4px 14px rgba(16,185,129,.09);
+}
+.check-item.done:hover{transform:none;border-color:#86efac;box-shadow:0 4px 14px rgba(16,185,129,.09)}
+.check-item.done .box{
+  background:linear-gradient(135deg,#10b981,#34d399);
+  box-shadow:0 4px 10px rgba(16,185,129,.28);
+}
+.check-item.done .txt{color:#4b5563}
+.check-item.done .txt .t{text-decoration:line-through;text-decoration-color:rgba(16,185,129,.55);opacity:.85}
+.drop{
+  width:36px;height:36px;
+  box-shadow:inset 0 2px 4px rgba(139,92,246,.12);
+}
+.drop:active:not(.on){transform:rotate(-45deg) scale(.92)}
+.drop.on{
+  cursor:default;
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);
+  border-color:transparent;
+  box-shadow:0 6px 16px rgba(139,92,246,.42);
+}
+.tank{height:130px;border-radius:20px;box-shadow:inset 0 2px 10px rgba(139,92,246,.08)}
+.wiz-btn,.g-btn,.link-btn{user-select:none}
+.wiz-btn:active{transform:scale(.98)}
+.fuente{border-radius:18px}
+footer{padding-bottom:14px}
+
+/* ================= SISTEMA DE RANGOS, ESCUDO, MISIONES Y SONIDO ================= */
+.sound-btn{
+  position:absolute;top:16px;right:16px;z-index:3;
+  width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
+  transition:.2s;
+}
+.sound-btn:active{transform:scale(.92)}
+
+/* Tarjeta de Rango */
+.rank-card{
+  position:relative;overflow:hidden;border-radius:24px;padding:18px;margin-bottom:16px;
+  color:#fff;box-shadow:0 16px 38px rgba(76,29,149,.22);animation:fadeUp .45s ease both;
+}
+.rank-card::after{
+  content:"";position:absolute;inset:-40% -20%;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 45%);
+  pointer-events:none;
+}
+.rank-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.rank-badge-ico{
+  width:60px;height:60px;border-radius:19px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:32px;
+  background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.42);
+  box-shadow:0 8px 20px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.5);
+  animation:floatRank 3.2s ease-in-out infinite;
+}
+@keyframes floatRank{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.rank-info{flex:1;min-width:0}
+.rank-kicker{font-size:10.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;opacity:.88}
+.rank-name{font-family:'Sora';font-size:21px;font-weight:800;line-height:1.15;margin:2px 0 4px}
+.rank-sub{font-size:12px;opacity:.92;font-weight:500}
+.rank-xp-pill{
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);
+  border-radius:14px;padding:7px 11px;text-align:right;flex:0 0 auto;
+}
+.rank-xp-pill b{display:block;font-family:'Sora';font-size:15px;line-height:1.1}
+.rank-xp-pill span{font-size:10px;opacity:.88;font-weight:700}
+.rank-bar-wrap{margin-top:14px;position:relative;z-index:1}
+.rank-bar{height:12px;border-radius:999px;background:rgba(0,0,0,.22);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.rank-bar i{
+  display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#fde68a,#fff,#fde68a);background-size:200%;
+  animation:shimmer 2.4s linear infinite;transition:width .7s cubic-bezier(.2,.8,.2,1);
+}
+.rank-foot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-top:7px;opacity:.94;font-weight:600}
+.shield-pill{
+  display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.38);padding:3px 10px;border-radius:999px;font-weight:700;font-size:11px;
+}
+
+/* Temas de cada rango */
+.rk-0{background:linear-gradient(135deg,#64748b,#475569)}
+.rk-1{background:linear-gradient(135deg,#92400e,#d97706,#b45309)}
+.rk-2{background:linear-gradient(135deg,#64748b,#94a3b8,#475569)}
+.rk-3{background:linear-gradient(135deg,#b45309,#f59e0b,#eab308)}
+.rk-4{background:linear-gradient(135deg,#047857,#10b981,#34d399)}
+.rk-5,.rk-6,.rk-7,.rk-8{background:linear-gradient(135deg,#0369a1,#06b6d4,#3b82f6,#6366f1)}
+.rk-9{background:linear-gradient(135deg,#4c1d95,#9333ea,#ec4899,#f59e0b);background-size:200% 200%;animation:legendGrad 5s ease infinite}
+@keyframes legendGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Alerta de Escudo de Racha */
+.shield-alert{
+  background:linear-gradient(135deg,#eff6ff,#dbeafe 60%,#e0e7ff);
+  border:2px solid #60a5fa;border-radius:22px;padding:16px;margin-bottom:16px;
+  box-shadow:0 12px 28px rgba(37,99,235,.18);animation:pulseAlert 2.2s ease-in-out infinite;
+}
+@keyframes pulseAlert{0%,100%{box-shadow:0 12px 28px rgba(37,99,235,.18)}50%{box-shadow:0 14px 34px rgba(37,99,235,.32)}}
+.shield-alert-head{display:flex;gap:12px;align-items:center}
+.shield-alert-ico{font-size:38px;animation:pop 1.6s ease-in-out infinite}
+.shield-alert h4{font-family:'Sora';font-size:15px;color:#1e3a8a;margin-bottom:3px}
+.shield-alert p{font-size:12.5px;color:#1e40af;line-height:1.45}
+.shield-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.shield-btn{
+  flex:1;min-width:170px;padding:11px 14px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-family:'Sora';
+  font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(37,99,235,.3);
+}
+.shield-skip{
+  padding:11px 14px;border:1px solid #bfdbfe;border-radius:14px;background:#fff;
+  color:#475569;font-family:'Outfit';font-size:12.5px;font-weight:700;cursor:pointer;
+}
+
+/* Misión Bonus Relámpago (3 horas) */
+.bonus-card{
+  position:relative;overflow:hidden;border-radius:22px;padding:16px;margin-bottom:16px;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7 55%,#fde68a);
+  border:2px solid #f59e0b;box-shadow:0 12px 28px rgba(245,158,11,.22);
+  animation:bonusIn .55s cubic-bezier(.2,1.3,.4,1) both;
+}
+@keyframes bonusIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.bonus-card.done{
+  background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#34d399;
+  box-shadow:0 8px 20px rgba(16,185,129,.14);
+}
+.bonus-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.bonus-tag{
+  display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.9px;padding:4px 10px;border-radius:999px;
+  background:#f59e0b;color:#fff;
+}
+.bonus-card.done .bonus-tag{background:#10b981}
+.bonus-timer{font-family:'Sora';font-size:12px;font-weight:800;color:#b45309;background:rgba(255,255,255,.72);padding:4px 10px;border-radius:999px}
+.bonus-body{display:flex;align-items:center;gap:12px}
+.bonus-emo{font-size:32px;flex:0 0 auto}
+.bonus-txt b{font-family:'Sora';font-size:15px;color:#78350f;display:block}
+.bonus-txt span{font-size:12.5px;color:#92400e;line-height:1.45;display:block;margin-top:2px}
+.bonus-card.done .bonus-txt b{color:#065f46}
+.bonus-card.done .bonus-txt span{color:#047857}
+.bonus-go{
+  width:100%;margin-top:12px;padding:12px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-family:'Sora';
+  font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(234,88,12,.28);
+}
+
+/* Candado horario en tareas y horas en gotas de agua */
+.check-item.locked{opacity:.68;background:#f5f3ff;border-style:dashed;border-color:#d8ccf2;cursor:not-allowed}
+.check-item.locked:hover{transform:none;box-shadow:none;border-color:#d8ccf2;background:#f5f3ff}
+.lock-pill{
+  display:inline-block;font-size:10.5px;font-weight:700;color:#6d28d9;
+  background:#ede9fe;border-radius:999px;padding:2px 9px;margin-left:6px;
+}
+.cups-grid{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px 0 12px}
+.cup-slot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:44px}
+.cup-time{font-size:10.5px;font-weight:700;color:var(--muted)}
+.cup-slot.ready .cup-time{color:#7c3aed}
+.cup-slot.done .cup-time{color:#10b981}
+.drop.locked{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+.drop.locked:hover{transform:rotate(-45deg)}
+
+/* Toast flotante */
+.g30-toast{
+  position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(16px);
+  background:rgba(30,27,75,.94);color:#fff;padding:11px 18px;border-radius:999px;
+  font-size:13px;font-weight:600;z-index:2000;box-shadow:0 12px 28px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;
+}
+.g30-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Modal épico de Subida de Rango */
+.rankup-modal{
+  position:fixed;inset:0;z-index:3000;background:rgba(15,10,36,.72);
+  backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;
+  padding:20px;animation:fadeIn .3s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.rankup-box{
+  width:100%;max-width:360px;border-radius:28px;padding:28px 22px;text-align:center;color:#fff;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);animation:donePop .5s cubic-bezier(.2,1.4,.4,1) both;
+  border:2px solid rgba(255,255,255,.35);
+}
+.rankup-box .big-ico{font-size:66px;display:block;margin-bottom:10px;animation:floatRank 2s ease-in-out infinite}
+.rankup-box h2{font-family:'Sora';font-size:24px;margin-bottom:6px}
+.rankup-box p{font-size:13.5px;opacity:.94;line-height:1.5;margin-bottom:18px}
+.rankup-btn{
+  width:100%;padding:14px;border:none;border-radius:16px;background:#fff;color:#4c1d95;
+  font-family:'Sora';font-weight:800;font-size:15px;cursor:pointer;
+}
+
+/* ================= NAV 7 BOTONES + CONSEJO DEL DÍA + RACHA 5 TAREAS ================= */
+nav.bottom .inner{gap:2px;padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{min-height:54px;padding:6px 2px;font-size:10px;border-radius:14px}
+nav.bottom button .e{font-size:19px}
+
+.streak-progress{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;
+  border-radius:16px;padding:11px 14px;margin-bottom:14px;font-size:12.5px;color:#92400e;font-weight:600;
+}
+.streak-progress.active{
+  background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;color:#065f46;
+}
+.streak-progress b{font-family:'Sora';font-size:13px}
+
+.advice-hero{
+  position:relative;overflow:hidden;border-radius:28px;padding:28px 22px 24px;margin-bottom:16px;
+  background:linear-gradient(145deg,#4c1d95 0%,#7c3aed 48%,#ec4899 100%);
+  color:#fff;box-shadow:0 22px 50px rgba(109,40,217,.32);
+  animation:fadeUp .5s ease both;
+}
+.advice-hero::before{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  top:-80px;right:-60px;animation:floaty 6s ease-in-out infinite;
+}
+.advice-hero::after{
+  content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(253,230,138,.20),transparent 70%);
+  bottom:-60px;left:-40px;animation:floaty 5s ease-in-out infinite reverse;
+}
+.advice-illu{
+  width:116px;height:116px;margin:0 auto 16px;position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.advice-illu svg{width:100%;height:100%;filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+.advice-float{animation:floatRank 3.4s ease-in-out infinite}
+.advice-spin{transform-origin:60px 60px;animation:spin 18s linear infinite}
+.advice-pulse{transform-origin:60px 60px;animation:pulse 2.2s ease-in-out infinite}
+.advice-num{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);
+  padding:5px 14px;border-radius:999px;margin-bottom:14px;position:relative;z-index:1;
+}
+.advice-quote{
+  font-family:'Sora';font-size:19px;font-weight:700;line-height:1.5;
+  text-align:center;position:relative;z-index:1;margin-bottom:18px;
+  text-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+.advice-sub{
+  text-align:center;font-size:13px;opacity:.92;line-height:1.55;margin-bottom:20px;position:relative;z-index:1;
+}
+.advice-btn{
+  position:relative;z-index:1;width:100%;padding:15px;border:none;border-radius:16px;
+  background:#fff;color:#5b21b6;font-family:'Sora';font-size:15px;font-weight:800;
+  cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:.2s;
+}
+.advice-btn:hover{transform:translateY(-2px)}
+.advice-btn:active{transform:scale(.98)}
+.advice-btn.read{
+  background:rgba(16,185,129,.25);color:#fff;border:1.5px solid rgba(167,243,208,.75);
+  box-shadow:none;cursor:default;transform:none;
+}
+
+/* ================= MEJORAS PROFESIONALES V2 ================= */
+nav.bottom .inner{gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{min-height:56px;padding:7px 4px;font-size:11.5px;border-radius:16px}
+nav.bottom button .e{font-size:21px}
+
+/* Segmented Control para Rutinas (Facial / Postura / Fuerza) */
+.seg-tabs{
+  display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:18px;
+  border:1px solid var(--line);margin:4px 0 18px;position:sticky;top:10px;z-index:20;
+  backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(139,92,246,.08);
+}
+.seg-tabs button{
+  flex:1;padding:10px 8px;border:none;border-radius:14px;background:transparent;
+  color:var(--ink2);font-family:'Sora';font-size:12.5px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.seg-tabs button.active{
+  background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;
+  box-shadow:0 6px 14px rgba(139,92,246,.28);
+}
+
+/* Calendario 30 días */
+.cal-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+@media(max-width:460px){.cal-grid{grid-template-columns:repeat(6,1fr)}}
+.cal-cell{
+  aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Sora';font-size:11px;font-weight:700;background:#f3effb;color:var(--muted);
+  border:1px solid var(--line);transition:.2s;
+}
+.cal-cell.full{background:linear-gradient(135deg,#10b981,#34d399);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(16,185,129,.22)}
+.cal-cell.streak{background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:#fff;border-color:transparent}
+.cal-cell.shield{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:#fff;border-color:transparent}
+.cal-cell.part{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+.cal-cell.today{outline:2.5px solid #f59e0b;outline-offset:1px}
+.cal-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);justify-content:center;margin-top:6px}
+.cal-leg span{display:inline-flex;align-items:center;gap:4px}
+.cal-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Bienestar: Ánimo y Sueño */
+.mood-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px}
+.mood-btn{
+  padding:10px 4px;border-radius:15px;border:1.5px solid var(--line);background:var(--soft2);
+  cursor:pointer;text-align:center;font-family:'Outfit';font-size:11.5px;font-weight:700;color:var(--ink2);transition:.2s;
+}
+.mood-btn span{display:block;font-size:22px;margin-bottom:3px}
+.mood-btn.sel{border-color:var(--violet);background:#f3ecff;color:#5b21b6;box-shadow:0 6px 14px rgba(139,92,246,.16)}
+.sleep-row{display:flex;gap:7px;flex-wrap:wrap}
+.sleep-btn{
+  flex:1;min-width:68px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--soft2);font-family:'Sora';font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;transition:.2s;
+}
+.sleep-btn.sel{border-color:#0ea5e9;background:#e0f2fe;color:#0369a1}
+
+/* Temporizador integrado */
+.timer-widget{
+  background:linear-gradient(135deg,#1e1b4b,#312e81);color:#fff;border-radius:22px;
+  padding:16px 18px;margin-bottom:16px;box-shadow:0 14px 32px rgba(49,46,129,.26);
+}
+.timer-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer-disp{font-family:'Sora';font-size:32px;font-weight:800;letter-spacing:1px}
+.timer-lbl{font-size:11.5px;opacity:.82}
+.timer-ctrls{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.timer-ctrls button{
+  padding:8px 13px;border-radius:12px;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.14);color:#fff;font-family:'Sora';font-size:12px;font-weight:700;cursor:pointer;
+}
+.timer-ctrls button.primary{background:#34d399;color:#064e3b;border-color:transparent}
+.quick-timer{
+  display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:7px 12px;border-radius:11px;
+  border:1px solid #c4b5fd;background:#f5f3ff;color:#6d28d9;font-family:'Sora';font-size:11.5px;font-weight:700;cursor:pointer;
+}
+
+/* Comparador Antes / Después */
+.ba-wrap{
+  position:relative;width:100%;max-width:360px;height:260px;margin:14px auto;border-radius:20px;
+  overflow:hidden;border:2px solid var(--line);background:#f3effb;user-select:none;
+}
+.ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 50%)}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 10px rgba(0,0,0,.4);pointer-events:none}
+.ba-knob{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;
+  border-radius:50%;background:#fff;color:#6d28d9;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.28);pointer-events:none;
+}
+.ba-range{width:100%;max-width:360px;display:block;margin:0 auto 10px;accent-color:var(--violet)}
+.ba-uploads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ba-up{
+  display:block;text-align:center;padding:10px 8px;border-radius:14px;border:1.5px dashed #c4b5fd;
+  background:var(--soft2);color:#5b21b6;font-size:12px;font-weight:700;cursor:pointer;
+}
+.ba-up input{display:none}
+.ba-badge{position:absolute;top:10px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:700}
+.ba-badge.l{left:10px}.ba-badge.r{right:10px}
+
+/* Aviso dermatológico */
+.derm-warn{
+  background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1px solid #fecdd3;border-radius:18px;
+  padding:14px 15px;margin-bottom:16px;font-size:13px;color:#9f1239;line-height:1.55;
+}
+
+/* Respaldo JSON */
+.backup-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.backup-btn{
+  flex:1;min-width:140px;padding:12px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--soft2);color:var(--ink);font-family:'Sora';font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;
+}
+
+/* ================= CALENDARIO POR MESES, RESPIRACIÓN 4-4-4 Y EVOLUCIÓN 365 DÍAS ================= */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cal-nav-btn{
+  width:36px;height:36px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft2);
+  color:var(--ink);font-family:'Sora';font-size:15px;font-weight:800;cursor:pointer;transition:.2s;
+  display:flex;align-items:center;justify-content:center;
+}
+.cal-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.cal-nav-title{font-family:'Sora';font-size:14.5px;font-weight:800;color:var(--ink);text-align:center}
+.cal-grid-7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.cal-cell{
+  aspect-ratio:1;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Sora';font-size:11.5px;font-weight:700;background:#f3effb;color:var(--ink2);
+  border:1px solid var(--line);transition:.2s;cursor:pointer;position:relative;
+}
+.cal-cell:active{transform:scale(.93)}
+.cal-cell.future{opacity:.42;cursor:default;background:#f8fafc;color:var(--muted)}
+.cal-cell.full{background:linear-gradient(135deg,#10b981,#34d399);color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(16,185,129,.22)}
+.cal-cell.streak{background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:#fff;border-color:transparent}
+.cal-cell.shield{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:#fff;border-color:transparent}
+.cal-cell.part{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
+.cal-cell.today{outline:2.5px solid #f59e0b;outline-offset:1px}
+.cal-cell .mini-m{font-size:9px;line-height:1;margin-top:1px}
+
+/* Evolución Anual 365 días */
+.year-card{
+  background:linear-gradient(145deg,#ffffff,#f5f0ff);border:1.5px solid #ddd6fe;
+  position:relative;overflow:hidden;
+}
+.year-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.year-head h3{margin:0;font-size:16px}
+.year-pill{
+  font-family:'Sora';font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+}
+.year-track{
+  height:18px;border-radius:999px;background:#ede9fe;border:1px solid #ddd6fe;
+  overflow:hidden;position:relative;box-shadow:inset 0 2px 5px rgba(109,40,217,.1);
+}
+.year-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899,#f59e0b,#10b981);
+  background-size:220% 100%;animation:shimmer 3s linear infinite;transition:width .8s ease;
+}
+.year-milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.ym-box{
+  background:var(--soft2);border:1px solid var(--line);border-radius:13px;padding:8px 4px;text-align:center;
+}
+.ym-box.hit{background:#ecfdf5;border-color:#6ee7b7}
+.ym-box b{display:block;font-family:'Sora';font-size:12.5px;color:var(--ink)}
+.ym-box.hit b{color:#047857}
+.ym-box span{font-size:10px;color:var(--muted);font-weight:600}
+
+/* Respiración Guiada 4-4-4 */
+.breath-btn{
+  width:100%;margin-top:12px;padding:12px;border:none;border-radius:15px;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-family:'Sora';
+  font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(14,165,233,.25);
+}
+.mood-support{
+  margin-top:10px;padding:10px 12px;border-radius:13px;background:#fef3c7;border:1px solid #fde68a;
+  color:#92400e;font-size:12.5px;font-weight:600;line-height:1.45;
+}
+.breath-circle{
+  width:140px;height:140px;margin:16px auto;border-radius:50%;
+  background:radial-gradient(circle,#a5f3fc,#38bdf8,#6366f1);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora';font-weight:800;font-size:16px;
+  box-shadow:0 0 36px rgba(56,189,248,.55);transition:transform 3.8s ease-in-out;
+}
+.breath-circle.expand{transform:scale(1.26)}
+.breath-circle.shrink{transform:scale(0.86)}
+
+/* ================= STATS SUPERIORES PREMIUM Y TOAST XP CON CONFETI ================= */
+.stats{gap:11px;margin-bottom:16px}
+.stat{
+  position:relative;overflow:hidden;border-radius:22px;padding:15px 10px 13px;
+  text-align:center;transition:.25s;
+}
+.stat::before{
+  content:"";position:absolute;top:-28px;right:-28px;width:74px;height:74px;border-radius:50%;
+  opacity:.35;pointer-events:none;
+}
+.stat.flame{
+  background:linear-gradient(155deg,#fffbeb,#fef3c7 65%,#fde68a);
+  border:1.5px solid #fcd34d;box-shadow:0 10px 24px rgba(245,158,11,.16);
+}
+.stat.flame::before{background:radial-gradient(circle,#f59e0b,transparent 70%)}
+.stat.flame.lit{
+  background:linear-gradient(155deg,#fff7ed,#ffedd5 60%,#fed7aa);
+  border-color:#fb923c;box-shadow:0 12px 28px rgba(249,115,22,.22);
+}
+.stat.tasks{
+  background:linear-gradient(155deg,#eff6ff,#dbeafe 68%,#e0e7ff);
+  border:1.5px solid #93c5fd;box-shadow:0 10px 24px rgba(37,99,235,.13);
+}
+.stat.tasks::before{background:radial-gradient(circle,#3b82f6,transparent 70%)}
+.stat.goal{
+  background:linear-gradient(155deg,#ecfdf5,#d1fae5 68%,#cffafe);
+  border:1.5px solid #6ee7b7;box-shadow:0 10px 24px rgba(16,185,129,.14);
+}
+.stat.goal::before{background:radial-gradient(circle,#10b981,transparent 70%)}
+.stat .tile{
+  width:42px;height:42px;margin:0 auto 8px;border-radius:15px;font-size:20px;
+  box-shadow:0 6px 14px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.8);
+}
+.stat.flame .tile{background:linear-gradient(135deg,#fde68a,#fbbf24)}
+.stat.tasks .tile{background:linear-gradient(135deg,#bfdbfe,#60a5fa)}
+.stat.goal .tile{background:linear-gradient(135deg,#a7f3d0,#34d399)}
+.stat .num{font-family:'Sora';font-size:21px;font-weight:800;line-height:1.1}
+.stat .lbl{font-size:11px;font-weight:700;margin-top:4px;opacity:.85}
+.stat-mini-bar{
+  height:5px;border-radius:999px;background:rgba(255,255,255,.65);
+  margin:8px 6px 0;overflow:hidden;
+}
+.stat-mini-bar i{display:block;height:100%;border-radius:999px;transition:width .6s ease}
+.stat.tasks .stat-mini-bar i{background:linear-gradient(90deg,#3b82f6,#6366f1)}
+.stat.goal .stat-mini-bar i{background:linear-gradient(90deg,#10b981,#06b6d4)}
+.stat.flame .stat-mini-bar i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+
+/* Toast XP bonito con brillo + partículas */
+.g30-toast{
+  position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px) scale(.92);
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#4c1d95,#7c3aed 55%,#ec4899);
+  color:#fff;padding:11px 18px 11px 13px;border-radius:20px;
+  border:1.5px solid rgba(255,255,255,.42);
+  box-shadow:0 16px 38px rgba(109,40,217,.42), 0 0 24px rgba(236,72,153,.28);
+  font-family:'Sora';font-size:13px;font-weight:700;z-index:2500;
+  opacity:0;pointer-events:none;transition:all .32s cubic-bezier(.2,1.35,.4,1);
+  max-width:92vw;
+}
+.g30-toast.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+.toast-ico{
+  width:34px;height:34px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,#fde68a,#f59e0b);
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 4px 12px rgba(245,158,11,.45);
+}
+.toast-txt{display:flex;flex-direction:column;text-align:left;line-height:1.25}
+.toast-xp{font-size:13.5px;font-weight:800;color:#fde68a}
+.toast-sub{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.95)}
+.toast-spark{
+  position:fixed;z-index:2499;pointer-events:none;font-size:18px;
+  animation:sparkBurst .95s cubic-bezier(.15,.85,.3,1) forwards;
+}
+@keyframes sparkBurst{
+  0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0deg)}
+  100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.25) rotate(var(--rot))}
+}
+
+/* ================= TABLA DE POSICIONES (PODIO + LISTA) ================= */
+.lb-entry-btn{
+  width:100%;margin-bottom:16px;padding:13px 16px;border-radius:18px;border:1.5px solid #fde68a;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7 60%,#fde68a);
+  color:#78350f;font-family:'Sora';font-size:13.5px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 10px 24px rgba(245,158,11,.16);transition:.2s;
+}
+.lb-entry-btn:active{transform:scale(.985)}
+.podium{
+  display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:10px;align-items:end;
+  margin:14px 0 20px;padding:16px 10px 0;border-radius:26px;
+  background:linear-gradient(160deg,#2e1065,#4c1d95 55%,#7c3aed);
+  box-shadow:0 20px 44px rgba(76,29,149,.28);overflow:hidden;position:relative;
+}
+.podium::before{
+  content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 15%,rgba(253,230,138,.22),transparent 55%);
+  pointer-events:none;
+}
+.pod-col{text-align:center;color:#fff;position:relative;z-index:1;cursor:pointer}
+.pod-avatar-wrap{position:relative;display:inline-block;margin-bottom:6px}
+.pod-crown{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:20px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.pod-av{
+  width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;
+  background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;font-family:'Sora';font-weight:800;font-size:20px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 8px 18px rgba(0,0,0,.28);
+}
+.pod-col.p1 .pod-av{width:66px;height:66px;border-color:#fde047;box-shadow:0 0 22px rgba(250,204,21,.55)}
+.pod-col.p2 .pod-av{border-color:#e2e8f0}
+.pod-col.p3 .pod-av{border-color:#fdba74}
+.pod-name{font-family:'Sora';font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:95px;margin:0 auto}
+.pod-xp{font-size:11px;color:#fde68a;font-weight:700;margin:2px 0 8px}
+.pod-step{
+  border-radius:14px 14px 0 0;padding:10px 4px 12px;font-family:'Sora';font-weight:800;font-size:16px;
+}
+.pod-col.p1 .pod-step{height:92px;background:linear-gradient(180deg,#f59e0b,#d97706)}
+.pod-col.p2 .pod-step{height:70px;background:linear-gradient(180deg,#94a3b8,#64748b)}
+.pod-col.p3 .pod-step{height:58px;background:linear-gradient(180deg,#ea580c,#9a3412)}
+
+.lb-row{
+  display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);
+  border-radius:18px;padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:.2s;
+  box-shadow:0 6px 16px rgba(139,92,246,.06);
+}
+.lb-row:hover{transform:translateY(-2px);border-color:var(--violet2)}
+.lb-row.me{border-color:#8b5cf6;background:linear-gradient(135deg,#faf5ff,#f3e8ff)}
+.lb-pos{font-family:'Sora';font-size:14px;font-weight:800;color:var(--muted);width:26px;text-align:center}
+.lb-av{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--violet),#ec4899);color:#fff;display:flex;
+  align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:16px;
+}
+.lb-info{flex:1;min-width:0}
+.lb-info b{display:block;font-family:'Sora';font-size:13.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-info span{font-size:11.5px;color:var(--muted);font-weight:600}
+.lb-pts{font-family:'Sora';font-size:13.5px;font-weight:800;color:#6d28d9;white-space:nowrap}
+
+/* ================= NAV 6 BOTONES + PULIDO RANKING ================= */
+nav.bottom .inner{gap:3px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{min-height:54px;padding:6px 2px;font-size:10.5px;border-radius:15px}
+nav.bottom button .e{font-size:20px}
+.my-rank-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1.5px solid #c4b5fd;
+  border-radius:18px;padding:13px 16px;margin-bottom:14px;
+  box-shadow:0 8px 20px rgba(139,92,246,.10);
+}
+.my-rank-banner b{font-family:'Sora';font-size:14px;color:#4c1d95;display:block}
+.my-rank-banner span{font-size:12px;color:#6d28d9;font-weight:600}
+.my-rank-pos{
+  font-family:'Sora';font-size:18px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);padding:7px 14px;border-radius:14px;
+  box-shadow:0 6px 14px rgba(124,58,237,.28);
+}
 </style>
 </head>
 <body>
@@ -358,11 +989,11 @@ textarea.wiz-input{min-height:98px;resize:vertical}
 <nav class="bottom">
   <div class="inner" id="nav">
     <button data-view="hoy" class="active"><span class="e">🏠</span>Hoy</button>
-    <button data-view="facial"><span class="e">🧴</span>Facial</button>
-    <button data-view="postura"><span class="e">🧍</span>Postura</button>
-    <button data-view="fuerza"><span class="e">💪</span>Fuerza</button>
+    <button data-view="rutinas"><span class="e">⚡</span>Rutinas</button>
     <button data-view="habitos"><span class="e">🥗</span>Hábitos</button>
-    <button data-view="fuentes"><span class="e">🔬</span>Fuentes</button>
+    <button data-view="ranking"><span class="e">🏆</span>Ranking</button>
+    <button data-view="consejo"><span class="e">💡</span>Consejo</button>
+    <button data-view="mas"><span class="e">🔬</span>Más</button>
   </div>
 </nav>
 
@@ -394,9 +1025,9 @@ const FACIAL = [
     why:"Ensayos clínicos muestran +8.3% largo, +10.1% grosor y +14.1% volumen en 12 semanas.",
     nota:"NUNCA apliques Minoxidil cerca de ojos ni pestañas." },
   { icon:"💪", mom:"DÍA", zona:"Mandíbula, Labios y Cara Chupada", hora:"Todo el día + Comidas", dur:"Hábito diario",
-    pasos:["Mewing (lengua pegada al paladar, respirar por nariz) + Chin Tucks.","Masticar por ambos lados.","Subir de 50 kg a 55-56 kg magros.","Bálsamo labial SPF AM / vaselina PM."],
+    pasos:["Mewing (lengua pegada al paladar, respirar por nariz) + Chin Tucks.","Masticar por ambos lados.","Mantener una nutrición limpia y suficiente según tu meta física.","Bálsamo labial SPF AM / vaselina PM."],
     why:"Alinea cuello-mandíbula, rellena mejillas hundidas (suaviza barbilla en triángulo) y evita labios partidos.",
-    nota:"Sin subir 4-5 kg limpios la cara seguirá viéndose chupada." }
+    nota:"El equilibrio nutricional y la buena hidratación evitan un rostro cansado o deshidratado." }
 ];
 
 const POSTURA = [
@@ -490,32 +1121,36 @@ const FUERZA = [
     ]}
 ];
 
-const HABITOS = [
-  { icon:"💧", pilar:"1. Agua Diaria", dato:"2,100 a 2,400 ml/día (50 kg + clima de Milagro)",
-    hacer:"Toma 350 ml al despertar, 500 ml media mañana, 400 ml almuerzo, 500 ml entreno y 400 ml tarde/noche. Sube de 1.5 L a 2.4 L en 2 semanas.",
-    evitar:"Pasar todo el día sin tomar agua y querer tomar 1 litro de golpe en la noche.",
-    impacto:"Menos ojeras, nariz menos hinchada, piel más limpia y mejor rendimiento." },
-  { icon:"😴", pilar:"2. Sueño Reparador", dato:"7.5 a 8.5 horas (antes dormías ~5 h)",
-    hacer:"Acuéstate a una hora fija (ej. 22:00 - 06:00). Deja el celular lejos 30 min antes y duerme boca arriba.",
-    evitar:"Dormir 5 horas y dormir aplastando un lado de la cara contra la almohada.",
-    impacto:"Es el cambio #1 para quitar ojeras, regenerar piel y liberar hormona de crecimiento." },
-  { icon:"🍗", pilar:"3. Alimentación (50 kg)", dato:"2,400 - 2,500 kcal y 90 - 110 g proteína/día",
-    hacer:"Come 4 veces al día: 3-4 huevos en desayuno, pollo/atún/carne/lentejas en almuerzo y cena, más arroz, avena, guineo y maní.",
-    evitar:"Saltarse comidas o entrenar fuerte sin comer suficiente proteína y carbohidratos.",
-    impacto:"Rellena la 'cara chupada' y permite construir hombros, espalda y antebrazos." },
-  { icon:"💇", pilar:"4. Cabello Sano", dato:"Lavar 3 veces por semana (ej. L-X-V)",
-    hacer:"Usa champú suave sin sulfatos, acondicionador solo en puntas, agua tibia o fría y seca presionando suave con toalla.",
-    evitar:"Lavar con champú todos los días, usar agua caliente o frotar fuerte con la toalla.",
-    impacto:"Cabello con más brillo, menos frizz y menos caída por quiebre." },
-  { icon:"📅", pilar:"5. Frecuencia de Entreno", dato:"5 días (Lunes a Viernes) + Sáb/Dom descanso",
-    hacer:"Entrena fuerte 45-50 min L-V y usa Sábado/Domingo para caminar 25 min, estirar postura y comer bien.",
-    evitar:"Entrenar 6-7 días seguidos durmiendo poco; sobreentrena y frena el crecimiento.",
-    impacto:"Recuperación total para progresar en repeticiones y peso cada semana." },
-  { icon:"📸", pilar:"6. Paciencia Realista", dato:"Cara/hinchazón: 2-4 sem · Músculo: 4-12 sem",
-    hacer:"Tómate 1 foto frontal y 1 de perfil con la misma luz el Día 1 y el Día 30 para medir cambios reales.",
-    evitar:"Compararte cada día en el espejo buscando cambios instantáneos en 3 días.",
-    impacto:"Constancia diaria = cambio visible en rostro, postura y tren superior al mes." }
-];
+function getHabitos(){
+  const pl=plan();
+  const w=pl?pl.w:65, ml=pl?pl.ml:2250, kcal=pl?pl.kcal:2200, p1=pl?pl.protMin:100, p2=pl?pl.protMax:130;
+  return [
+    { icon:"💧", pilar:"1. Agua Diaria", dato:`~${ml} ml/día calculados para tu peso (${w} kg)`,
+      hacer:"Toma un vaso al despertar y reparte el resto durante mañana, tarde y entrenamiento.",
+      evitar:"Pasar todo el día sin tomar agua y querer tomar 1 litro de golpe en la noche.",
+      impacto:"Menos ojeras, rostro menos inflamado, piel más limpia y mejor rendimiento." },
+    { icon:"😴", pilar:"2. Sueño Reparador", dato:"7.5 a 8.5 horas cada noche",
+      hacer:"Acuéstate a una hora fija. Deja el celular lejos 30 min antes y procura dormir boca arriba.",
+      evitar:"Dormir pocas horas o aplastar siempre el mismo lado de la cara contra la almohada.",
+      impacto:"Es el cambio #1 para reducir ojeras, regenerar la piel y recuperar energía mental." },
+    { icon:"🍗", pilar:`3. Alimentación (${w} kg)`, dato:`~${kcal} kcal y ${p1}–${p2} g de proteína/día`,
+      hacer:"Prioriza proteína real (huevos, pollo, pescado, carne, legumbres) + carbohidratos limpios y frutas.",
+      evitar:"Saltarse comidas principales o abusar de ultraprocesados y azúcar antes de dormir.",
+      impacto:"Mejora tu composición corporal, energía diaria y aspecto saludable del rostro." },
+    { icon:"💇", pilar:"4. Cabello Sano", dato:"Lavar 3 veces por semana (ej. L-X-V)",
+      hacer:"Usa champú suave, acondicionador solo en puntas, agua tibia o fría y seca presionando suave.",
+      evitar:"Lavar con champú agresivo todos los días, usar agua muy caliente o frotar fuerte.",
+      impacto:"Cabello con más brillo, menos frizz y menor caída por quiebre." },
+    { icon:"📅", pilar:"5. Frecuencia de Entreno", dato:"5 días activos (L–V) + Sáb/Dom descanso",
+      hacer:"Entrena con técnica 40–50 min L–V y usa el fin de semana para caminar, estirar y descansar.",
+      evitar:"Entrenar sin descanso durmiendo poco; fatiga el sistema nervioso y frena tu avance.",
+      impacto:"Recuperación real para progresar en fuerza, postura y bienestar." },
+    { icon:"📸", pilar:"6. Paciencia Realista", dato:"Rostro/hinchazón: 2–4 sem · Músculo: 4–12 sem",
+      hacer:"Usa el comparador privado Antes/Después en la pestaña Hoy para medir cambios reales cada 15 días.",
+      evitar:"Obsesionarte cada mañana frente al espejo buscando resultados mágicos en 3 días.",
+      impacto:"Constancia diaria = cambio visible en rostro, postura, cuerpo y tranquilidad." }
+  ];
+}
 
 const FUENTES = [
   { t:"Péptidos en Pestañas (Ensayo Clínico)", u:"https://pubmed.ncbi.nlm.nih.gov/38572527/" },
@@ -577,37 +1212,408 @@ const GOAL_META={
 };
 function plan(){
   const p=profile(); if(!p) return null;
-  const ml=Math.round((Number(p.weight)||60)*36+250);
+  const w=Number(p.weight)||65;
+  const h=Number(p.height)||170;
+  const a=Number(p.age)||24;
+  const ml=Math.round(w*35+200);
   const cups=Math.max(6,Math.min(10,Math.round(ml/350)));
+  const bmr=Math.round(10*w + 6.25*h - 5*a + (p.gender==="mujer"?-161:5));
+  const maint=Math.round(bmr*1.45);
+  const kcal=p.goal==="volumen"?maint+300:(p.goal==="define"?Math.max(1400,maint-300):maint);
+  const protMin=Math.round(w*1.6), protMax=Math.round(w*2.0);
   const level=GOAL_META[p.goal]||GOAL_META.salud;
-  return {p,ml,cups,level};
+  return {p,w,ml,cups,kcal,protMin,protMax,level};
 }
 function waterGoal(){ const pl=plan(); return pl?pl.cups:7; }
 
+/* ================= EFECTOS DE SONIDO (Web Audio API) ================= */
+let _audioCtx=null;
+function soundOn(){ return store.get("g30_sound",true); }
+function toggleSound(){ store.set("g30_sound",!soundOn()); }
+function audioCtx(){
+  if(!_audioCtx){ const AC=window.AudioContext||window.webkitAudioContext; if(AC) _audioCtx=new AC(); }
+  if(_audioCtx&&_audioCtx.state==="suspended") _audioCtx.resume().catch(()=>{});
+  return _audioCtx;
+}
+function tone(freq,dur,type="sine",vol=0.09,delay=0){
+  if(!soundOn()) return;
+  const ctx=audioCtx(); if(!ctx) return;
+  const t=ctx.currentTime+delay;
+  const o=ctx.createOscillator(); const g=ctx.createGain();
+  o.type=type; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+dur+0.02);
+}
+const SFX={
+  check(){ tone(587.33,0.09,"triangle",0.1); tone(880,0.14,"sine",0.09,0.06); },
+  drop(){ tone(440,0.07,"sine",0.08); tone(660,0.12,"sine",0.09,0.05); },
+  blocked(){ tone(220,0.10,"triangle",0.07); tone(180,0.14,"triangle",0.07,0.09); },
+  block(){ tone(523.25,0.10,"triangle",0.1); tone(659.25,0.10,"triangle",0.1,0.08); tone(783.99,0.18,"sine",0.11,0.16); },
+  bonus(){ tone(587.33,0.09,"triangle",0.1); tone(739.99,0.09,"triangle",0.1,0.07); tone(880,0.12,"triangle",0.11,0.14); tone(1174.66,0.24,"sine",0.12,0.21); },
+  shield(){ tone(440,0.1,"sine",0.1); tone(554.37,0.1,"sine",0.1,0.08); tone(880,0.26,"triangle",0.12,0.16); },
+  rankUp(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.22,"triangle",0.12,i*0.09)); }
+};
+
+function spawnToastSparks(emojiList){
+  const ems=emojiList||["✨","🎉","⭐","💫","🔥","💎"];
+  const baseX=window.innerWidth/2;
+  const baseY=window.innerHeight-104;
+  for(let i=0;i<10;i++){
+    const s=document.createElement("span");
+    s.className="toast-spark";
+    s.textContent=ems[Math.floor(Math.random()*ems.length)];
+    const angle=(-Math.PI) + Math.random()*Math.PI;
+    const dist=48 + Math.random()*75;
+    s.style.left=(baseX + (Math.random()*110-55))+"px";
+    s.style.top=baseY+"px";
+    s.style.setProperty("--tx", Math.round(Math.cos(angle)*dist)+"px");
+    s.style.setProperty("--ty", Math.round(Math.sin(angle)*dist - 15)+"px");
+    s.style.setProperty("--rot", Math.round(Math.random()*240-120)+"deg");
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),980);
+  }
+}
+function showToast(msg, xpPts=0, ico="✨"){
+  let el=document.getElementById("g30Toast");
+  if(!el){ el=document.createElement("div"); el.id="g30Toast"; el.className="g30-toast"; document.body.appendChild(el); }
+  if(xpPts>0){
+    el.innerHTML=`<span class="toast-ico">${ico}</span><span class="toast-txt"><span class="toast-xp">+${xpPts} XP ganados</span><span class="toast-sub">${msg}</span></span>`;
+    spawnToastSparks(["✨","🎉","⭐","💫","🌟","💧"]);
+  }else{
+    el.innerHTML=`<span class="toast-ico">${ico}</span><span class="toast-txt"><span class="toast-sub">${msg}</span></span>`;
+  }
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2700);
+}
+
+/* ================= RANGOS Y EXPERIENCIA (XP) ================= */
+const RANKS=[
+  {name:"Aprendiz",ico:"🌱",min:0,desc:"Primeros pasos hacia tu cambio"},
+  {name:"Bronce",ico:"🥉",min:650,desc:"2 días de arranque firme"},
+  {name:"Plata",ico:"🥈",min:1750,desc:"5 días de disciplina constante"},
+  {name:"Oro",ico:"🥇",min:2900,desc:"8 días construyendo hábitos reales"},
+  {name:"Esmeralda",ico:"💚",min:5200,desc:"2 semanas imparables de enfoque"},
+  {name:"Diamante I",ico:"💎",min:11500,desc:"1 mes completo · Nivel élite"},
+  {name:"Diamante II",ico:"💠",min:17500,desc:"Constancia superior"},
+  {name:"Diamante III",ico:"🔷",min:23500,desc:"Dominio total de tu rutina"},
+  {name:"Diamante IV",ico:"👑",min:29500,desc:"A un paso de la leyenda"},
+  {name:"Leyenda",ico:"🔱",min:36000,desc:"3 meses reales · Cambio consolidado"}
+];
+function getXP(){ return store.get("g30_xp",0); }
+function getRank(xp=getXP()){
+  let idx=0;
+  for(let i=0;i<RANKS.length;i++){ if(xp>=RANKS[i].min) idx=i; }
+  const cur=RANKS[idx], next=RANKS[idx+1]||null;
+  const pct=next?Math.min(100,Math.round((xp-cur.min)/(next.min-cur.min)*100)):100;
+  return {idx,cur,next,pct,xp};
+}
+function addXP(pts,reason){
+  if(!pts||pts<=0) return;
+  const prev=getRank().idx;
+  const nextXP=getXP()+pts;
+  store.set("g30_xp",nextXP);
+  const now=getRank(nextXP).idx;
+  fbSync();
+  if(now>prev){
+    store.set("g30_lastRank",now);
+    setTimeout(()=>showRankUpModal(now),220);
+  }else if(reason){
+    const ico = reason.includes("agua")?"💧":(reason.includes("Bloque")?"🏅":(reason.includes("Misión")?"⚡":(reason.includes("Consejo")?"💡":(reason.includes("emocional")||reason.includes("Respiración")?"🧠":"✨"))));
+    showToast(reason, pts, ico);
+  }
+}
+function showRankUpModal(rankIdx){
+  const r=RANKS[rankIdx];
+  SFX.rankUp(); confetti(); fireBurst();
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box rk-${rankIdx}">
+    <span class="big-ico">${r.ico}</span>
+    <h2>¡Subiste a ${r.name}!</h2>
+    <p>${r.desc}. Tu constancia se está notando cada día más.</p>
+    <button class="rankup-btn" id="closeRankUp">🚀 ¡Seguir subiendo!</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closeRankUp").addEventListener("click",()=>m.remove());
+}
+
+/* ================= ESCUDOS DE RACHA (CADA 7 DÍAS) ================= */
+function getShieldData(){
+  return store.get("g30_shield",{shields:0,milestone:0,protected:[],dismissed:""});
+}
+function saveShieldData(s){ store.set("g30_shield",s); fbSync(); }
+function awardShieldsIfNeeded(){
+  const doneCount=completedDays().length;
+  const s=getShieldData();
+  const targetMilestone=Math.floor(doneCount/7)*7;
+  if(targetMilestone>s.milestone){
+    const gained=Math.floor((targetMilestone-s.milestone)/7);
+    s.shields+=gained;
+    s.milestone=targetMilestone;
+    saveShieldData(s);
+    SFX.shield();
+    showToast(`🛡️ ¡Ganaste ${gained} Escudo de Racha por completar ${targetMilestone} días!`);
+  }
+}
+function isoOffset(days){
+  const d=new Date(); d.setDate(d.getDate()+days);
+  return d.toISOString().slice(0,10);
+}
+function streak(){
+  const d=new Set([...completedDays(),...(getShieldData().protected||[])]);
+  if(!d.size) return 0;
+  let c=0; const t=new Date();
+  if(!d.has(t.toISOString().slice(0,10))) t.setDate(t.getDate()-1);
+  while(d.has(t.toISOString().slice(0,10))){ c++; t.setDate(t.getDate()-1); }
+  return c;
+}
+function canRecoverStreak(){
+  const s=getShieldData();
+  const yest=isoOffset(-1), dby=isoOffset(-2);
+  if(s.shields<=0 || s.dismissed===todayISO()) return {can:false,prevStreak:0};
+  const d=new Set([...completedDays(),...(s.protected||[])]);
+  if(d.has(yest) || !d.has(dby)) return {can:false,prevStreak:0};
+  let prev=0; const t=new Date(); t.setDate(t.getDate()-2);
+  while(d.has(t.toISOString().slice(0,10))){ prev++; t.setDate(t.getDate()-1); }
+  return {can:prev>0,prevStreak:prev};
+}
+function useShieldToRecover(){
+  const s=getShieldData(); const yest=isoOffset(-1);
+  if(s.shields<=0) return;
+  s.shields-=1;
+  s.protected=[...(s.protected||[]),yest];
+  s.dismissed=todayISO();
+  saveShieldData(s);
+  SFX.shield(); confetti();
+  showToast("🛡️ ¡Racha recuperada! Usaste 1 escudo.");
+  render();
+}
+function dismissShieldAlert(){
+  const s=getShieldData(); s.dismissed=todayISO(); saveShieldData(s); render();
+}
+
+/* ================= RESTRICCIONES HORARIAS Y AGUA ================= */
+function taskWindowStatus(item){
+  const h=new Date().getHours();
+  if(item.tag==="am" || item.id==="fd1"){
+    const ok=(h>=5 && h<12);
+    return {ok,label:"☀️ Mañana (05:00–11:59)"};
+  }
+  if(item.id==="fd2"){
+    const ok=(h>=12 && h<18);
+    return {ok,label:"🌤️ Tarde (12:00–17:59)"};
+  }
+  if(item.tag==="pm" || item.id==="fd3"){
+    const ok=(h>=18 || h<5);
+    return {ok,label:"🌙 Noche (18:00–04:59)"};
+  }
+  return {ok:true,label:"Flex"};
+}
+function waterSlotHour(idx,goal){
+  const start=6, end=20.5;
+  const hr=start + (goal>1 ? (idx*(end-start)/(goal-1)) : 0);
+  const hh=Math.floor(hr), mm=Math.round((hr-hh)*60);
+  return {hh,mm,txt:`${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`};
+}
+function waterDropStatus(idx,goal,dd){
+  if(dd.water&&dd.water[idx]) return {done:true,ok:true,reason:""};
+  return {done:false,ok:true,reason:""};
+}
+
+/* ================= MISIONES BONUS DIARIAS (3 HORAS ACTIVAS) ================= */
+const BONUS_POOL=[
+  {emo:"🍬",t:"Cero azúcar añadida hoy",d:"Evita gaseosas, dulces y jugos azucarados durante todo el día."},
+  {emo:"☀️",t:"15 min de caminata al sol",d:"Sal a caminar 15 minutos con buena postura y sin mirar el celular."},
+  {emo:"📵",t:"30 min sin celular antes de dormir",d:"Deja el teléfono lejos y relaja la vista y el cuello."},
+  {emo:"🧊",t:"Compresa fría extra en ojos",d:"Aplica frío suave 2 minutos para desinflamar bolsas y ojeras."},
+  {emo:"🍎",t:"1 fruta fresca adicional hoy",d:"Suma una porción de fruta natural para hidratación y vitaminas."},
+  {emo:"👃",t:"3 min de respiración nasal + Mewing",d:"Respira lento por la nariz manteniendo la lengua pegada al paladar."},
+  {emo:"🧍",t:"Chequeo de postura frente al espejo",d:"Alinea orejas, hombros y cadera durante 2 minutos seguidos."},
+  {emo:"🥗",t:"Cena 100% libre de frituras",d:"Elige proteína limpia y carbohidrato suave para amanecer sin hinchazón."}
+];
+function getDailyBonus(){
+  const today=todayISO();
+  let b=store.get("g30_bonus",null);
+  if(!b || b.date!==today){
+    const pick=BONUS_POOL[Math.floor(Math.random()*BONUS_POOL.length)];
+    const now=Date.now();
+    // Aparece de inmediato o tras unos minutos y dura 3 horas activas desde su aparición
+    const appearsAt=now;
+    const expiresAt=appearsAt + 3*60*60*1000;
+    b={date:today,mission:pick,appearsAt,expiresAt,done:false};
+    store.set("g30_bonus",b);
+    fbSync();
+  }
+  return b;
+}
+function completeDailyBonus(){
+  const b=getDailyBonus();
+  if(b.done || Date.now()>b.expiresAt) return;
+  b.done=true; store.set("g30_bonus",b);
+  SFX.bonus(); confetti();
+  addXP(35,"Misión Relámpago completada");
+  render();
+}
+function fmtLeft(ms){
+  if(ms<=0) return "00:00:00";
+  const s=Math.floor(ms/1000);
+  const h=String(Math.floor(s/3600)).padStart(2,"0");
+  const m=String(Math.floor((s%3600)/60)).padStart(2,"0");
+  const sec=String(s%60).padStart(2,"0");
+  return `${h}:${m}:${sec}`;
+}
+
+function checkBlockBonuses(cur){
+  cur.blockBonuses=cur.blockBonuses||{};
+  const items=checklistItems();
+  const blocks=["am","post","train","food","pm"];
+  let extra=0;
+  blocks.forEach(bk=>{
+    if(cur.blockBonuses[bk]) return;
+    const list=items.filter(i=> bk==="train" ? (i.tag==="train"||i.tag==="rest") : i.tag===bk);
+    if(list.length && list.every(i=>cur.items[i.id])){
+      cur.blockBonuses[bk]=true;
+      extra+=20;
+    }
+  });
+  if(extra>0){ saveDayData(cur); SFX.block(); addXP(extra,"Bloque completo"); }
+}
+
+
+function getStartDate(){
+  let sd=store.get("g30_startDate",null);
+  if(!sd){
+    const checks=Object.keys(store.get("g30_checks",{}));
+    const done=completedDays();
+    const all=[...checks,...done].sort();
+    sd=all.length?all[0]:todayISO();
+    store.set("g30_startDate",sd);
+  }
+  return sd;
+}
+function addDaysISO(iso,days){
+  const [y,m,d]=iso.split("-").map(Number);
+  const dt=new Date(y,m-1,d);
+  dt.setDate(dt.getDate()+days);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+}
+function diffDaysISO(isoA,isoB){
+  const [y1,m1,d1]=isoA.split("-").map(Number);
+  const [y2,m2,d2]=isoB.split("-").map(Number);
+  return Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/86400000);
+}
+
+function showStreakActivatedModal(days){
+  SFX.rankUp(); confetti(); fireBurst();
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box" style="background:linear-gradient(135deg,#ea580c,#f59e0b,#ef4444)">
+    <span class="big-ico">🔥</span>
+    <h2>¡Racha Activada!</h2>
+    <p>Completaste 5 tareas hoy y aseguraste tu racha de <b>${days} día${days===1?"":"s"}</b> seguido${days===1?"":"s"}. ¡Sigue así!</p>
+    <button class="rankup-btn" style="color:#9a3412" id="closeStreakModal">💪 ¡A seguir sumando!</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closeStreakModal").addEventListener("click",()=>m.remove());
+}
+
+function showDayDetailModal(iso,dayNumber){
+  const allChecks=store.get("g30_checks",{});
+  const ch=allChecks[iso]||{};
+  const itemsDone=ch.items?Object.values(ch.items).filter(Boolean).length:0;
+  const waterDone=ch.water?ch.water.filter(Boolean).length:0;
+  const prot=new Set(getShieldData().protected||[]);
+  const doneSet=new Set(completedDays());
+  const moodMap={bajo:"😔 Bajo",normal:"😐 Normal",bien:"🙂 Bien",genial:"🔥 Genial"};
+  const estado=ch.fullDayBonus?"🌟 Día al 100%":(doneSet.has(iso)?"🔥 Racha activada":(prot.has(iso)?"🛡️ Protegido con escudo":(itemsDone>0?"🌱 Avance parcial":"⚪ Sin registro")));
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box" style="background:linear-gradient(145deg,#ffffff,#f5f0ff);color:var(--ink);border-color:var(--line);text-align:left">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-family:'Sora';font-size:18px;color:#5b21b6">📅 Día ${dayNumber} · ${iso}</b>
+      <span style="font-size:12px;font-weight:700;color:var(--muted)">${estado}</span>
+    </div>
+    <div class="p-line">✅ Tareas completadas: <b>${itemsDone} / ${checklistItems().length}</b></div>
+    <div class="p-line">💧 Vasos de agua: <b>${waterDone}</b></div>
+    <div class="p-line">🧠 Paz mental: <b>${moodMap[ch.mood]||"Sin registrar"}</b></div>
+    <div class="p-line">😴 Sueño: <b>${ch.sleep||"Sin registrar"}</b></div>
+    <button class="wiz-btn" id="closeDayDetail" style="margin-top:12px">Cerrar</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closeDayDetail").addEventListener("click",()=>m.remove());
+}
+
+function openBreathModal(){
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box" style="background:linear-gradient(145deg,#0f172a,#1e1b4b);color:#fff">
+    <h2 style="font-size:20px;margin-bottom:4px">🌬️ Calma en 1 minuto</h2>
+    <p style="font-size:12.5px;opacity:.85;margin-bottom:8px">Respiración 4-4-4 para bajar el estrés y despejar tu mente</p>
+    <div class="breath-circle" id="brCircle">Prepárate</div>
+    <div id="brStep" style="font-size:13px;opacity:.9;margin-bottom:16px">Ciclo 1 de 4</div>
+    <button class="rankup-btn" id="closeBreath" style="color:#1e1b4b">Terminar</button>
+  </div>`;
+  document.body.appendChild(m);
+  const circle=document.getElementById("brCircle");
+  const stepTxt=document.getElementById("brStep");
+  let cycle=1, phase=0, closed=false;
+  const phases=[["Inhala lento","expand"],["Mantén","expand"],["Exhala suave","shrink"]];
+  function nextPhase(){
+    if(closed) return;
+    if(cycle>4){
+      circle.textContent="✨ Listo"; stepTxt.textContent="Mente más tranquila";
+      const cur=dayData();
+      if(!cur.breathDone){ cur.breathDone=true; saveDayData(cur); SFX.bonus(); addXP(10,"Respiración de calma"); }
+      return;
+    }
+    const [txt,cls]=phases[phase];
+    circle.textContent=txt;
+    circle.className="breath-circle "+cls;
+    stepTxt.textContent=`Ciclo ${cycle} de 4`;
+    tone(phase===0?440:(phase===1?523:349),0.15,"sine",0.06);
+    phase++;
+    if(phase>=3){ phase=0; cycle++; }
+    setTimeout(nextPhase,4000);
+  }
+  setTimeout(nextPhase,500);
+  document.getElementById("closeBreath").addEventListener("click",()=>{ closed=true; m.remove(); render(); });
+}
+
 function refreshTodayDone(cur){
-  const allItems=checklistItems().every(x=>cur.items[x.id]);
+  const items=checklistItems();
+  const checkedCount=items.filter(x=>cur.items[x.id]).length;
+  const allItems=checkedCount===items.length;
   const allWater=(cur.water||[]).filter(Boolean).length===waterGoal();
   const d=completedDays(); const idx=d.indexOf(todayISO());
-  if(allItems&&allWater){ if(idx<0){ d.push(todayISO()); store.set("g30_done",d); fbSync(); } return true; }
-  if(idx>=0){ d.splice(idx,1); store.set("g30_done",d); fbSync(); }
-  return false;
+  // La racha se activa con al menos 5 tareas marcadas (sin dar el bono completo de XP)
+  if(checkedCount>=5 && idx<0){
+    d.push(todayISO()); store.set("g30_done",d);
+    awardShieldsIfNeeded();
+    fbSync();
+    setTimeout(()=>showStreakActivatedModal(streak()),260);
+  }
+  // El bono completo de XP del día se otorga solo al completar 100% de tareas + agua
+  if(allItems && allWater && !cur.fullDayBonus){
+    cur.fullDayBonus=true;
+    saveDayData(cur);
+    const st=streak();
+    const bonus=50 + st*5;
+    addXP(bonus,`Día al 100% + bono racha (x${st})`);
+    return true;
+  }
+  return allItems && allWater;
 }
 function streakWatcher(){
   const st=streak(); const today=todayISO();
+  const rec=canRecoverStreak();
   const meta=store.get("g30_streakMeta",{date:"",last:0,lost:false});
   if(meta.date!==today){
-    const lost=meta.last>0 && st===0;
+    const lost=meta.last>0 && st===0 && !rec.can;
     store.set("g30_streakMeta",{date:today,last:st,lost});
     return {st,lost};
   }
-  return {st,lost:meta.lost};
-}
-function streak(){
-  const d=completedDays(); if(!d.length) return 0;
-  let c=0; const t=new Date();
-  if(!d.includes(t.toISOString().slice(0,10))) t.setDate(t.getDate()-1);
-  while(d.includes(t.toISOString().slice(0,10))){ c++; t.setDate(t.getDate()-1); }
-  return c;
+  return {st,lost:meta.lost && !rec.can && st===0};
 }
 const MSG=[[0,"🌱 Acabas de empezar. Lo más difícil es el primer paso. ¡Lo diste!"],[10,"💪 Ya hay movimiento. Tu cuerpo empieza a notar el cambio."],[25,"✨ Vas genial. Lo que haces hoy se ve en tu cara en 2 semanas."],[40,"🔥 La mayoría se rinde aquí. Tú no eres la mayoría."],[55,"🚀 Más de la mitad del camino. Tu constancia vale oro."],[75,"🏆 Casi llegas. Imagínate cómo te verás al terminar."],[100,"🎉 ¡Primera meta de 30 días! Los cambios ya se notan; ahora toca sostener el hábito y seguir a la siguiente fase."]];
 function motivacion(p){ let m=MSG[0][1]; for(const[l,msg] of MSG){ if(p>=l) m=msg; } return m; }
@@ -649,11 +1655,11 @@ function localPanel(){
 function fbAuthPanel(){
   const ready=FB&&FB.ready;
   return `<div class="card login-card">
-    <h3>🔐 Tu cuenta con Firebase</h3>
+    <h3>🔐 Tu cuenta</h3>
     <div class="sub">Crear cuenta con correo y contraseña, o entrar con Google. Tu racha y tus tareas se guardan en la nube.</div>
     <div class="row"><input class="wiz-input" id="authEmail" type="email" placeholder="correo@gmail.com" autocomplete="email" ${ready?"":"disabled"}></div>
     <div class="row"><input class="wiz-input" id="authPass" type="password" placeholder="contraseña (mínimo 6 caracteres)" autocomplete="current-password" ${ready?"":"disabled"}></div>
-    <div class="auth-msg" id="authMsg">${ready?(FB.redirectError||""):"Conecta tu firebaseConfig para activar este cuadro de inicio."}</div>
+    <div class="auth-msg" id="authMsg">${ready?(FB.redirectError||""):"Servicio de cuenta temporalmente no disponible."}</div>
     <button class="wiz-btn" id="fbRegister">Crear cuenta con correo</button>
     <button class="wiz-btn ghost" id="fbLogin">Entrar con correo</button>
     <div class="or">o</div>
@@ -671,23 +1677,23 @@ const FB_ERR={
   "auth/user-not-found":"No existe esa cuenta: primero pulsa Crear cuenta.",
   "auth/wrong-password":"Contraseña incorrecta.",
   "auth/invalid-credential":"Correo o contraseña incorrectos, o el proveedor no está activado.",
-  "auth/operation-not-allowed":"Correo o Google desactivado en Firebase: Authentication → Sign-in method → habilita el proveedor.",
-  "auth/unauthorized-domain":"Dominio no autorizado en Firebase.",
+  "auth/operation-not-allowed":"Este método de inicio de sesión está desactivado por ahora.",
+  "auth/unauthorized-domain":"Dominio no autorizado para iniciar sesión.",
   "auth/popup-blocked":"El navegador bloqueó la ventana de Google; la app usará redirección automática.",
   "auth/popup-closed-by-user":"Ventana de Google cerrada antes de terminar; inténtalo de nuevo.",
   "auth/redirect-cancelled-by-user":"Cerraste Google antes de terminar el acceso; vuelve a intentarlo.",
   "auth/redirect-operation-reset":"El acceso de Google se reinició antes de completarse; inténtalo otra vez.",
-  "auth/access_denied":"Google rechazó el acceso: en Authentication → Google agrega un correo de soporte y prueba de nuevo.",
-  "auth/configuration-not-found":"Authentication no está habilitado en este proyecto de Firebase.",
+  "auth/access_denied":"Google rechazó el acceso; inténtalo nuevamente.",
+  "auth/configuration-not-found":"El servicio de cuentas no está disponible en este momento.",
   "auth/blocked-by-environment":"Google no puede abrirse dentro de este WebView; usa correo/contraseña o prueba desde el navegador.",
-  "auth/invalid-client":"El proveedor de Google no está bien configurado en Firebase Console.",
-  "auth/oauth-client-not-configured":"Falta configurar el proveedor Google en Authentication → Sign-in method.",
+  "auth/invalid-client":"El inicio con Google no está disponible en este momento.",
+  "auth/oauth-client-not-configured":"El inicio con Google no está configurado aún.",
   "auth/operation-not-supported-in-this-environment":"Este entorno no permite esa ventana de Google; usa correo/contraseña.",
   "auth/network-request-failed":"Sin conexión a internet; revisa la red."
 };
 function authErrorText(e){
   if(!e) return "No se pudo completar el inicio.";
-  if(e.code==="auth/unauthorized-domain") return `Dominio no autorizado: en Firebase → Authentication → Settings → Authorized domains agrega ${location.host}.`;
+  if(e.code==="auth/unauthorized-domain") return `Dominio no autorizado para iniciar sesión en ${location.host}.`;
   return `${FB_ERR[e.code]||"No se pudo iniciar sesión."} · código: ${e.code||"desconocido"}`;
 }
 const IS_FILE = location.protocol==="file:";
@@ -696,10 +1702,10 @@ async function fbInit(){
   try{
     const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
     const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-    const {getFirestore,doc,getDoc,setDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
     const app=initializeApp(FIREBASE_CONFIG);
     const auth=getAuth(app); const db=getFirestore(app);
-    FB={ready:false,auth,db,doc,getDoc,setDoc,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
+    FB={ready:false,auth,db,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
     getRedirectResult(auth).then(result=>{
       if(result&&result.user) FB.redirectError="";
     }).catch(e=>{ FB.redirectError=authErrorText(e); });
@@ -708,6 +1714,7 @@ async function fbInit(){
       if(user){
         await fbLoad(user.uid);
         saveUser({name:user.displayName||user.email.split("@")[0],email:user.email,photo:user.photoURL||"",provider:"firebase"});
+        fbSync();
       }else{
         localStorage.removeItem("g30_user");
       }
@@ -726,6 +1733,22 @@ function fbSync(){
         checks:store.get("g30_checks",{}),
         done:store.get("g30_done",[]),
         profile:store.get("g30_profile",null),
+        xp:store.get("g30_xp",0),
+        shield:store.get("g30_shield",null),
+        bonus:store.get("g30_bonus",null),
+        lastRank:store.get("g30_lastRank",0),
+        startDate:store.get("g30_startDate",null),
+        updatedAt:Date.now()
+      },{merge:true});
+      const u=FB.auth.currentUser;
+      await FB.setDoc(FB.doc(FB.db,"leaderboard",uid),{
+        uid,
+        name:u.displayName||(u.email?u.email.split("@")[0]:"Usuario"),
+        photo:u.photoURL||"",
+        xp:getXP(),
+        rankIdx:getRank().idx,
+        streak:streak(),
+        daysDone:completedDays().length,
         updatedAt:Date.now()
       },{merge:true});
     }catch(e){}
@@ -739,13 +1762,18 @@ async function fbLoad(uid){
     if(d.checks) store.set("g30_checks",d.checks);
     if(Array.isArray(d.done)){ const cur=store.get("g30_done",[]); store.set("g30_done",[...new Set([...cur,...d.done])]); }
     if(d.profile) store.set("g30_profile",d.profile);
+    if(typeof d.xp==="number") store.set("g30_xp",Math.max(getXP(),d.xp));
+    if(d.shield) store.set("g30_shield",d.shield);
+    if(d.bonus) store.set("g30_bonus",d.bonus);
+    if(typeof d.lastRank==="number") store.set("g30_lastRank",d.lastRank);
+    if(d.startDate) store.set("g30_startDate",d.startDate);
   }catch(e){}
 }
 function fbBindAuth(){
   if(!FB||!FB.ready){
     ["fbRegister","fbLogin","fbGoogle"].forEach(id=>{
       const b=document.getElementById(id);
-      if(b) b.addEventListener("click",()=>fbMsg("Falta conectar el firebaseConfig del proyecto en el código."));
+      if(b) b.addEventListener("click",()=>fbMsg("El inicio de sesión con cuenta no está disponible en este momento."));
     });
     return;
   }
@@ -793,14 +1821,160 @@ const app=document.getElementById("app");
 const DOW=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 function greeting(){ const h=new Date().getHours(); if(h<12) return "Buenos días"; if(h<18) return "Buenas tardes"; return "Buenas noches"; }
 
+
+/* ================= INDEXEDDB PARA FOTOS PRIVADAS (ANTES / DESPUÉS) ================= */
+const PhotoDB={
+  open(){
+    return new Promise((res,rej)=>{
+      const req=indexedDB.open("g30_photos",1);
+      req.onupgradeneeded=()=>req.result.createObjectStore("pics");
+      req.onsuccess=()=>res(req.result);
+      req.onerror=()=>rej(req.error);
+    });
+  },
+  async get(k){
+    try{
+      const db=await this.open();
+      return await new Promise(res=>{
+        const tx=db.transaction("pics","readonly").objectStore("pics").get(k);
+        tx.onsuccess=()=>res(tx.result||null);
+        tx.onerror=()=>res(null);
+      });
+    }catch(e){ return null; }
+  },
+  async set(k,val){
+    const db=await this.open();
+    return new Promise((res,rej)=>{
+      const tx=db.transaction("pics","readwrite");
+      tx.objectStore("pics").put(val,k);
+      tx.oncomplete=()=>res(true);
+      tx.onerror=()=>rej(tx.error);
+    });
+  }
+};
+function compressImageFile(file,cb){
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=720;
+      let w=img.width, h=img.height;
+      if(w>max){ h=Math.round(h*max/w); w=max; }
+      const c=document.createElement("canvas"); c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      cb(c.toDataURL("image/jpeg",0.82));
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ================= TEMPORIZADOR INTEGRADO DE EJERCICIOS ================= */
+let TMR={sec:30,left:30,run:false,iv:null,label:"Listo para iniciar"};
+function fmtSec(s){ const m=Math.floor(s/60), r=s%60; return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`; }
+function timerWidgetHtml(){
+  return `<div class="timer-widget">
+    <div class="timer-top">
+      <div><div class="timer-lbl" id="tmrLbl">${TMR.label}</div><div class="timer-disp" id="tmrDisp">${fmtSec(TMR.left)}</div></div>
+      <span style="font-size:32px">⏱️</span>
+    </div>
+    <div class="timer-ctrls">
+      <button class="primary" id="tmrToggle">${TMR.run?"⏸ Pausar":"▶ Iniciar"}</button>
+      <button id="tmrReset">↺ Reiniciar</button>
+      <button data-tsec="30" data-tlbl="Serie 30s">30s</button>
+      <button data-tsec="45" data-tlbl="Serie 45s">45s</button>
+      <button data-tsec="60" data-tlbl="Descanso 60s">60s</button>
+    </div>
+  </div>`;
+}
+function startTimerPreset(sec,label){
+  clearInterval(TMR.iv); TMR.run=false;
+  TMR.sec=sec; TMR.left=sec; TMR.label=label||`Serie ${sec}s`;
+  toggleTimer(true);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toggleTimer(forceStart=false){
+  if(!forceStart && TMR.run){
+    clearInterval(TMR.iv); TMR.run=false;
+  }else{
+    if(TMR.left<=0) TMR.left=TMR.sec;
+    TMR.run=true;
+    clearInterval(TMR.iv);
+    TMR.iv=setInterval(()=>{
+      TMR.left--;
+      const d=document.getElementById("tmrDisp");
+      if(d) d.textContent=fmtSec(Math.max(0,TMR.left));
+      if(TMR.left<=0){
+        clearInterval(TMR.iv); TMR.run=false;
+        SFX.bonus(); showToast("⏱️ ¡Tiempo cumplido!");
+        const b=document.getElementById("tmrToggle"); if(b) b.textContent="▶ Iniciar";
+      }
+    },1000);
+  }
+  const d=document.getElementById("tmrDisp"), l=document.getElementById("tmrLbl"), b=document.getElementById("tmrToggle");
+  if(d) d.textContent=fmtSec(TMR.left);
+  if(l) l.textContent=TMR.label;
+  if(b) b.textContent=TMR.run?"⏸ Pausar":"▶ Iniciar";
+}
+function bindTimer(){
+  const tg=document.getElementById("tmrToggle");
+  if(tg) tg.addEventListener("click",()=>toggleTimer());
+  const rs=document.getElementById("tmrReset");
+  if(rs) rs.addEventListener("click",()=>{ clearInterval(TMR.iv); TMR.run=false; TMR.left=TMR.sec; const d=document.getElementById("tmrDisp"); if(d) d.textContent=fmtSec(TMR.left); const b=document.getElementById("tmrToggle"); if(b) b.textContent="▶ Iniciar"; });
+  app.querySelectorAll("[data-tsec]").forEach(b=>b.addEventListener("click",()=>{
+    clearInterval(TMR.iv); TMR.run=false;
+    TMR.sec=+b.dataset.tsec; TMR.left=TMR.sec; TMR.label=b.dataset.tlbl;
+    const d=document.getElementById("tmrDisp"), l=document.getElementById("tmrLbl"), tg2=document.getElementById("tmrToggle");
+    if(d) d.textContent=fmtSec(TMR.left); if(l) l.textContent=TMR.label; if(tg2) tg2.textContent="▶ Iniciar";
+  }));
+  app.querySelectorAll("[data-qtimer]").forEach(b=>b.addEventListener("click",()=>startTimerPreset(+b.dataset.qtimer,b.dataset.qlabel)));
+}
+
+let RUTINA_SUB="facial";
+
+/* ================= NOTIFICACIONES LOCALES PARA APK (CAPACITOR) ================= */
+function notifEnabled(){ return store.get("g30_notif",true); }
+async function setupLocalNotifications(forceAsk=false){
+  const LN=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+  if(!LN){
+    if(forceAsk) showToast("🔔 Las notificaciones se activarán al compilar en APK Android.");
+    return false;
+  }
+  try{
+    let perm=await LN.checkPermissions();
+    if(perm.display!=="granted"){
+      if(!forceAsk && store.get("g30_notif_asked",false)) return false;
+      store.set("g30_notif_asked",true);
+      perm=await LN.requestPermissions();
+    }
+    if(perm.display!=="granted") return false;
+    await LN.cancel({notifications:[{id:101},{id:102},{id:103}]});
+    if(!notifEnabled()) return true;
+    await LN.schedule({
+      notifications:[
+        {id:101,title:"☀️ Buenos días · Bloque de Mañana",body:"Activa tu rutina AM y empieza sumando XP hoy.",schedule:{on:{hour:8,minute:0},repeats:true,allowWhileIdle:true}},
+        {id:102,title:"💧 Hora de hidratarte y almorzar",body:"Marca tus vasos de agua y tu comida de la tarde.",schedule:{on:{hour:13,minute:0},repeats:true,allowWhileIdle:true}},
+        {id:103,title:"🔥 ¡No pierdas tu racha hoy!",body:"Completa tus tareas de la noche antes de dormir.",schedule:{on:{hour:20,minute:30},repeats:true,allowWhileIdle:true}}
+      ]
+    });
+    return true;
+  }catch(e){ return false; }
+}
+
 function render(){
   const loggedIn=FB&&FB.ready&&FB.auth.currentUser;
   if(!profile()&&!loggedIn){ renderWizard(); return; }
-  const view=(location.hash||"#/hoy").replace("#/","")||"hoy";
+  document.body.classList.remove("wizard-on");
+  let view=(location.hash||"#/hoy").replace("#/","")||"hoy";
+  if(view==="facial"||view==="postura"||view==="fuerza"){ RUTINA_SUB=view; view="rutinas"; }
+  if(view==="fuentes"){ view="mas"; }
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  if(view==="hoy") viewHoy(); else if(view==="facial") viewFacial();
-  else if(view==="postura") viewPostura(); else if(view==="fuerza") viewFuerza();
-  else if(view==="habitos") viewHabitos(); else if(view==="fuentes") viewFuentes();
+  if(view==="hoy") viewHoy();
+  else if(view==="rutinas") viewRutinas();
+  else if(view==="habitos") viewHabitos();
+  else if(view==="consejo") viewConsejo();
+  else if(view==="mas") viewMas();
+  else if(view==="ranking") viewRanking();
   else viewHoy();
 }
 
@@ -826,6 +2000,7 @@ function viewHoy(){
 
   let html=`
   <div class="hero-banner">
+    <button class="sound-btn" id="soundToggle" title="Activar o silenciar sonidos">${soundOn()?"🔊":"🔇"}</button>
     <span class="badge">Reto 30 días · Cambio real, no magia</span>
     <h1>${greeting()}, <span class="g">${firstName} ✨</span></h1>
     <p><span class="fecha">${DOW[dow]}</span> · Bloque AM al despertar (10 min) y bloque PM antes de dormir (10 min)</p>
@@ -833,11 +2008,78 @@ function viewHoy(){
   </div>
 
   <div class="stats">
-    <div class="stat flame ${st>0?"lit":""}"><div class="tile">🔥</div><div class="num">${st>0?`<span class="flame-pop">${st}</span>`:"—"}</div><div class="lbl">Racha días</div></div>
-    <div class="stat tasks"><div class="tile">✅</div><div class="num">${doneCount}/${items.length}</div><div class="lbl">Tareas hoy</div></div>
-    <div class="stat goal"><div class="tile">💧</div><div class="num">${vasos}/${wGoal}</div><div class="lbl">Vasos de agua</div></div>
+    <div class="stat flame ${st>0?"lit":""}">
+      <div class="tile">🔥</div>
+      <div class="num">${st>0?`<span class="flame-pop">${st}</span>`:"0"}</div>
+      <div class="lbl">${st===1?"Día en racha":"Días en racha"}</div>
+      <div class="stat-mini-bar"><i style="width:${Math.min(100,Math.round(doneCount/5*100))}%"></i></div>
+    </div>
+    <div class="stat tasks">
+      <div class="tile">✅</div>
+      <div class="num">${doneCount}/${items.length}</div>
+      <div class="lbl">Tareas hoy</div>
+      <div class="stat-mini-bar"><i style="width:${Math.round(doneCount/items.length*100)}%"></i></div>
+    </div>
+    <div class="stat goal">
+      <div class="tile">💧</div>
+      <div class="num">${vasos}/${wGoal}</div>
+      <div class="lbl">Vasos de agua</div>
+      <div class="stat-mini-bar"><i style="width:${Math.round(vasos/wGoal*100)}%"></i></div>
+    </div>
   </div>
 
+  ${(()=>{
+    const rk=getRank(), sh=getShieldData(), rec=canRecoverStreak(), bn=getDailyBonus(), nowMs=Date.now();
+    const bnActive=(nowMs>=bn.appearsAt && nowMs<=bn.expiresAt);
+    let out="";
+    out+=`<div class="rank-card rk-${rk.idx}">
+      <div class="rank-top">
+        <div class="rank-badge-ico">${rk.cur.ico}</div>
+        <div class="rank-info">
+          <div class="rank-kicker">Tu rango actual</div>
+          <div class="rank-name">${rk.cur.name}</div>
+          <div class="rank-sub">${rk.cur.desc}</div>
+        </div>
+        <div class="rank-xp-pill"><b>${rk.xp.toLocaleString()} XP</b><span>${rk.next?`Meta: ${rk.next.min.toLocaleString()}`:"Nivel máximo"}</span></div>
+      </div>
+      <div class="rank-bar-wrap">
+        <div class="rank-bar"><i style="width:${rk.pct}%"></i></div>
+        <div class="rank-foot">
+          <span>${rk.next?`Faltan ${(rk.next.min-rk.xp).toLocaleString()} XP para ${rk.next.ico} ${rk.next.name}`:"👑 ¡Rango Leyenda alcanzado!"}</span>
+          <span class="shield-pill">🛡️ ${sh.shields} escudo${sh.shields===1?"":"s"}</span>
+        </div>
+      </div>
+    </div>`;
+    if(rec.can){
+      out+=`<div class="shield-alert">
+        <div class="shield-alert-head">
+          <span class="shield-alert-ico">🛡️</span>
+          <div>
+            <h4>¡Puedes recuperar tu racha de ${rec.prevStreak} días!</h4>
+            <p>Ayer faltó completar el día. Usa <b>1 Escudo</b> ahora para proteger tu racha y no empezar desde cero (te quedan ${sh.shields}).</p>
+          </div>
+        </div>
+        <div class="shield-actions">
+          <button class="shield-btn" id="useShieldBtn">🛡️ Usar 1 Escudo y recuperar</button>
+          <button class="shield-skip" id="skipShieldBtn">Dejarla ir</button>
+        </div>
+      </div>`;
+    }
+    if(bnActive){
+      out+=`<div class="bonus-card ${bn.done?"done":""}">
+        <div class="bonus-top">
+          <span class="bonus-tag">${bn.done?"✅ Misión completada":"⚡ Misión Relámpago · +35 XP"}</span>
+          <span class="bonus-timer" id="bonusTimer">${bn.done?"+35 XP ganados":"⏳ "+fmtLeft(bn.expiresAt-nowMs)}</span>
+        </div>
+        <div class="bonus-body">
+          <span class="bonus-emo">${bn.mission.emo}</span>
+          <div class="bonus-txt"><b>${bn.mission.t}</b><span>${bn.mission.d}</span></div>
+        </div>
+        ${bn.done?"":`<button class="bonus-go" id="bonusGoBtn">✨ Marcar misión (+35 XP)</button>`}
+      </div>`;
+    }
+    return out;
+  })()}
   ${userBar()}
 
   ${st>0?`<div class="streak-fire">
@@ -875,6 +2117,11 @@ function viewHoy(){
     ${pl.p.motive?`<div class="p-motive">💬 Tu motivo: “${pl.p.motive}”</div>`:""}
   </div>`:""}
 
+  <div class="streak-progress ${doneCount>=5?"active":""}">
+    <span>${doneCount>=5?"🔥 <b>¡Racha de hoy activada!</b>":"⏳ <b>Activa tu racha de hoy:</b> marca al menos 5 tareas"}</span>
+    <span><b>${Math.min(doneCount,5)}/5</b> ${doneCount===items.length&&vasos===wGoal?"· 🌟 100% XP":"· 100% = bono XP"}</span>
+  </div>
+
   <div class="card tank-card">
     <div class="tank-head"><h3>🌊 Tanque · meta inicial de 30 días</h3><span class="chip dur">${prog} de 30</span></div>
     <div class="tank">
@@ -902,10 +2149,76 @@ function viewHoy(){
     <div class="a-row"><span class="ic">🌙</span><span class="t">Rutina de noche</span><span class="v">${gc("pm")}/${groups.pm.length}</span></div>
   </div>
 
-  <div class="card const">
-    <h3>∞ Constancia acumulada <span class="chip time">sin fecha de cierre</span></h3>
-    <div class="bar2"><i id="barConst" style="width:${pct2}%"></i></div>
-    <div class="sub2"><b>${done.length}</b> días completos · cada día que marcas empuja esta barra hacia adelante</div>
+  <div class="card year-card">
+    <div class="year-head">
+      <h3>🏔️ Tu Camino de 365 Días</h3>
+      <span class="year-pill">${done.length} / 365 días · ${(done.length/365*100).toFixed(1)}%</span>
+    </div>
+    <div class="year-track"><div class="year-fill" style="width:${Math.max(2,Math.min(100,done.length/365*100))}%"></div></div>
+    <div class="year-milestones">
+      ${[[30,"Mes 1"],[90,"Trimestre"],[180,"Medio Año"],[365,"1 Año"]].map(([m,lbl])=>`<div class="ym-box ${done.length>=m?"hit":""}"><b>${done.length>=m?"✅ ":""}${m}d</b><span>${lbl}</span></div>`).join("")}
+    </div>
+  </div>
+
+  <div class="card">
+    ${(()=>{
+      const start=getStartDate();
+      const today=todayISO();
+      const elapsed=Math.max(0,diffDaysISO(start,today));
+      const maxMonth=Math.floor(elapsed/30);
+      if(typeof window._calMonth!=="number") window._calMonth=maxMonth;
+      window._calMonth=Math.max(0,Math.min(maxMonth,window._calMonth));
+      const mIdx=window._calMonth;
+      const allChecks=store.get("g30_checks",{});
+      const prot=new Set(getShieldData().protected||[]);
+      const doneSet=new Set(done);
+      const moodIcons={bajo:"😔",normal:"😐",bien:"🙂",genial:"🔥"};
+      let cells="";
+      for(let i=0;i<30;i++){
+        const absDay=mIdx*30+i;
+        const iso=addDaysISO(start,absDay);
+        const dayNum=absDay+1;
+        const isFuture=iso>today;
+        const isToday=iso===today;
+        const ch=allChecks[iso]||{};
+        let cls="";
+        if(isFuture) cls="future";
+        else if(ch.fullDayBonus) cls="full";
+        else if(doneSet.has(iso)) cls="streak";
+        else if(prot.has(iso)) cls="shield";
+        else if(ch.items && Object.values(ch.items).some(Boolean)) cls="part";
+        const mIco=ch.mood?moodIcons[ch.mood]:"";
+        cells+=`<div class="cal-cell ${cls} ${isToday?"today":""}" ${isFuture?"":`data-caliso="${iso}" data-calday="${dayNum}"`}><span>${dayNum}</span>${mIco?`<span class="mini-m">${mIco}</span>`:""}</div>`;
+      }
+      return `
+      <div class="cal-nav">
+        <button class="cal-nav-btn" id="calPrevBtn" ${mIdx<=0?"disabled":""}>◀</button>
+        <div class="cal-nav-title">${maxMonth>0?"🚀 ":""}Mes ${mIdx+1} · Días ${mIdx*30+1}–${(mIdx+1)*30}</div>
+        <button class="cal-nav-btn" id="calNextBtn" ${mIdx>=maxMonth?"disabled":""}>▶</button>
+      </div>
+      <div style="text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:6px">Toca cualquier día para ver tu paz mental, sueño y resumen</div>
+      <div class="cal-grid-7">${cells}</div>
+      <div class="cal-leg">
+        <span><i class="cal-dot" style="background:#10b981"></i>100%</span>
+        <span><i class="cal-dot" style="background:#8b5cf6"></i>Racha (5+)</span>
+        <span><i class="cal-dot" style="background:#3b82f6"></i>Escudo</span>
+        <span><i class="cal-dot" style="background:#ede9fe"></i>Parcial</span>
+      </div>`;
+    })()}
+  </div>
+
+  <div class="card">
+    <h3>🧠 Paz mental y descanso de hoy</h3>
+    <div style="font-size:12.5px;color:var(--muted)">¿Cómo te sientes hoy? ${dd.mood?"":"(gana +10 XP por tu check-in)"}</div>
+    <div class="mood-row">
+      ${[["bajo","😔","Bajo"],["normal","😐","Normal"],["bien","🙂","Bien"],["genial","🔥","Genial"]].map(([v,em,lb])=>`<button class="mood-btn ${dd.mood===v?"sel":""}" data-mood="${v}"><span>${em}</span>${lb}</button>`).join("")}
+    </div>
+    ${dd.mood==="bajo"?`<div class="mood-support">💛 Está bien tener un día pesado. No te exijas perfección hoy: respira hondo, cumple lo básico y sé amable contigo.</div>`:""}
+    <div style="font-size:12.5px;color:var(--muted);margin:10px 0 7px">¿Cuántas horas dormiste anoche?</div>
+    <div class="sleep-row">
+      ${["< 6h","6–7h","7.5–8.5h","9h+"].map(h=>`<button class="sleep-btn ${dd.sleep===h?"sel":""}" data-sleep="${h}">${h}</button>`).join("")}
+    </div>
+    <button class="breath-btn" id="openBreathBtn">${dd.breathDone?"✅ Respiración guiada hecha hoy":"🌬️ Respiración de calma 4-4-4 (1 min · +10 XP)"}</button>
   </div>`;
 
   const sections=[
@@ -924,15 +2237,22 @@ function viewHoy(){
   html+=`
   <div class="card water-card">
     <h3>💧 Agua de hoy · ~${pl?pl.ml:2250} ml (${wGoal} vasos × ~350 ml)</h3>
-    <div class="cups">`;
-  for(let n=0;n<wGoal;n++) html+=`<div class="drop ${water[n]?"on":""}" data-cup="${n}"></div>`;
+    <div class="cups-grid">`;
+  for(let n=0;n<wGoal;n++){
+    const ws=waterDropStatus(n,wGoal,dd);
+    const slot=waterSlotHour(n,wGoal);
+    const cls=ws.done?"done":(ws.ok?"ready":"");
+    html+=`<div class="cup-slot ${cls}">
+      <div class="drop ${ws.done?"on":(ws.ok?"":"locked")}" data-cup="${n}" title="${ws.reason||slot.txt}"></div>
+      <span class="cup-time">${ws.done?"💧":slot.txt}</span>
+    </div>`;
+  }
   html+=`</div>
-    <div class="water-meta"><b>${vasos} vasos</b> · ${(vasos*0.35).toFixed(2)} L · Reparte el agua durante el día y no la trages toda de golpe en la noche.</div>
+    <div class="water-meta"><b>${vasos} vasos</b> · ${(vasos*0.35).toFixed(2)} L · Puedes marcar tus vasos a cualquier hora del día (+5 XP por cada vaso).</div>
   </div>
 
-  <button class="reset-btn" id="editProfileBtn">✏️ Editar mis datos del plan</button>
-  <button class="reset-btn" id="resetBtn">🔄 Reiniciar todo el progreso</button>
-  <footer>Basado en tu guía: estética facial, postura/columna, fuerza en casa y hábitos con respaldo científico.<br>${u&&u.provider==="firebase"?"Tu avance se guarda en este dispositivo y se sincroniza con tu cuenta Firebase.":"Marca cada tarea al cumplirla; el avance se guarda en este dispositivo."}</footer>`;
+
+  <footer>Basado en tu guía: estética facial, postura/columna, fuerza en casa y hábitos con respaldo científico.<br>${u&&u.provider==="firebase"?"Tu avance se guarda en este dispositivo y en tu cuenta.":"Marca cada tarea al cumplirla; el avance se guarda en este dispositivo."}</footer>`;
 
   app.innerHTML=html;
   const liquid=document.getElementById("liquid"); if(liquid) liquid.style.height=pct+"%";
@@ -950,36 +2270,85 @@ function viewHoy(){
   });
   fbBindAuth();
 
+  const snd=document.getElementById("soundToggle");
+  if(snd) snd.addEventListener("click",()=>{ toggleSound(); snd.textContent=soundOn()?"🔊":"🔇"; if(soundOn()) SFX.check(); });
+  const shBtn=document.getElementById("useShieldBtn");
+  if(shBtn) shBtn.addEventListener("click",useShieldToRecover);
+  const skBtn=document.getElementById("skipShieldBtn");
+  if(skBtn) skBtn.addEventListener("click",dismissShieldAlert);
+  const bnBtn=document.getElementById("bonusGoBtn");
+  if(bnBtn) bnBtn.addEventListener("click",completeDailyBonus);
+
+  if(window._bonusInt) clearInterval(window._bonusInt);
+  window._bonusInt=setInterval(()=>{
+    const tEl=document.getElementById("bonusTimer");
+    if(!tEl) return;
+    const b=getDailyBonus();
+    if(b.done) return;
+    const left=b.expiresAt-Date.now();
+    if(left<=0){ clearInterval(window._bonusInt); render(); return; }
+    tEl.textContent="⏳ "+fmtLeft(left);
+  },1000);
+
   app.querySelectorAll(".check-item").forEach(el=>el.addEventListener("click",()=>{
+    const cur=dayData();
+    const id=el.dataset.id;
+    if(cur.items[id]) return;
+    const item=checklistItems().find(x=>x.id===id);
+    const win=taskWindowStatus(item);
+    if(!win.ok){ SFX.blocked(); showToast(`🔒 Disponible solo en ${win.label}`); return; }
     const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
-    const cur=dayData(); cur.items[el.dataset.id]=!cur.items[el.dataset.id]; saveDayData(cur);
+    cur.items[id]=true; saveDayData(cur);
+    SFX.check();
+    addXP(10,"Tarea completada");
+    checkBlockBonuses(cur);
     const ok=refreshTodayDone(cur);
     if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
     render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
+  }));
+  const cp=document.getElementById("calPrevBtn");
+  if(cp) cp.addEventListener("click",()=>{ window._calMonth=Math.max(0,(window._calMonth||0)-1); render(); });
+  const cn=document.getElementById("calNextBtn");
+  if(cn) cn.addEventListener("click",()=>{ window._calMonth=(window._calMonth||0)+1; render(); });
+  app.querySelectorAll("[data-caliso]").forEach(c=>c.addEventListener("click",()=>{
+    showDayDetailModal(c.dataset.caliso,c.dataset.calday);
+  }));
+  const brBtn=document.getElementById("openBreathBtn");
+  if(brBtn) brBtn.addEventListener("click",openBreathModal);
+  app.querySelectorAll("[data-mood]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=dayData(); const first=!cur.mood;
+    cur.mood=b.dataset.mood; saveDayData(cur);
+    SFX.check();
+    if(first) addXP(10,"Check-in emocional de hoy");
+    render();
+  }));
+  app.querySelectorAll("[data-sleep]").forEach(b=>b.addEventListener("click",()=>{
+    const cur=dayData(); cur.sleep=b.dataset.sleep; saveDayData(cur);
+    SFX.drop(); render();
   }));
   app.querySelectorAll(".drop").forEach(el=>el.addEventListener("click",()=>{
+    const cur=dayData(); cur.water=cur.water||[];
+    const idx=+el.dataset.cup;
+    if(cur.water[idx]) return;
+    const ws=waterDropStatus(idx,waterGoal(),cur);
+    if(!ws.ok){ SFX.blocked(); showToast(`💧 ${ws.reason}`); return; }
     const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
-    const cur=dayData(); cur.water=cur.water||[]; cur.water[+el.dataset.cup]=!cur.water[+el.dataset.cup]; saveDayData(cur);
+    cur.water[idx]=true; cur.lastWaterAt=Date.now(); saveDayData(cur);
+    SFX.drop();
+    addXP(5,"Vaso de agua");
     const ok=refreshTodayDone(cur);
     if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
     render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
   }));
-  document.getElementById("editProfileBtn").addEventListener("click",()=>{
-    if(confirm("¿Volver a responder las preguntas del plan? Tu progreso de días se conserva.")){
-      localStorage.removeItem("g30_profile"); render();
-    }
-  });
-  document.getElementById("resetBtn").addEventListener("click",()=>{
-    if(confirm("¿Borrar todo el progreso guardado? Esta acción no se puede deshacer.")){
-      localStorage.removeItem("g30_checks"); localStorage.removeItem("g30_done"); render();
-    }
-  });
+
 }
 
 function checkItemHtml(i,done){
-  return `<div class="check-item ${done?"done":""}" data-id="${i.id}">
-    <div class="box">✔</div>
-    <div class="txt"><span class="tag tag-${i.tag}">${i.tagTxt}</span><br><span class="t">${i.txt}</span></div>
+  const win=taskWindowStatus(i);
+  const locked=!done && !win.ok;
+  return `<div class="check-item ${done?"done":(locked?"locked":"")}" data-id="${i.id}">
+    <div class="box">${locked?"🔒":"✔"}</div>
+    <div class="txt"><span class="tag tag-${i.tag}">${i.tagTxt}</span>${locked?`<span class="lock-pill">🕒 ${win.label}</span>`:""}<br><span class="t">${i.txt}</span></div>
   </div>`;
 }
 
@@ -1002,8 +2371,9 @@ function todayTrainHtml(){
   return h+"</div>";
 }
 
-function viewFacial(){
-  let html=`<div class="hero plain"><span class="badge">Módulo 1 · Rostro</span><h1>🧴 <span class="g">Facial y Piel</span></h1><p>AM al despertar · PM antes de dormir · todo paso a paso comprobado</p></div>`;
+function viewFacial(embedded=false){
+  let html=embedded?"":`<div class="hero plain"><span class="badge">Módulo 1 · Rostro</span><h1>🧴 <span class="g">Facial y Piel</span></h1><p>AM al despertar · PM antes de dormir · todo paso a paso comprobado</p></div>`;
+  html+=`<div class="derm-warn"><b>🩺 Cuidado dermatológico:</b> Si tienes piel sensible, acné severo o condiciones previas, haz primero una prueba de 24 h en el antebrazo antes de usar activos nuevos (Vitamina C, Ácido Azelaico, Retinol o Minoxidil) y consulta con un dermatólogo.</div>`;
   html+=`<div class="card tipmin">
     <h3>🧪 Principio de oro: menos productos, mejores resultados</h3>
     <div class="row-lt">Por cada zona usa <b>1, máximo 2–3 productos</b> por rutina diaria. Más cantidad no equivale a más efecto.</div>
@@ -1024,16 +2394,19 @@ function viewFacial(){
       </div>`;
     });
   });
+  if(embedded) return html;
   app.innerHTML=html;
 }
 
-function viewPostura(){
-  let html=`<div class="hero plain"><span class="badge">Módulo 2 · Columna</span><h1>🧍 <span class="g">Postura y Columna</span></h1><p>Descomprimir vértebras, corregir cuello adelantado y recuperar 1–3 cm de estatura postural</p></div>`;
+function viewPostura(embedded=false){
+  let html=embedded?"":`<div class="hero plain"><span class="badge">Módulo 2 · Columna</span><h1>🧍 <span class="g">Postura y Columna</span></h1><p>Descomprimir vértebras, corregir cuello adelantado y recuperar 1–3 cm de estatura postural</p></div>`;
+  html+=timerWidgetHtml();
   POSTURA.forEach(p=>{
     html+=`<div class="card">
       <h3>${p.icon} ${p.nombre}</h3>
       <div class="chips"><span class="chip time">🕒 ${p.hora}</span><span class="chip dur">🔁 ${p.series}</span></div>
       <ul class="steps"><li>${p.como}</li></ul>
+      <button class="quick-timer" data-qtimer="30" data-qlabel="${p.nombre}">⏱️ Iniciar temporizador 30s</button>
       <div class="why"><b>✅ Beneficio:</b> ${p.beneficio}</div>
       <div class="note"><b>⚠️ Consejo clave:</b> ${p.consejo}</div>
     </div>`;
@@ -1044,11 +2417,13 @@ function viewPostura(){
     <div class="why"><b>✅ Beneficio:</b> ${ERGONOMIA.beneficio}</div>
     <div class="note"><b>⚠️ Consejo clave:</b> ${ERGONOMIA.consejo}</div>
   </div>`;
-  app.innerHTML=html;
+  if(embedded) return html;
+  app.innerHTML=html; bindTimer();
 }
 
-function viewFuerza(){
-  let html=`<div class="hero plain"><span class="badge">Módulo 3 · Sin gym</span><h1>💪 <span class="g">Fuerza en Casa</span></h1><p>Espalda · Hombros · Antebrazos · Abdomen · Pierna · Entrena L–V, descansa Sáb/Dom</p></div>`;
+function viewFuerza(embedded=false){
+  let html=embedded?"":`<div class="hero plain"><span class="badge">Módulo 3 · Sin gym</span><h1>💪 <span class="g">Fuerza en Casa</span></h1><p>Espalda · Hombros · Antebrazos · Abdomen · Pierna · Entrena L–V, descansa Sáb/Dom</p></div>`;
+  html+=timerWidgetHtml();
   FUERZA.forEach(g=>{
     html+=`<div class="section-title"><span class="emo-tile">${g.icon}</span> ${g.grupo} <span class="chip prio-${g.prio}">${g.prioTxt}</span> <span class="bar"></span></div><div class="egrid">`;
     g.ejercicios.forEach(e=>{
@@ -1056,16 +2431,18 @@ function viewFuerza(){
         <h3>${e.n}</h3>
         <div class="chips"><span class="chip time">📅 ${e.dias}</span><span class="chip dur">🔁 ${e.series}</span></div>
         <ul class="steps"><li><b>Técnica:</b> ${e.tec}</li><li><b>Cómo progresar:</b> ${e.prog}</li></ul>
+        <button class="quick-timer" data-qtimer="60" data-qlabel="Descanso · ${e.n}">⏱️ Descanso 60s</button>
       </div>`;
     });
     html+=`</div>`;
   });
-  app.innerHTML=html;
+  if(embedded) return html;
+  app.innerHTML=html; bindTimer();
 }
 
 function viewHabitos(){
   let html=`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos para el cambio en 30 días</p></div><div class="hab-grid">`;
-  HABITOS.forEach(h=>{
+  getHabitos().forEach(h=>{
     html+=`<div class="card hab">
       <div class="head"><div class="tile">${h.icon}</div><h3 style="margin:0">${h.pilar}</h3></div>
       <div class="dato">📊 ${h.dato}</div>
@@ -1076,6 +2453,274 @@ function viewHabitos(){
   });
   html+=`</div>`;
   app.innerHTML=html;
+}
+
+
+const CONSEJOS = ["Nadie va a venir a salvarte la vida; ese trabajo es tuyo y hoy puedes empezar.", "Si hoy estás cansado o triste, hazlo lento, pero no te abandones.", "Un día vas a agradecer no haberte rendido cuando nadie creía en ti.", "Tu yo del futuro te está mirando ahora mismo: no lo decepciones.", "La tristeza también pasa, pero lo que construyas hoy se queda contigo.", "No estás atrasado; estás despertando en el momento exacto en que tenías que hacerlo.", "Duele cambiar, pero duele mucho más seguir igual otro año entero.", "Cuando sientas que no puedes más, recuerda por qué empezaste a mejorar.", "No necesitas ser perfecto hoy; solo necesitas ser un poco mejor que ayer.", "Cuidarte cuando nadie te aplaude es la forma más pura de respeto propio.", "A veces no es falta de capacidad, es que llevas tiempo sin cumplirte una promesa.", "Si hoy fallaste, respira; mañana no tienes que empezar de cero, solo seguir.", "El espejo cambia cuando cambias la forma en que te tratas cada día.", "Nadie ve las horas en silencio, pero todos notarán en quién te convertiste.", "La frustración no significa que no sirvas; significa que estás intentando algo real.", "Mereces mirarte al espejo y sentir orgullo, no lástima.", "Deja de esperar motivación; la motivación llega después de dar el primer paso.", "Incluso en tus días más grises, hacer una cosa buena por ti ya es una victoria.", "El tiempo va a pasar igual; úsalo para construir a la persona que quieres ser.", "No te castigues por haber perdido tiempo antes; concéntrate en no perder el de hoy.", "Tu cuerpo escucha todo lo que tu mente repite; háblate con firmeza y cariño.", "Hoy puede ser un día difícil, pero sigue siendo un día válido para avanzar.", "La disciplina es demostrarte amor incluso cuando no tienes ganas de nada.", "Si estás pasando por un mal momento, no te encierres: muévete un poco aunque cueste.", "Cada pequeña cosa que haces por tu salud es decirle al mundo que tú sí importas.", "No te compares con la vida editada de nadie; compite solo con tus excusas.", "Habrá días en que llores y aún así cumplas contigo. Esos días valen el doble.", "Lo que hoy te cuesta tanto, en unas semanas será parte normal de quién eres.", "No dejes que un mal día te robe todo el esfuerzo de la semana.", "A veces la mejor forma de sanar la mente es empezar cuidando el cuerpo.", "Te mereces la misma paciencia y apoyo que le das a las personas que quieres.", "Si nadie te ha dicho hoy que puedes lograrlo: sí puedes, pero muévete hoy.", "No te rindas justo antes de que empiecen a notarse los primeros cambios.", "La comodidad de hoy es la frustración de mañana; elige bien qué quieres sentir.", "Está bien sentirse perdido a veces, lo que no está bien es quedarse quieto.", "Cada vaso de agua, cada rutina y cada esfuerzo es un voto por tu nueva vida.", "Cuando la mente te diga que no vale la pena, demuéstrale con hechos que sí.", "No eres flojo; solo llevas tiempo cargando cosas sin darte un orden.", "Empieza aunque tiembles, aunque dudes, aunque hoy no te sientas suficiente.", "El respeto hacia ti mismo empieza cuando cumples lo que dijiste que ibas a hacer.", "Un corazón cansado también merece ver resultados; no sueltes tu proceso.", "No tienes que arreglar toda tu vida hoy, solo haz bien lo que toca hoy.", "La gente que admires mañana será quien hoy no se rindió en silencio.", "Si hoy te sientes solo en esto, recuerda que estás construyendo tu propia fuerza.", "Basta de prometerte que el lunes empiezas; hoy ya es ese día.", "Cada vez que eliges mejorar en lugar de rendirte, te vuelves más fuerte por dentro.", "Tu pasado explica de dónde vienes, pero no decide hasta dónde vas a llegar.", "La calma llega cuando sabes que diste lo mejor que pudiste con lo que tenías hoy.", "No te apagues por cosas que no puedes controlar; enfócate en lo que sí depende de ti.", "Mañana vas a despertar agradeciendo el esfuerzo pequeño que hiciste esta noche.", "La verdadera belleza nace de alguien que decidió cuidarse y no rendirse.", "Si el camino se siente pesado, descansa un momento, pero no te des la vuelta.", "No subestimes el poder de dormir bien, comer limpio y tratarte con dignidad.", "Eres capaz de mucho más de lo que tu miedo te deja creer hoy.", "Que tu dolor de ayer se convierta en la fuerza que hoy te levanta.", "No busques aprobación afuera mientras tú mismo sigas descuidándote.", "Hoy no tiene que ser un día increíble, solo tiene que ser un día cumplido.", "La constancia silenciosa siempre termina venciendo al talento que no trabaja.", "Cuando sientas ganas de tirar todo, recuerda cuánto te costó llegar hasta aquí.", "Date permiso de empezar de nuevo cuantas veces haga falta, pero sin soltar tu meta.", "No viniste a conformarte con una versión apagada de ti.", "Un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Cuidarte no es vanidad, es aprender a quererte con hechos.", "El cansancio pasa, pero el orgullo de haber cumplido se queda.", "Si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Cada día que te eliges a ti, tu autoestima vuelve a respirar.", "La tristeza pesa menos cuando tienes un propósito al despertar.", "No tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Lo que hoy parece lento mañana será tu mayor transformación.", "Incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Deja de postergar la vida en la que por fin te sientes bien contigo.", "Tu esfuerzo en silencio está preparando tu mejor momento.", "No te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "El cambio real empieza el día que te cansas de tus propias excusas.", "Mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Cuando el ánimo falte, deja que tu rutina te sostenga.", "No eres lo que te pasó, eres lo que decides hacer desde hoy.", "Cada noche que terminas cumpliendo te devuelve la confianza en ti.", "La frustración es solo una prueba de que todavía te importa mejorar.", "Hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "No necesitas tener todo resuelto para empezar a tratarte mejor.", "Tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Cada hábito bueno es una salida lenta pero segura del estancamiento.", "Hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "No dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "El mejor regalo que puedes darte es no volver a abandonarte.", "La paz mental también se construye ordenando tus mañanas y tus noches.", "Si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Tu disciplina de hoy es la armadura que te protegerá mañana.", "Nadie puede caminar por ti, pero cada paso que das te hace imparable.", "No esperes a sentirte listo; empieza y el camino te irá enseñando.", "Cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Las heridas sanan más rápido cuando dejas de descuidarte.", "No te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "El respeto propio pesa más que cualquier comentario de afuera.", "Si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Tu constancia es la prueba de que sí vales todo el esfuerzo.", "No cambies por agradar; cambia porque mereces vivir mejor.", "Lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Confía en el proceso incluso cuando todavía no ves la recompensa.", "Hoy recuerda: no viniste a conformarte con una versión apagada de ti.", "Hoy recuerda: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Hoy recuerda: cuidarte no es vanidad, es aprender a quererte con hechos.", "Hoy recuerda: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Hoy recuerda: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Hoy recuerda: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Hoy recuerda: la tristeza pesa menos cuando tienes un propósito al despertar.", "Hoy recuerda: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Hoy recuerda: lo que hoy parece lento mañana será tu mayor transformación.", "Hoy recuerda: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Hoy recuerda: deja de postergar la vida en la que por fin te sientes bien contigo.", "Hoy recuerda: tu esfuerzo en silencio está preparando tu mejor momento.", "Hoy recuerda: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Hoy recuerda: el cambio real empieza el día que te cansas de tus propias excusas.", "Hoy recuerda: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Hoy recuerda: cuando el ánimo falte, deja que tu rutina te sostenga.", "Hoy recuerda: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Hoy recuerda: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Hoy recuerda: la frustración es solo una prueba de que todavía te importa mejorar.", "Hoy recuerda: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Hoy recuerda: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Hoy recuerda: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Hoy recuerda: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Hoy recuerda: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Hoy recuerda: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Hoy recuerda: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Hoy recuerda: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Hoy recuerda: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Hoy recuerda: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Hoy recuerda: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Hoy recuerda: el mejor regalo que puedes darte es no volver a abandonarte.", "Hoy recuerda: la paz mental también se construye ordenando tus mañanas y tus noches.", "Hoy recuerda: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Hoy recuerda: tu disciplina de hoy es la armadura que te protegerá mañana.", "Hoy recuerda: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Hoy recuerda: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Hoy recuerda: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Hoy recuerda: las heridas sanan más rápido cuando dejas de descuidarte.", "Hoy recuerda: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Hoy recuerda: el respeto propio pesa más que cualquier comentario de afuera.", "Hoy recuerda: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Hoy recuerda: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Hoy recuerda: no cambies por agradar; cambia porque mereces vivir mejor.", "Hoy recuerda: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Hoy recuerda: confía en el proceso incluso cuando todavía no ves la recompensa.", "Piénsalo bien: no viniste a conformarte con una versión apagada de ti.", "Piénsalo bien: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Piénsalo bien: cuidarte no es vanidad, es aprender a quererte con hechos.", "Piénsalo bien: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Piénsalo bien: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Piénsalo bien: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Piénsalo bien: la tristeza pesa menos cuando tienes un propósito al despertar.", "Piénsalo bien: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Piénsalo bien: lo que hoy parece lento mañana será tu mayor transformación.", "Piénsalo bien: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Piénsalo bien: deja de postergar la vida en la que por fin te sientes bien contigo.", "Piénsalo bien: tu esfuerzo en silencio está preparando tu mejor momento.", "Piénsalo bien: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Piénsalo bien: el cambio real empieza el día que te cansas de tus propias excusas.", "Piénsalo bien: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Piénsalo bien: cuando el ánimo falte, deja que tu rutina te sostenga.", "Piénsalo bien: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Piénsalo bien: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Piénsalo bien: la frustración es solo una prueba de que todavía te importa mejorar.", "Piénsalo bien: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Piénsalo bien: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Piénsalo bien: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Piénsalo bien: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Piénsalo bien: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Piénsalo bien: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Piénsalo bien: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Piénsalo bien: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Piénsalo bien: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Piénsalo bien: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Piénsalo bien: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Piénsalo bien: el mejor regalo que puedes darte es no volver a abandonarte.", "Piénsalo bien: la paz mental también se construye ordenando tus mañanas y tus noches.", "Piénsalo bien: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Piénsalo bien: tu disciplina de hoy es la armadura que te protegerá mañana.", "Piénsalo bien: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Piénsalo bien: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Piénsalo bien: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Piénsalo bien: las heridas sanan más rápido cuando dejas de descuidarte.", "Piénsalo bien: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Piénsalo bien: el respeto propio pesa más que cualquier comentario de afuera.", "Piénsalo bien: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Piénsalo bien: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Piénsalo bien: no cambies por agradar; cambia porque mereces vivir mejor.", "Piénsalo bien: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Piénsalo bien: confía en el proceso incluso cuando todavía no ves la recompensa.", "No lo olvides: no viniste a conformarte con una versión apagada de ti.", "No lo olvides: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "No lo olvides: cuidarte no es vanidad, es aprender a quererte con hechos.", "No lo olvides: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "No lo olvides: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "No lo olvides: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "No lo olvides: la tristeza pesa menos cuando tienes un propósito al despertar.", "No lo olvides: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "No lo olvides: lo que hoy parece lento mañana será tu mayor transformación.", "No lo olvides: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "No lo olvides: deja de postergar la vida en la que por fin te sientes bien contigo.", "No lo olvides: tu esfuerzo en silencio está preparando tu mejor momento.", "No lo olvides: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "No lo olvides: el cambio real empieza el día que te cansas de tus propias excusas.", "No lo olvides: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "No lo olvides: cuando el ánimo falte, deja que tu rutina te sostenga.", "No lo olvides: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "No lo olvides: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "No lo olvides: la frustración es solo una prueba de que todavía te importa mejorar.", "No lo olvides: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "No lo olvides: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "No lo olvides: no necesitas tener todo resuelto para empezar a tratarte mejor.", "No lo olvides: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "No lo olvides: cada hábito bueno es una salida lenta pero segura del estancamiento.", "No lo olvides: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "No lo olvides: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "No lo olvides: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "No lo olvides: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "No lo olvides: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "No lo olvides: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "No lo olvides: el mejor regalo que puedes darte es no volver a abandonarte.", "No lo olvides: la paz mental también se construye ordenando tus mañanas y tus noches.", "No lo olvides: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "No lo olvides: tu disciplina de hoy es la armadura que te protegerá mañana.", "No lo olvides: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "No lo olvides: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "No lo olvides: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "No lo olvides: las heridas sanan más rápido cuando dejas de descuidarte.", "No lo olvides: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "No lo olvides: el respeto propio pesa más que cualquier comentario de afuera.", "No lo olvides: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "No lo olvides: tu constancia es la prueba de que sí vales todo el esfuerzo.", "No lo olvides: no cambies por agradar; cambia porque mereces vivir mejor.", "No lo olvides: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "No lo olvides: confía en el proceso incluso cuando todavía no ves la recompensa.", "En tus días difíciles: no viniste a conformarte con una versión apagada de ti.", "En tus días difíciles: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "En tus días difíciles: cuidarte no es vanidad, es aprender a quererte con hechos.", "En tus días difíciles: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "En tus días difíciles: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "En tus días difíciles: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "En tus días difíciles: la tristeza pesa menos cuando tienes un propósito al despertar.", "En tus días difíciles: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "En tus días difíciles: lo que hoy parece lento mañana será tu mayor transformación.", "En tus días difíciles: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "En tus días difíciles: deja de postergar la vida en la que por fin te sientes bien contigo.", "En tus días difíciles: tu esfuerzo en silencio está preparando tu mejor momento.", "En tus días difíciles: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "En tus días difíciles: el cambio real empieza el día que te cansas de tus propias excusas.", "En tus días difíciles: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "En tus días difíciles: cuando el ánimo falte, deja que tu rutina te sostenga.", "En tus días difíciles: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "En tus días difíciles: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "En tus días difíciles: la frustración es solo una prueba de que todavía te importa mejorar.", "En tus días difíciles: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "En tus días difíciles: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "En tus días difíciles: no necesitas tener todo resuelto para empezar a tratarte mejor.", "En tus días difíciles: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "En tus días difíciles: cada hábito bueno es una salida lenta pero segura del estancamiento.", "En tus días difíciles: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "En tus días difíciles: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "En tus días difíciles: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "En tus días difíciles: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "En tus días difíciles: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "En tus días difíciles: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "En tus días difíciles: el mejor regalo que puedes darte es no volver a abandonarte.", "En tus días difíciles: la paz mental también se construye ordenando tus mañanas y tus noches.", "En tus días difíciles: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "En tus días difíciles: tu disciplina de hoy es la armadura que te protegerá mañana.", "En tus días difíciles: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "En tus días difíciles: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "En tus días difíciles: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "En tus días difíciles: las heridas sanan más rápido cuando dejas de descuidarte.", "En tus días difíciles: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "En tus días difíciles: el respeto propio pesa más que cualquier comentario de afuera.", "En tus días difíciles: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "En tus días difíciles: tu constancia es la prueba de que sí vales todo el esfuerzo.", "En tus días difíciles: no cambies por agradar; cambia porque mereces vivir mejor.", "En tus días difíciles: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "En tus días difíciles: confía en el proceso incluso cuando todavía no ves la recompensa.", "Cuando dudes de ti: no viniste a conformarte con una versión apagada de ti.", "Cuando dudes de ti: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Cuando dudes de ti: cuidarte no es vanidad, es aprender a quererte con hechos.", "Cuando dudes de ti: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Cuando dudes de ti: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Cuando dudes de ti: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Cuando dudes de ti: la tristeza pesa menos cuando tienes un propósito al despertar.", "Cuando dudes de ti: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Cuando dudes de ti: lo que hoy parece lento mañana será tu mayor transformación.", "Cuando dudes de ti: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Cuando dudes de ti: deja de postergar la vida en la que por fin te sientes bien contigo.", "Cuando dudes de ti: tu esfuerzo en silencio está preparando tu mejor momento.", "Cuando dudes de ti: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Cuando dudes de ti: el cambio real empieza el día que te cansas de tus propias excusas.", "Cuando dudes de ti: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Cuando dudes de ti: cuando el ánimo falte, deja que tu rutina te sostenga.", "Cuando dudes de ti: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Cuando dudes de ti: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Cuando dudes de ti: la frustración es solo una prueba de que todavía te importa mejorar.", "Cuando dudes de ti: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Cuando dudes de ti: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Cuando dudes de ti: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Cuando dudes de ti: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Cuando dudes de ti: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Cuando dudes de ti: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Cuando dudes de ti: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Cuando dudes de ti: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Cuando dudes de ti: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Cuando dudes de ti: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Cuando dudes de ti: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Cuando dudes de ti: el mejor regalo que puedes darte es no volver a abandonarte.", "Cuando dudes de ti: la paz mental también se construye ordenando tus mañanas y tus noches.", "Cuando dudes de ti: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Cuando dudes de ti: tu disciplina de hoy es la armadura que te protegerá mañana.", "Cuando dudes de ti: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Cuando dudes de ti: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Cuando dudes de ti: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Cuando dudes de ti: las heridas sanan más rápido cuando dejas de descuidarte.", "Cuando dudes de ti: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Cuando dudes de ti: el respeto propio pesa más que cualquier comentario de afuera.", "Cuando dudes de ti: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Cuando dudes de ti: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Cuando dudes de ti: no cambies por agradar; cambia porque mereces vivir mejor.", "Cuando dudes de ti: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Cuando dudes de ti: confía en el proceso incluso cuando todavía no ves la recompensa.", "Guárdate esto: no viniste a conformarte con una versión apagada de ti.", "Guárdate esto: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Guárdate esto: cuidarte no es vanidad, es aprender a quererte con hechos.", "Guárdate esto: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Guárdate esto: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Guárdate esto: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Guárdate esto: la tristeza pesa menos cuando tienes un propósito al despertar.", "Guárdate esto: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Guárdate esto: lo que hoy parece lento mañana será tu mayor transformación.", "Guárdate esto: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Guárdate esto: deja de postergar la vida en la que por fin te sientes bien contigo.", "Guárdate esto: tu esfuerzo en silencio está preparando tu mejor momento.", "Guárdate esto: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Guárdate esto: el cambio real empieza el día que te cansas de tus propias excusas.", "Guárdate esto: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Guárdate esto: cuando el ánimo falte, deja que tu rutina te sostenga.", "Guárdate esto: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Guárdate esto: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Guárdate esto: la frustración es solo una prueba de que todavía te importa mejorar.", "Guárdate esto: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Guárdate esto: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Guárdate esto: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Guárdate esto: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Guárdate esto: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Guárdate esto: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Guárdate esto: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Guárdate esto: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Guárdate esto: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Guárdate esto: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Guárdate esto: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Guárdate esto: el mejor regalo que puedes darte es no volver a abandonarte.", "Guárdate esto: la paz mental también se construye ordenando tus mañanas y tus noches.", "Guárdate esto: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Guárdate esto: tu disciplina de hoy es la armadura que te protegerá mañana.", "Guárdate esto: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Guárdate esto: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Guárdate esto: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Guárdate esto: las heridas sanan más rápido cuando dejas de descuidarte.", "Guárdate esto: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Guárdate esto: el respeto propio pesa más que cualquier comentario de afuera.", "Guárdate esto: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Guárdate esto: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Guárdate esto: no cambies por agradar; cambia porque mereces vivir mejor.", "Guárdate esto: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Guárdate esto: confía en el proceso incluso cuando todavía no ves la recompensa.", "Para tu mente: no viniste a conformarte con una versión apagada de ti.", "Para tu mente: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Para tu mente: cuidarte no es vanidad, es aprender a quererte con hechos.", "Para tu mente: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Para tu mente: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Para tu mente: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Para tu mente: la tristeza pesa menos cuando tienes un propósito al despertar.", "Para tu mente: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Para tu mente: lo que hoy parece lento mañana será tu mayor transformación.", "Para tu mente: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Para tu mente: deja de postergar la vida en la que por fin te sientes bien contigo.", "Para tu mente: tu esfuerzo en silencio está preparando tu mejor momento.", "Para tu mente: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Para tu mente: el cambio real empieza el día que te cansas de tus propias excusas.", "Para tu mente: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Para tu mente: cuando el ánimo falte, deja que tu rutina te sostenga.", "Para tu mente: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Para tu mente: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Para tu mente: la frustración es solo una prueba de que todavía te importa mejorar.", "Para tu mente: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Para tu mente: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Para tu mente: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Para tu mente: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Para tu mente: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Para tu mente: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Para tu mente: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Para tu mente: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Para tu mente: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Para tu mente: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Para tu mente: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Para tu mente: el mejor regalo que puedes darte es no volver a abandonarte.", "Para tu mente: la paz mental también se construye ordenando tus mañanas y tus noches.", "Para tu mente: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Para tu mente: tu disciplina de hoy es la armadura que te protegerá mañana.", "Para tu mente: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Para tu mente: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Para tu mente: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Para tu mente: las heridas sanan más rápido cuando dejas de descuidarte.", "Para tu mente: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Para tu mente: el respeto propio pesa más que cualquier comentario de afuera.", "Para tu mente: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Para tu mente: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Para tu mente: no cambies por agradar; cambia porque mereces vivir mejor.", "Para tu mente: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Para tu mente: confía en el proceso incluso cuando todavía no ves la recompensa.", "Hazte caso hoy: no viniste a conformarte con una versión apagada de ti.", "Hazte caso hoy: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Hazte caso hoy: cuidarte no es vanidad, es aprender a quererte con hechos.", "Hazte caso hoy: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Hazte caso hoy: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Hazte caso hoy: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Hazte caso hoy: la tristeza pesa menos cuando tienes un propósito al despertar.", "Hazte caso hoy: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Hazte caso hoy: lo que hoy parece lento mañana será tu mayor transformación.", "Hazte caso hoy: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Hazte caso hoy: deja de postergar la vida en la que por fin te sientes bien contigo.", "Hazte caso hoy: tu esfuerzo en silencio está preparando tu mejor momento.", "Hazte caso hoy: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Hazte caso hoy: el cambio real empieza el día que te cansas de tus propias excusas.", "Hazte caso hoy: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Hazte caso hoy: cuando el ánimo falte, deja que tu rutina te sostenga.", "Hazte caso hoy: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Hazte caso hoy: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Hazte caso hoy: la frustración es solo una prueba de que todavía te importa mejorar.", "Hazte caso hoy: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Hazte caso hoy: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Hazte caso hoy: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Hazte caso hoy: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Hazte caso hoy: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Hazte caso hoy: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Hazte caso hoy: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Hazte caso hoy: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Hazte caso hoy: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Hazte caso hoy: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Hazte caso hoy: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Hazte caso hoy: el mejor regalo que puedes darte es no volver a abandonarte.", "Hazte caso hoy: la paz mental también se construye ordenando tus mañanas y tus noches.", "Hazte caso hoy: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Hazte caso hoy: tu disciplina de hoy es la armadura que te protegerá mañana.", "Hazte caso hoy: nadie puede caminar por ti, pero cada paso que das te hace imparable.", "Hazte caso hoy: no esperes a sentirte listo; empieza y el camino te irá enseñando.", "Hazte caso hoy: cada mañana es una segunda oportunidad limpia para hacerlo mejor.", "Hazte caso hoy: las heridas sanan más rápido cuando dejas de descuidarte.", "Hazte caso hoy: no te quedes mirando atrás; lo mejor de ti todavía lo estás construyendo.", "Hazte caso hoy: el respeto propio pesa más que cualquier comentario de afuera.", "Hazte caso hoy: si hoy te pesa el alma, respira hondo y cumple solo con lo básico.", "Hazte caso hoy: tu constancia es la prueba de que sí vales todo el esfuerzo.", "Hazte caso hoy: no cambies por agradar; cambia porque mereces vivir mejor.", "Hazte caso hoy: lo que hoy haces en cinco minutos puede salvarte de repetir otro año igual.", "Hazte caso hoy: confía en el proceso incluso cuando todavía no ves la recompensa.", "Aunque cueste: no viniste a conformarte con una versión apagada de ti.", "Aunque cueste: un paso pequeño hoy sigue siendo mucho más grande que quedarte quieto.", "Aunque cueste: cuidarte no es vanidad, es aprender a quererte con hechos.", "Aunque cueste: el cansancio pasa, pero el orgullo de haber cumplido se queda.", "Aunque cueste: si nadie te aplaude hoy, apláudete tú por seguir de pie.", "Aunque cueste: cada día que te eliges a ti, tu autoestima vuelve a respirar.", "Aunque cueste: la tristeza pesa menos cuando tienes un propósito al despertar.", "Aunque cueste: no tienes que demostrarle nada a nadie, solo cumplirte a ti.", "Aunque cueste: lo que hoy parece lento mañana será tu mayor transformación.", "Aunque cueste: incluso roto por dentro puedes construir algo hermoso por fuera y por dentro.", "Aunque cueste: deja de postergar la vida en la que por fin te sientes bien contigo.", "Aunque cueste: tu esfuerzo en silencio está preparando tu mejor momento.", "Aunque cueste: no te midas por tus caídas, mídete por las veces que vuelves a levantarte.", "Aunque cueste: el cambio real empieza el día que te cansas de tus propias excusas.", "Aunque cueste: mereces sentirte fuerte, limpio, tranquilo y en paz con tu reflejo.", "Aunque cueste: cuando el ánimo falte, deja que tu rutina te sostenga.", "Aunque cueste: no eres lo que te pasó, eres lo que decides hacer desde hoy.", "Aunque cueste: cada noche que terminas cumpliendo te devuelve la confianza en ti.", "Aunque cueste: la frustración es solo una prueba de que todavía te importa mejorar.", "Aunque cueste: hazlo por esa versión tuya que lleva años esperando una oportunidad.", "Aunque cueste: si hoy solo puedes dar un poco, dalo con dignidad y sigue adelante.", "Aunque cueste: no necesitas tener todo resuelto para empezar a tratarte mejor.", "Aunque cueste: tu cuerpo y tu mente merecen descanso, orden y respeto diario.", "Aunque cueste: cada hábito bueno es una salida lenta pero segura del estancamiento.", "Aunque cueste: hoy puede cambiar el rumbo de tus próximos seis meses si no sueltas.", "Aunque cueste: sé paciente contigo: las raíces crecen abajo antes de que se vea la flor.", "Aunque cueste: no dejes que el miedo al qué dirán te robe las ganas de mejorar.", "Aunque cueste: lo único que separa quien eres de quien quieres ser es lo que haces hoy.", "Aunque cueste: cuando te sientas insuficiente, recuerda todo lo que ya has resistido.", "Aunque cueste: un día a la vez, una comida a la vez, una tarea a la vez; así se sale adelante.", "Aunque cueste: el mejor regalo que puedes darte es no volver a abandonarte.", "Aunque cueste: la paz mental también se construye ordenando tus mañanas y tus noches.", "Aunque cueste: si hoy estás triste, no te juzgues; abrázate y haz algo pequeño por ti.", "Aunque cueste: tu disciplina de hoy es la armadura que te protegerá mañana.", "Aunque cueste: nadie puede caminar por ti, pero cada paso que das te hace imparable."];
+function getConsejoIndex(){
+  const today = todayISO();
+  let saved = store.get("g30_advice_pick", null);
+  if(saved && saved.date === today && typeof saved.idx === "number"){
+    return saved.idx % CONSEJOS.length;
+  }
+  let used = store.get("g30_advice_used", []);
+  if(used.length >= CONSEJOS.length) used = [];
+  const avail = [];
+  for(let i=0;i<CONSEJOS.length;i++){ if(!used.includes(i)) avail.push(i); }
+  const pick = avail[Math.floor(Math.random()*avail.length)];
+  used.push(pick);
+  store.set("g30_advice_used", used);
+  store.set("g30_advice_pick", {date:today, idx:pick});
+  return pick;
+}
+function viewConsejo(){
+  const idx = getConsejoIndex();
+  const texto = CONSEJOS[idx];
+  const dd = dayData();
+  const leido = !!dd.adviceRead;
+  let html = `
+  <div class="hero plain"><span class="badge">Un momento para ti</span><h1>💡 <span class="g">Consejo del Día</span></h1><p>Léelo con calma, quédate con lo que te sirva hoy</p></div>
+  <div class="advice-hero">
+    <div class="advice-illu">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="advice-spin" cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle class="advice-pulse" cx="60" cy="60" r="38" fill="rgba(253,230,138,0.18)"/>
+        <g class="advice-float">
+          <path d="M60 22C45 22 34 33 34 47C34 56 39 63 45 68C47 70 48 73 48 76H72C72 73 73 70 75 68C81 63 86 56 86 47C86 33 75 22 60 22Z" fill="#FDE68A" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M51 82H69M53 89H67" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 36V52M52 44H68" stroke="#9333EA" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <circle cx="22" cy="30" r="3.5" fill="#FDE68A"/>
+        <circle cx="98" cy="28" r="3" fill="#FFFFFF"/>
+        <circle cx="96" cy="88" r="4" fill="#FDE68A"/>
+      </svg>
+    </div>
+    <div style="text-align:center"><span class="advice-num">Consejo · Hoy</span></div>
+    <div class="advice-quote">“${texto}”</div>
+    <div class="advice-sub">Respira, piensa en lo que estás construyendo y sigue a tu ritmo.</div>
+    <button class="advice-btn ${leido?"read":""}" id="readAdviceBtn">${leido?"✅ Consejo leído hoy (+15 XP)":"✨ Lo leí y sigo firme (+15 XP)"}</button>
+  </div>`;
+  app.innerHTML = html;
+  const btn = document.getElementById("readAdviceBtn");
+  if(btn && !leido){
+    btn.addEventListener("click",()=>{
+      const cur = dayData();
+      if(cur.adviceRead) return;
+      cur.adviceRead = true;
+      saveDayData(cur);
+      SFX.bonus(); confetti();
+      addXP(15,"Consejo del día");
+      render();
+    });
+  }
+}
+
+
+function viewRutinas(){
+  const sub=RUTINA_SUB||"facial";
+  const titles={
+    facial:["🧴","Facial y Piel","Rutinas AM y PM paso a paso"],
+    postura:["🧍","Postura y Columna","Movilidad, descompresión y cuello recto"],
+    fuerza:["💪","Fuerza en Casa","Entrenamiento progresivo sin gimnasio"]
+  }[sub];
+  let html=`<div class="hero plain"><span class="badge">Centro de Rutinas</span><h1>${titles[0]} <span class="g">${titles[1]}</span></h1><p>${titles[2]}</p></div>`;
+  html+=`<div class="seg-tabs">
+    <button data-sub="facial" class="${sub==="facial"?"active":""}">🧴 Facial</button>
+    <button data-sub="postura" class="${sub==="postura"?"active":""}">🧍 Postura</button>
+    <button data-sub="fuerza" class="${sub==="fuerza"?"active":""}">💪 Fuerza</button>
+  </div>`;
+  if(sub==="facial") html+=viewFacial(true);
+  else if(sub==="postura") html+=viewPostura(true);
+  else html+=viewFuerza(true);
+  app.innerHTML=html;
+  app.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{
+    RUTINA_SUB=b.dataset.sub; viewRutinas(); window.scrollTo({top:0,behavior:"smooth"});
+  }));
+  bindTimer();
+}
+
+async function viewMas(){
+  const beforePic=await PhotoDB.get("before");
+  const afterPic=await PhotoDB.get("after");
+  let html=`<div class="hero plain"><span class="badge">Herramientas y Respaldo</span><h1>🔬 <span class="g">Evolución y Fuentes</span></h1><p>Tu comparador privado, respaldo de progreso y evidencia científica</p></div>`;
+
+  html+=`<div class="card">
+    <h3>📸 Comparador privado Antes / Después</h3>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Las fotos se guardan <b>solo en la memoria de este teléfono</b> (nunca se suben a internet). Compara tu Día 1 frente a tu avance actual.</div>
+    ${(beforePic && afterPic)?`
+      <div class="ba-wrap" id="baWrap">
+        <img src="${beforePic}" alt="Antes">
+        <img src="${afterPic}" alt="Después" class="ba-after" id="baAfter">
+        <div class="ba-line" id="baLine"></div>
+        <div class="ba-knob" id="baKnob">↔</div>
+        <span class="ba-badge l">Día 1</span><span class="ba-badge r">Actual</span>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange">
+    `:`<div style="text-align:center;padding:18px 10px;background:var(--soft2);border-radius:16px;margin:12px 0;font-size:13px;color:var(--muted)">Sube ambas fotos abajo para activar el deslizador comparativo.</div>`}
+    <div class="ba-uploads">
+      <label class="ba-up">📷 ${beforePic?"Cambiar foto Día 1":"Subir foto Día 1"}<input type="file" accept="image/*" id="upBefore"></label>
+      <label class="ba-up">✨ ${afterPic?"Cambiar foto Actual":"Subir foto Actual"}<input type="file" accept="image/*" id="upAfter"></label>
+    </div>
+  </div>`;
+
+  html+=`<div class="card">
+    <h3>🔔 Recordatorios diarios (APK Android)</h3>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Programa alertas automáticas en tu teléfono a las <b>08:00 AM</b>, <b>01:00 PM</b> y <b>08:30 PM</b> para no olvidar tus bloques ni perder tu racha.</div>
+    <div class="backup-row">
+      <button class="backup-btn" id="toggleNotifBtn">${notifEnabled()?"🔔 Recordatorios: ACTIVOS":"🔕 Recordatorios: PAUSADOS"}</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💾 Copia de seguridad de tu progreso</h3>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Si cambias de teléfono sin haber iniciado sesión con tu cuenta, guarda este archivo de respaldo para no perder tu racha, escudos ni rango.</div>
+    <div class="backup-row">
+      <button class="backup-btn" id="exportDataBtn">⬇️ Exportar progreso</button>
+      <label class="backup-btn">⬆️ Importar respaldo<input type="file" accept="application/json" id="importDataInp" style="display:none"></label>
+    </div>
+  </div>`;
+
+  html+=`<div class="section-title"><span class="emo-tile">🔬</span> Fuentes científicas <span class="bar"></span></div>`;
+  FUENTES.forEach(f=>{
+    html+=`<a class="fuente" href="${f.u}" target="_blank" rel="noopener"><span class="emo">📎</span><span><div class="t">${f.t}</div><div class="u">${f.u}</div></span><span class="arrow">→</span></a>`;
+  });
+  html+=`<footer>Sin promesas mágicas: cada recomendación tiene respaldo público. Tu constancia diaria hace la diferencia.</footer>`;
+  app.innerHTML=html;
+
+  const rng=document.getElementById("baRange");
+  if(rng) rng.addEventListener("input",()=>{
+    const v=rng.value+"%";
+    document.getElementById("baAfter").style.clipPath=`inset(0 0 0 ${v})`;
+    document.getElementById("baLine").style.left=v;
+    document.getElementById("baKnob").style.left=v;
+  });
+  const ub=document.getElementById("upBefore");
+  if(ub) ub.addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f) return;
+    compressImageFile(f,async data=>{ await PhotoDB.set("before",data); showToast("📷 Foto Día 1 guardada en tu dispositivo"); viewMas(); });
+  });
+  const ua=document.getElementById("upAfter");
+  if(ua) ua.addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f) return;
+    compressImageFile(f,async data=>{ await PhotoDB.set("after",data); showToast("✨ Foto actual guardada en tu dispositivo"); viewMas(); });
+  });
+  const tn=document.getElementById("toggleNotifBtn");
+  if(tn) tn.addEventListener("click",async()=>{
+    store.set("g30_notif",!notifEnabled());
+    await setupLocalNotifications(true);
+    tn.textContent=notifEnabled()?"🔔 Recordatorios: ACTIVOS":"🔕 Recordatorios: PAUSADOS";
+    SFX.check();
+  });
+  document.getElementById("exportDataBtn").addEventListener("click",()=>{
+    const payload={};
+    ["g30_profile","g30_checks","g30_done","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_advice_used","g30_advice_pick"].forEach(k=>{
+      const v=store.get(k,null); if(v!==null) payload[k]=v;
+    });
+    const blob=new Blob([JSON.stringify(payload)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`respaldo-guia30-${todayISO()}.json`; a.click();
+  });
+  document.getElementById("importDataInp").addEventListener("change",e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const obj=JSON.parse(r.result);
+        Object.keys(obj).forEach(k=>{ if(k.startsWith("g30_")) store.set(k,obj[k]); });
+        SFX.rankUp(); showToast("✅ Progreso restaurado correctamente"); render();
+      }catch(err){ SFX.blocked(); showToast("Archivo de respaldo no válido"); }
+    };
+    r.readAsText(f);
+  });
+}
+
+
+function lbAvatar(u,cls){
+  if(u.photo) return `<img class="${cls}" src="${u.photo}" alt="" referrerpolicy="no-referrer">`;
+  const ch=(u.name||"U").trim()[0].toUpperCase();
+  return `<div class="${cls}">${ch}</div>`;
+}
+function showPlayerModal(p){
+  const rk=RANKS[p.rankIdx||0]||RANKS[0];
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box rk-${p.rankIdx||0}">
+    <div style="margin-bottom:10px">${lbAvatar(p,"pod-av")}</div>
+    <h2 style="font-size:21px">${p.name||"Usuario"}</h2>
+    <p style="margin-bottom:12px">${rk.ico} <b>${rk.name}</b></p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px">
+      <div style="background:rgba(255,255,255,.18);padding:10px 6px;border-radius:14px"><b style="font-family:'Sora';font-size:15px">${(p.xp||0).toLocaleString()}</b><div style="font-size:10px;opacity:.9">XP</div></div>
+      <div style="background:rgba(255,255,255,.18);padding:10px 6px;border-radius:14px"><b style="font-family:'Sora';font-size:15px">🔥 ${p.streak||0}</b><div style="font-size:10px;opacity:.9">Racha</div></div>
+      <div style="background:rgba(255,255,255,.18);padding:10px 6px;border-radius:14px"><b style="font-family:'Sora';font-size:15px">📅 ${p.daysDone||0}</b><div style="font-size:10px;opacity:.9">Días</div></div>
+    </div>
+    <button class="rankup-btn" id="closePlayerMod">Cerrar</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closePlayerMod").addEventListener("click",()=>m.remove());
+}
+
+async function viewRanking(){
+  let html=`<div class="hero plain"><span class="badge">Comunidad</span><h1>🏆 <span class="g">Tabla de Posiciones</span></h1><p>Los más constantes con cuenta conectada · toca a alguien para ver su tarjeta</p></div>`;
+  if(IS_FILE || !FB || !FB.ready || !FB.auth.currentUser){
+    html+=`<div class="card" style="text-align:center">
+      <h3>🔐 Inicia sesión para ver el ranking</h3>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px">Inicia sesión con tu correo o Google para ver el podio y competir en la tabla de posiciones.</p>
+      <button class="wiz-btn" id="backFromRank">← Volver a Hoy</button>
+    </div>`;
+    app.innerHTML=html;
+    document.getElementById("backFromRank").addEventListener("click",()=>{ location.hash="#/hoy"; });
+    return;
+  }
+  app.innerHTML=html+`<div class="card" style="text-align:center;color:var(--muted)">⏳ Cargando podio y posiciones…</div>`;
+  try{
+    const q=FB.query(FB.collection(FB.db,"leaderboard"),FB.orderBy("xp","desc"),FB.limit(30));
+    const snap=await FB.getDocs(q);
+    const list=[]; snap.forEach(doc=>list.push(doc.data()));
+    if(!list.length){
+      app.innerHTML=html+`<div class="card" style="text-align:center">Aún no hay jugadores registrados en la tabla. ¡Suma puntos hoy para inaugurar el #1!</div>`;
+      return;
+    }
+    const myUid=FB.auth.currentUser.uid;
+    const myPos=list.findIndex(x=>x.uid===myUid);
+    const myRk=getRank();
+    html+=`<div class="my-rank-banner">
+      <div><b>${myRk.cur.ico} Tu posición actual</b><span>${myRk.cur.name} · ${myRk.xp.toLocaleString()} XP · 🔥 ${streak()} días</span></div>
+      <div class="my-rank-pos">${myPos>=0?"#"+(myPos+1):"Top 30+"}</div>
+    </div>`;
+    const p1=list[0], p2=list[1], p3=list[2];
+    const podCol=(p,pos,cls,med)=>{
+      if(!p) return `<div></div>`;
+      const rk=RANKS[p.rankIdx||0]||RANKS[0];
+      return `<div class="pod-col ${cls}" data-lbidx="${pos-1}">
+        <div class="pod-avatar-wrap">${pos===1?'<span class="pod-crown">👑</span>':""}${lbAvatar(p,"pod-av")}</div>
+        <div class="pod-name">${p.name||"Usuario"}</div>
+        <div class="pod-xp">${rk.ico} ${(p.xp||0).toLocaleString()} XP</div>
+        <div class="pod-step">${med}</div>
+      </div>`;
+    };
+    html+=`<div class="podium">
+      ${podCol(p2,2,"p2","🥈 2°")}
+      ${podCol(p1,1,"p1","🥇 1°")}
+      ${podCol(p3,3,"p3","🥉 3°")}
+    </div>`;
+    list.slice(3).forEach((p,i)=>{
+      const rk=RANKS[p.rankIdx||0]||RANKS[0];
+      const pos=i+4;
+      html+=`<div class="lb-row ${p.uid===myUid?"me":""}" data-lbidx="${pos-1}">
+        <div class="lb-pos">#${pos}</div>
+        ${lbAvatar(p,"lb-av")}
+        <div class="lb-info"><b>${p.name||"Usuario"} ${p.uid===myUid?"(Tú)":""}</b><span>${rk.ico} ${rk.name} · 🔥 ${p.streak||0}d</span></div>
+        <div class="lb-pts">${(p.xp||0).toLocaleString()} XP</div>
+      </div>`;
+    });
+    html+=`<button class="wiz-btn ghost" id="refreshRankBtn">🔄 Actualizar tabla</button>`;
+    app.innerHTML=html;
+    app.querySelectorAll("[data-lbidx]").forEach(el=>el.addEventListener("click",()=>{
+      const item=list[+el.dataset.lbidx];
+      if(item) showPlayerModal(item);
+    }));
+    document.getElementById("refreshRankBtn").addEventListener("click",()=>viewRanking());
+  }catch(e){
+    app.innerHTML=html+`<div class="card" style="text-align:center;color:#be123c">No se pudo cargar la tabla en este momento. Revisa tu conexión e inténtalo de nuevo.</div>`;
+  }
 }
 
 function viewFuentes(){
@@ -1124,6 +2769,7 @@ function renderWizard(){
   document.body.classList.add("wizard-on");
   let inner="";
   if(WIZ.step===-1) inner=wizWelcome();
+  else if(WIZ.step==="login") inner=wizLogin();
   else if(WIZ.step==="compute") inner=wizCompute();
   else if(WIZ.step==="done") inner=wizDone();
   else inner=wizQuestion(WIZ.step);
@@ -1137,8 +2783,17 @@ function wizWelcome(){ return `
   <h1>Hola, <span class="g">tu cambio empieza hoy</span></h1>
   <p>En unas preguntas rápidas armo tu plan con tu agua ideal, tu intensidad de entreno y tus hábitos del día. Sin vueltas.</p>
   <button class="wiz-btn" data-act="start">🚀 Empezar mi plan</button>
-  <div class="tiny-note">🔒 Tus datos se guardan solo en este dispositivo.</div>
+  <div class="tiny-note" style="margin-top:18px">¿Ya tienes cuenta?</div>
+  <button class="wiz-btn ghost" data-act="go-login" style="margin-top:8px;background:#fff;border:1px solid var(--line)">🔑 Iniciar sesión</button>
+  <div class="tiny-note">🔒 Tus datos se guardan en tu dispositivo o en tu cuenta.</div>
  </div>`; }
+function wizLogin(){
+  const panel = (!IS_FILE && FB && FB.ready) ? fbAuthPanel() : localPanel();
+  return `<div class="wiz-welcome" style="justify-content:flex-start;padding-top:16px">
+    ${panel}
+    <button class="wiz-btn ghost" data-act="back-welcome">← Volver al inicio</button>
+  </div>`;
+}
 function wizQuestion(i){
   const q=QUESTIONS[i]; const prog=Math.round(((i+1)/QUESTIONS.length)*100);
   let body="";
@@ -1183,6 +2838,8 @@ function bindWizard(){
   app.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{
     const act=b.dataset.act;
     if(act==="start"){ WIZ.step=0; renderWizard(); }
+    else if(act==="go-login"){ WIZ.step="login"; renderWizard(); }
+    else if(act==="back-welcome"){ WIZ.step=-1; renderWizard(); }
     else if(act==="back"){ WIZ.step=Math.max(0,WIZ.step-1); renderWizard(); }
     else if(act==="next"){
       const q=QUESTIONS[WIZ.step]; const el=document.getElementById("wizInput");
@@ -1194,6 +2851,14 @@ function bindWizard(){
     }
     else if(act==="enter") saveProfile();
   }));
+  if(WIZ.step==="login"){
+    fbBindAuth();
+    const localGo=document.getElementById("localGo");
+    if(localGo) localGo.addEventListener("click",()=>{
+      const n=(document.getElementById("localName").value||"").trim();
+      if(n){ saveUser({name:n}); WIZ.step=0; renderWizard(); }
+    });
+  }
   app.querySelectorAll(".wiz-opt").forEach(b=>b.addEventListener("click",()=>{
     WIZ.data[b.dataset.k]=b.dataset.v;
     app.querySelectorAll(".wiz-opt").forEach(o=>o.classList.toggle("sel",o===b));
@@ -1220,6 +2885,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
 window.addEventListener("hashchange",()=>{ render(); window.scrollTo({top:0,behavior:"smooth"}); });
 fbInit();
 render();
+setupLocalNotifications(false);
 </script>
 </body>
 </html>
