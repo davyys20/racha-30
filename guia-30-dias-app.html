@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Guía 30 Días · Cambio Real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= BASE · Tema lila pastel moderno ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg1:#f7f3ff; --bg2:#efe7fd;
+  --ink:#3f2f63; --ink2:#6d5b96; --muted:#9788ba;
+  --card:#ffffff; --soft:#f4eefd; --soft2:#faf7ff; --line:#e8ddf8;
+  --violet:#8b5cf6; --violet2:#a78bfa; --pink:#f0abfc;
+  --mint:#34d399; --sky:#38bdf8; --amber:#f59e0b; --coral:#fb7185;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',system-ui,-apple-system,sans-serif; color:var(--ink);
+  min-height:100vh;
+  background:
+    radial-gradient(600px 320px at 90% -5%, rgba(167,139,250,.25), transparent 60%),
+    radial-gradient(560px 320px at -10% 30%, rgba(240,171,252,.20), transparent 60%),
+    radial-gradient(640px 420px at 50% 115%, rgba(56,189,248,.14), transparent 60%),
+    linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 100%);
+  padding-bottom:104px;
+}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 30px;position:relative;z-index:1}
+
+/* ================= NAV INFERIOR (tipo app) ================= */
+nav.bottom{position:sticky;bottom:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav.bottom .inner{max-width:880px;margin:0 auto;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:none;border-radius:15px;padding:8px 2px;color:var(--muted);font-family:'Outfit';font-size:10px;font-weight:600;cursor:pointer;transition:.22s}
+nav.bottom button .e{font-size:19px;line-height:1}
+nav.bottom button:hover{background:var(--soft)}
+nav.bottom button.active{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.35)}
+
+/* ================= HERO BANNER ================= */
+.hero-banner{background:linear-gradient(140deg,#8b5cf6 0%,#a78bfa 55%,#c4b5fd 100%);border-radius:28px;padding:26px 22px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(139,92,246,.28);margin-bottom:18px}
+.hero-banner .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.hero-banner h1{font-family:'Sora';font-size:29px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.hero-banner h1 .g{background:linear-gradient(90deg,#fff,#fde68a,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{to{background-position:200%}}
+.hero-banner p{color:rgba(255,255,255,.88);font-size:13px;margin-top:9px;line-height:1.5}
+.hero-banner .fecha{color:#fde68a;font-weight:700}
+.blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);animation:floaty 5s ease-in-out infinite}
+.b1{width:120px;height:120px;top:-42px;right:-28px}
+.b2{width:66px;height:66px;bottom:-24px;left:16%;animation-delay:1.4s}
+.b3{width:40px;height:40px;top:32%;right:30%;animation-delay:2.6s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+
+/* hero plano en demás módulos */
+.hero.plain{text-align:center;padding:20px 10px 12px}
+.hero.plain .badge{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--violet);background:#efe6fd;border:1px solid #ddc9fb;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.hero.plain h1{font-family:'Sora';font-size:25px;font-weight:800;color:var(--ink)}
+.hero.plain h1 .g{background:linear-gradient(90deg,var(--violet),#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero.plain p{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* ================= STATS ================= */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;box-shadow:0 6px 18px rgba(139,92,246,.08);animation:fadeUp .45s ease both}
+.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}
+.stat .tile{width:36px;height:36px;margin:0 auto 7px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.stat .num{font-family:'Sora';font-size:21px;font-weight:800}
+.stat .lbl{font-size:10.5px;color:var(--muted);margin-top:3px;font-weight:500}
+.stat.flame .tile{background:#fef3c7}.stat.flame .num{color:#d97706}
+.stat.tasks .tile{background:#dbeafe}.stat.tasks .num{color:#2563eb}
+.stat.goal .tile{background:#dcfce7}.stat.goal .num{color:#16a34a}
+.flame-pop{display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+/* ================= FUEGO DE RACHA ================= */
+.stat.flame.lit .tile{background:#ffedd5;animation:flicker .8s ease-in-out infinite}
+.streak-fire{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#fff7ed,#ffedd5 55%,#fde4cf);border:1px solid #fed7aa;border-radius:22px;padding:14px 16px;margin-bottom:16px;box-shadow:0 10px 26px rgba(249,115,22,.18);animation:fadeUp .45s ease both;position:relative;overflow:hidden}
+.fire-stage{position:relative;flex:0 0 66px;height:66px;display:flex;align-items:center;justify-content:center}
+.flame-big{font-size:46px;animation:flicker .7s ease-in-out infinite;filter:drop-shadow(0 7px 15px rgba(249,115,22,.55))}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-3deg)}25%{transform:scale(1.13,1.19) rotate(3deg)}50%{transform:scale(.96,1.06) rotate(-4deg)}75%{transform:scale(1.08,1.15) rotate(2deg)}}
+.spark{position:absolute;font-size:13px;color:#f59e0b;animation:riseSpark 1.7s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes riseSpark{0%{transform:translateY(16px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-28px) scale(1.1);opacity:0}}
+.fire-side{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fire-side b{font-family:'Sora';font-size:15px;color:#9a3412}
+.fire-side span{font-size:12px;color:#c2410c}
+.confetti.firec{font-size:28px !important}
+.lost-fire{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#f8fafc,#e9edf3 60%,#eef2f7);border:1px solid #d7dce5;border-radius:22px;padding:14px 16px;margin-bottom:16px;animation:fadeUp .45s ease both;position:relative;overflow:hidden}
+.lost-fire .stage{position:relative;flex:0 0 64px;height:64px;display:flex;align-items:center;justify-content:center}
+.flame-sad{font-size:42px;filter:grayscale(.5);opacity:.85;animation:dimFlicker 1.6s ease-in-out infinite}
+@keyframes dimFlicker{0%,100%{transform:scale(1) rotate(0);opacity:.85}50%{transform:scale(.92);opacity:.55}}
+.lost-fire .smoke{position:absolute;font-size:14px;color:#9ca3af;animation:smokeUp 2.2s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes smokeUp{0%{transform:translateY(12px);opacity:0}40%{opacity:.85}100%{transform:translateY(-28px);opacity:0}}
+.lost-side{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lost-side b{font-family:'Sora';font-size:15px;color:#475569}
+.lost-side span{font-size:12px;color:#64748b;line-height:1.45}
+
+/* ================= TANQUE DE AGUA · META 30 DÍAS ================= */
+.tank-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 6px 18px rgba(139,92,246,.08);margin-bottom:16px}
+.tank-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tank-head h3{font-family:'Sora';font-size:15px;color:var(--ink)}
+.tank{position:relative;height:122px;border-radius:20px;background:#f6f1ff;border:1px solid var(--line);overflow:hidden}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg,#c4b5fd,#8b5cf6);transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.wave{position:absolute;top:-12px;left:0;width:200%;height:14px}
+.wave path{fill:#a78bfa;opacity:.55}
+.wave.w2 path{fill:#8b5cf6;opacity:.95}
+.wave.w1{animation:waveMove 3.4s linear infinite}
+.wave.w2{animation:waveMove 2.4s linear reverse}
+@keyframes waveMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bubble{position:absolute;bottom:6px;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);animation:rise 3.2s ease-in infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}100%{transform:translateY(-96px);opacity:0}}
+.tank-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.tank-label b{font-family:'Sora';font-size:27px;color:#4c1d95}
+.tank-label span{font-size:11px;color:#6d28d9;font-weight:600}
+.tank-msg{font-size:13px;color:#7c3aed;line-height:1.5;font-weight:500;margin-top:12px;text-align:center}
+.tank-sub{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+
+/* agenda de hoy automática */
+.agenda h3{margin-bottom:6px}
+.a-row{display:flex;gap:11px;align-items:center;padding:9px 2px;border-bottom:1px dashed #e3d7f6}
+.a-row:last-child{border-bottom:none}
+.a-row .ic{font-size:19px;flex:0 0 auto}
+.a-row .t{flex:1;font-size:13px;color:var(--ink2)}
+.a-row .v{font-weight:700;font-size:12.5px;color:#7c3aed;white-space:nowrap}
+
+/* barra de constancia sin fin */
+.const h3{margin-bottom:10px}
+.bar2{height:16px;border-radius:999px;background:#f3ecfd;border:1px solid var(--line);overflow:hidden}
+.bar2 > i{display:block;height:100%;width:0%;border-radius:999px;background:repeating-linear-gradient(45deg,#7dd3fc,#7dd3fc 10px,#a78bfa 10px,#a78bfa 20px);background-size:28px 28px;animation:slide 1.1s linear infinite;transition:width .8s ease}
+@keyframes slide{to{background-position:28px 0}}
+.const .sub2{font-size:12.5px;color:var(--muted);margin-top:9px}
+.const .sub2 b{color:#2563eb}
+
+/* ================= CARDS ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:13px;box-shadow:0 6px 18px rgba(139,92,246,.07);transition:transform .22s,box-shadow .22s;animation:fadeUp .45s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(139,92,246,.14)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card h3{font-family:'Sora';font-size:14.5px;color:var(--ink);margin-bottom:9px;line-height:1.35}
+.section-title{display:flex;align-items:center;gap:10px;font-family:'Sora';font-size:16px;font-weight:700;color:var(--ink);margin:22px 2px 12px}
+.section-title .emo-tile{width:34px;height:34px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:16px;border:1px solid var(--line)}
+.section-title .bar{height:2px;flex:1;border-radius:2px;background:linear-gradient(90deg,#c4b5fd,transparent)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{font-size:11px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--soft2);color:var(--ink2);border:1px solid var(--line)}
+.chip.time{color:#2563eb;background:#eff6ff;border-color:#dbeafe}
+.chip.dur{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.chip.prio-MAX{background:#fef3c7;color:#b45309;border-color:#fde68a}
+.chip.prio-ALTA{background:#ffe4e6;color:#be123c;border-color:#fecdd3}
+.chip.prio-MEDIA{background:#dbeafe;color:#1d4ed8;border-color:#bfdbfe}
+.chip.prio-ARM{background:#dcfce7;color:#15803d;border-color:#bbf7d0}
+
+/* checklist */
+.check-item{display:flex;gap:13px;align-items:flex-start;background:var(--soft2);border:1px solid var(--line);border-radius:17px;padding:13px 14px;margin-bottom:10px;cursor:pointer;transition:.2s}
+.check-item:hover{border-color:var(--violet2);background:#fff;box-shadow:0 6px 16px rgba(139,92,246,.12)}
+.check-item.done{background:#f0fdf6;border-color:#bbf7d0}
+.check-item .box{flex:0 0 25px;width:25px;height:25px;border-radius:9px;border:2px solid #cbb7ee;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:.2s}
+.check-item.done .box{background:linear-gradient(135deg,var(--violet),var(--mint));border-color:transparent;color:#fff}
+.check-item .txt{font-size:13.5px;line-height:1.5;color:var(--ink)}
+.check-item.done .txt{color:var(--muted)}
+.check-item.done .txt .t{text-decoration:line-through}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;padding:2.5px 9px;border-radius:999px;margin-bottom:5px}
+.tag-am{background:#fef3c7;color:#b45309}
+.tag-pm{background:#ede4fd;color:#7c3aed}
+.tag-rest{background:#dbeafe;color:#2563eb}
+.tag-post{background:#e0e7ff;color:#4338ca}
+.tag-train{background:#ffe4e6;color:#be123c}
+.tag-food{background:#dcfce7;color:#15803d}
+
+/* agua */
+.water-card{text-align:center}
+.cups{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0 8px}
+.drop{width:30px;height:30px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:#ece2fb;border:1px solid #d9c8f6;cursor:pointer;transition:.25s}
+.drop.on{background:linear-gradient(135deg,#a78bfa,#f0abfc);box-shadow:0 0 14px rgba(167,139,250,.55);transform:rotate(-45deg) scale(1.12)}
+.water-meta{font-size:12.5px;color:var(--muted);line-height:1.5}
+.water-meta b{color:#7c3aed}
+
+/* pasos / why / note · lectura cómoda */
+.steps{margin:8px 0 4px;list-style:none}
+.steps li{font-family:'Nunito';font-size:14.5px;font-weight:600;line-height:1.65;padding:10px 13px;background:var(--soft2);border-radius:13px;margin-bottom:8px;border-left:3px solid var(--violet2);color:var(--ink)}
+.why,.note{font-family:'Nunito';font-size:13.2px;font-weight:600;line-height:1.6;padding:10px 13px;border-radius:13px;margin-top:9px}
+.why{background:#ecfdf3;border:1px solid #bbf7d0;color:#15803d}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#b45309;margin-top:8px}
+.card h3{font-family:'Sora';font-size:15.5px;color:var(--ink);margin-bottom:10px;line-height:1.35;letter-spacing:-.2px}
+.check-item .txt{font-family:'Nunito';font-size:14px;font-weight:600;line-height:1.6;color:var(--ink)}
+
+/* visión de largo plazo */
+.longterm{background:linear-gradient(135deg,#f3e8ff,#eef2ff);border-color:#ddd0f7}
+.longterm h3{color:#6d28d9}
+.row-lt{font-size:13px;line-height:1.55;padding:6px 0;color:var(--ink2)}
+.row-lt b{color:var(--ink)}
+
+/* principio menos es más */
+.tipmin{background:linear-gradient(135deg,#fff7ed,#ecfdf5);border-color:#fde68a}
+.tipmin h3{color:#b45309}
+
+/* entreno de hoy */
+.today-train{background:linear-gradient(135deg,#f3e8ff,#ecfdf5);border-color:#ddd0f7}
+.today-train h3{color:#7c3aed}
+.ex-line{font-size:13.5px;padding:7px 4px;border-bottom:1px dashed #e3d7f6;color:var(--ink)}
+.ex-line:last-child{border-bottom:none}
+
+/* rejilla de ejercicios */
+.egrid{display:grid;gap:13px}
+@media(min-width:680px){.egrid{grid-template-columns:1fr 1fr}}
+.egrid .card{margin-bottom:0}
+
+/* hábitos */
+.hab-grid{display:grid;gap:12px}
+@media(min-width:680px){.hab-grid{grid-template-columns:1fr 1fr}}
+.hab .head{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.hab .head .tile{width:40px;height:40px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto}
+.hab .dato{font-size:12px;color:var(--violet);font-weight:600;margin-bottom:8px}
+.hab .row{font-size:13px;line-height:1.5;padding:8px 12px;border-radius:12px;margin-top:6px}
+.hab .do{background:#ecfdf3;border:1px solid #bbf7d0;color:#166534}
+.hab .dont{background:#ffe4e6;border:1px solid #fecdd3;color:#9f1239}
+.hab .impact{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af}
+
+/* fuentes */
+.fuente{display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px 15px;margin-bottom:11px;text-decoration:none;color:var(--ink);transition:.2s;box-shadow:0 6px 18px rgba(139,92,246,.07)}
+.fuente:hover{border-color:var(--violet2);transform:translateX(5px);box-shadow:0 10px 24px rgba(139,92,246,.15)}
+.fuente .emo{font-size:19px}
+.fuente .t{font-size:13.5px;font-weight:600}
+.fuente .u{font-size:11px;color:var(--muted);word-break:break-all;margin-top:2px}
+.fuente .arrow{margin-left:auto;color:var(--violet);font-weight:700}
+
+.reset-btn{display:block;margin:28px auto 0;background:var(--card);border:1px solid var(--line);color:var(--muted);font-family:'Outfit';font-size:12.5px;font-weight:600;padding:10px 20px;border-radius:999px;cursor:pointer;transition:.2s}
+.reset-btn:hover{color:var(--coral);border-color:var(--coral)}
+.reset-btn + .reset-btn{margin-top:10px}
+#editProfileBtn:hover{color:var(--violet);border-color:var(--violet2)}
+
+.confetti{position:fixed;top:-24px;font-size:22px;z-index:99;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:30px;line-height:1.7;padding:0 20px}
+
+/* ================= ANIMACIONES EXTRA ================= */
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+.check-item.done .box{animation:pop .3s ease}
+@keyframes dropPop{0%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.28)}100%{transform:rotate(-45deg) scale(1.12)}}
+.drop.on{animation:dropPop .35s ease}
+.stat{animation:fadeUp .4s ease both}
+.stat:nth-child(1){animation-delay:.05s}
+.stat:nth-child(2){animation-delay:.12s}
+.stat:nth-child(3){animation-delay:.19s}
+.a-row{transition:background .2s,transform .2s;border-radius:10px;padding-left:6px;padding-right:6px}
+.a-row:hover{background:var(--soft2)}
+.a-row .v{transition:transform .2s}
+.a-row:hover .v{transform:scale(1.08)}
+.chip{transition:.2s}
+.chip:hover{transform:translateY(-1px)}
+.section-title{animation:fadeUp .35s ease both}
+.check-item{animation:fadeUp .25s ease both}
+nav.bottom button.active{animation:pop .3s ease}
+.tank-card{animation:fadeUp .45s ease both}
+.agenda{animation:fadeUp .45s ease .08s both}
+.const{animation:fadeUp .45s ease .16s both}
+.tank-label b{animation:glowTxt 2.4s ease-in-out infinite}
+@keyframes glowTxt{0%,100%{opacity:1}50%{opacity:.72}}
+.water-card h3{animation:fadeUp .35s ease both}
+
+/* ================= WIZARD DE BIENVENIDA ================= */
+body.wizard-on{padding-bottom:0}
+body.wizard-on nav.bottom{display:none}
+#app.app-in{animation:appIn .7s ease both}
+@keyframes appIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.wiz-wrap{max-width:520px;margin:0 auto;padding:26px 16px 42px;min-height:calc(100vh - 0px);display:flex;flex-direction:column}
+.wiz-welcome,.wiz-compute,.wiz-success{flex:1;display:flex;flex-direction:column;justify-content:center;animation:fadeUp .5s ease both}
+.wiz-ring{width:124px;height:124px;margin:0 auto 24px;position:relative}
+.wiz-ring .orbit{position:absolute;inset:0;border:2px dashed rgba(139,92,246,.35);border-radius:50%;animation:spin 12s linear infinite}
+.wiz-ring .orbit.o2{inset:11px;border-color:rgba(236,72,153,.28);animation-duration:8s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wiz-ring .core{position:absolute;inset:20px;border-radius:50%;background:linear-gradient(135deg,var(--violet),#ec4899);display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 16px 36px rgba(139,92,246,.42);animation:pop 1.5s ease-in-out infinite}
+.wiz-welcome h1{font-family:'Sora';font-size:30px;font-weight:800;line-height:1.18;letter-spacing:-.7px;text-align:center}
+.wiz-welcome h1 .g{background:linear-gradient(90deg,var(--violet),#ec4899,var(--violet));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.2s linear infinite}
+.wiz-welcome p{color:var(--ink2);margin:15px auto 26px;max-width:350px;font-size:14px;line-height:1.6;text-align:center}
+.tiny-note{text-align:center;color:var(--muted);font-size:11.5px;margin-top:14px}
+.wiz-progress{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 4px 20px;box-shadow:inset 0 1px 3px rgba(139,92,246,.12)}
+.wiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),#ec4899);border-radius:99px;transition:width .35s ease}
+.wiz-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 18px;box-shadow:0 14px 34px rgba(139,92,246,.13);animation:fadeUp .35s ease both}
+.wiz-stepnum{font-size:10.5px;letter-spacing:1.7px;text-transform:uppercase;color:var(--violet);font-weight:800}
+.wiz-card h2{font-family:'Sora';font-size:21px;margin:8px 0 4px;letter-spacing:-.4px}
+.wiz-card .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.wiz-opts{display:grid;gap:10px}
+.wiz-opt{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:17px;background:var(--soft2);cursor:pointer;transition:.2s;text-align:left;font-family:inherit;color:var(--ink)}
+.wiz-opt:hover{transform:translateY(-2px);border-color:var(--violet2)}
+.wiz-opt.sel{border-color:var(--violet);background:#f3ecff;box-shadow:0 8px 18px rgba(139,92,246,.16)}
+.wiz-opt .em{font-size:24px;flex:0 0 auto}
+.wiz-opt b{font-family:'Sora';font-size:14px;display:block}
+.wiz-opt small{color:var(--muted);font-size:12px}
+.wiz-input{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:15px;font-family:'Nunito';font-weight:600;font-size:15px;background:var(--soft2);outline:none;transition:.2s;color:var(--ink)}
+.wiz-input:focus{border-color:var(--violet2);background:#fff}
+textarea.wiz-input{min-height:98px;resize:vertical}
+.wiz-input:disabled{opacity:.55}
+.wiz-btn{width:100%;margin-top:15px;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--violet),#a78bfa);color:#fff;font-family:'Sora';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 12px 26px rgba(139,92,246,.32);transition:.2s}
+.wiz-btn:hover{transform:translateY(-2px)}
+.wiz-btn.ghost{background:var(--soft);color:var(--violet);box-shadow:none;margin-top:10px}
+.load-ring{width:96px;height:96px;margin:0 auto 22px;position:relative}
+.load-ring:before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid var(--soft);border-top-color:var(--violet);animation:spin 1s linear infinite}
+.load-ring .in{position:absolute;inset:25px;display:flex;align-items:center;justify-content:center;font-size:32px;animation:pop 1s ease-in-out infinite}
+.wiz-compute h2{font-family:'Sora';font-size:20px;text-align:center}
+.wiz-compute .sub{text-align:center}
+.bar-load{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:22px auto 10px;max-width:320px}
+.bar-load i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,var(--violet));border-radius:99px;transition:width .18s linear}
+.pct{font-family:'Sora';font-weight:800;color:var(--violet);text-align:center}
+.done-ring{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#34d399,#10b981);display:flex;align-items:center;justify-content:center;font-size:58px;color:#fff;box-shadow:0 18px 40px rgba(16,185,129,.35);animation:donePop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes donePop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.wiz-success h2{font-family:'Sora';font-size:24px;text-align:center}
+.wiz-success p{color:var(--ink2);margin:12px auto 24px;max-width:330px;font-size:14px;line-height:1.6;text-align:center}
+/* tarjeta de perfil personalizado en Hoy */
+.profile-card{background:linear-gradient(135deg,#fff,#f6f1ff)}
+.profile-card .ph{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.profile-card .ph .tile{width:38px;height:38px;border-radius:13px;background:#ede4fd;display:flex;align-items:center;justify-content:center;font-size:18px}
+.profile-card .ph h3{margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pgrid>div{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.pgrid b{display:block;font-family:'Sora';font-size:13.5px}
+.pgrid span{font-size:10px;color:var(--muted)}
+.p-line{font-family:'Nunito';font-size:13.5px;font-weight:600;line-height:1.55;padding:8px 12px;background:var(--soft2);border-radius:12px;margin-bottom:8px}
+.p-motive{font-family:'Nunito';font-size:13.5px;font-weight:700;color:#7c3aed;background:#f3ecff;border-radius:12px;padding:10px 13px;line-height:1.55}
+/* perfil / login */
+.user-chip{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(139,92,246,.08);animation:fadeUp .4s ease both}
+.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:linear-gradient(135deg,var(--violet),#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:18px}
+.u-txt b{font-family:'Sora';font-size:14px;display:block;color:var(--ink)}
+.u-txt span{font-size:11.5px;color:var(--muted)}
+.user-spacer{flex:1}
+.link-btn{background:var(--soft);border:none;color:var(--violet);font-weight:700;font-size:12px;padding:7px 13px;border-radius:99px;cursor:pointer;transition:.2s}
+.link-btn:hover{background:#ede4fd}
+.login-card h3{margin-bottom:6px}
+.login-card .sub{color:var(--muted);font-size:12.8px;margin-bottom:12px;line-height:1.5}
+.login-card .row{display:flex;gap:8px}
+.login-card .hint{font-size:11px;color:var(--muted);margin-top:10px}
+.gbtn{margin-bottom:12px}
+.g-note{font-size:12px;color:var(--muted);background:var(--soft2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:1.5}
+.login-card .row{margin-top:8px}
+.login-card .wiz-btn{margin-top:10px}
+.auth-msg{font-size:12px;color:#be123c;min-height:16px;margin:8px 2px 0;font-weight:600}
+.or{text-align:center;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;margin:12px 0 2px}
+.g-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:8px;padding:13px 14px;border:1px solid #dadce0;background:#fff;color:#3c4043;font-family:'Sora';font-weight:700;font-size:14px;border-radius:14px;cursor:pointer;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.g-btn:hover{box-shadow:0 4px 12px rgba(0,0,0,.12);transform:translateY(-1px)}
+
+@media (max-width:520px){
+  .hero-banner h1{font-size:24px}
+  .ring-box{flex-direction:column;text-align:center}
+  .ring-side .msg-motiv{text-align:center}
+  .stats{gap:8px}
+  .stat .num{font-size:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+
+<nav class="bottom">
+  <div class="inner" id="nav">
+    <button data-view="hoy" class="active"><span class="e">🏠</span>Hoy</button>
+    <button data-view="facial"><span class="e">🧴</span>Facial</button>
+    <button data-view="postura"><span class="e">🧍</span>Postura</button>
+    <button data-view="fuerza"><span class="e">💪</span>Fuerza</button>
+    <button data-view="habitos"><span class="e">🥗</span>Hábitos</button>
+    <button data-view="fuentes"><span class="e">🔬</span>Fuentes</button>
+  </div>
+</nav>
+
+<script>
+/* ================= DATOS EXACTOS DEL EXCEL ================= */
+const FACIAL = [
+  { icon:"☀️", mom:"AM", zona:"Rostro: Tono Más Claro y Limpio (AM)", hora:"07:00 AM", dur:"4 min",
+    pasos:["Limpiador suave.","Sérum Vitamina C (10-20%).","Niacinamida (5%) + hidratante ligero.","Protector solar SPF 50+ (obligatorio)."],
+    why:"Ataca 2 vías de pigmentación: Vit C frena melanina y Niacinamida unifica el tono opaco/amarillento.",
+    nota:"Sin SPF 50+ diario el sol anula el efecto aclarante." },
+  { icon:"🌙", mom:"PM", zona:"Rostro: Renovación Activa (PM)", hora:"21:30 PM", dur:"4 min",
+    pasos:["Limpiador suave.","Ácido Azelaico (10%) o Alfa Arbutina (2%) + hidratante.","2 noches/semana: exfoliante suave (ácido láctico o salicílico)."],
+    why:"Reduce manchas, puntos negros y textura áspera en 6-12 semanas de uso constante.",
+    nota:"No uses exfoliante todas las noches para no irritar." },
+  { icon:"👁️", mom:"AM+PM", zona:"Ojos y Ojeras (AM + PM)", hora:"07:05 AM y 21:35 PM", dur:"3 min",
+    pasos:["AM: Compresa fría 2 min + contorno con Cafeína.","PM: Contorno con Retinol/Retinal suave o Péptidos de colágeno + masaje linfático suave hacia sienes."],
+    why:"AM desinflama vasos azulados; PM engrosa la piel delgada bajo el ojo y reduce la sombra oscura.",
+    nota:"Dormir 7.5-8.5 h boca arriba es clave para quitar ojeras." },
+  { icon:"👃", mom:"DÍA", zona:"Nariz Hinchada y Simetría Ocular", hora:"Todo el día + PM", dur:"Hábito diario",
+    pasos:["Dormir 100% BOCA ARRIBA (almohada baja).","Tomar 2.2-2.4 L agua/día.","Cero exceso de sal/frituras en la cena.","Compresa fría AM en costados de nariz."],
+    why:"Elimina retención de líquidos facial y evita aplastar un ojo/pómulo contra la almohada.",
+    nota:"La asimetría empeora si siempre duermes del mismo lado." },
+  { icon:"🤎", mom:"PM", zona:"Cejas Más Pobladas (Crecimiento)", hora:"21:38 PM", dur:"2 min",
+    pasos:["Opción A: Sérum de Péptidos (Myristoyl Pentapeptide-17) diario.","Opción B (más potente): Minoxidil 2% o 5% aplicado SOLO en la línea de la ceja con hisopo, sin escurrir."],
+    why:"Los péptidos densifican; el Minoxidil despierta folículos dormidos (resultados visibles en 3-4 meses).",
+    nota:"No depilar arriba/arco; si dejas Minoxidil, se pierde lo ganado." },
+  { icon:"👁️‍🗨️", mom:"PM", zona:"Pestañas Más Largas y Gruesas", hora:"21:40 PM", dur:"1 min",
+    pasos:["Aplicar cada noche en la raíz superior un Sérum de Péptidos + Glicosaminoglicanos. (El aceite de ricino solo hidrata, no crea pelo nuevo)."],
+    why:"Ensayos clínicos muestran +8.3% largo, +10.1% grosor y +14.1% volumen en 12 semanas.",
+    nota:"NUNCA apliques Minoxidil cerca de ojos ni pestañas." },
+  { icon:"💪", mom:"DÍA", zona:"Mandíbula, Labios y Cara Chupada", hora:"Todo el día + Comidas", dur:"Hábito diario",
+    pasos:["Mewing (lengua pegada al paladar, respirar por nariz) + Chin Tucks.","Masticar por ambos lados.","Subir de 50 kg a 55-56 kg magros.","Bálsamo labial SPF AM / vaselina PM."],
+    why:"Alinea cuello-mandíbula, rellena mejillas hundidas (suaviza barbilla en triángulo) y evita labios partidos.",
+    nota:"Sin subir 4-5 kg limpios la cara seguirá viéndose chupada." }
+];
+
+const POSTURA = [
+  { icon:"🦢", nombre:"1. Chin Tucks (Cuello Recto)", hora:"07:15 AM y pausas", series:"3 series x 12 reps (5 seg)",
+    como:"Pega talones, glúteos y espalda a una pared. Lleva la barbilla recto hacia atrás (sin mirar arriba ni abajo) como haciendo papada suave. Mantén 5 seg y relaja.",
+    beneficio:"Corrige el cuello adelantado por usar celular y alinea la cabeza sobre la columna.",
+    consejo:"Hazlo también sentado cada 2 horas de estudio o celular." },
+  { icon:"🚪", nombre:"2. Apertura de Pecho en Marco", hora:"07:18 AM", series:"2 series x 30 seg/lado",
+    como:"Apoya los antebrazos a los lados del marco de una puerta a 90°. Da un paso suave hacia adelante hasta sentir estiramiento en pecho y hombros frontales.",
+    beneficio:"Abre los hombros caídos hacia adelante (cifosis) y te da presencia más ancha y erguida.",
+    consejo:"No arquees la zona lumbar; mantén el abdomen firme." },
+  { icon:"🐈", nombre:"3. Gato-Vaca + Cobra en Suelo", hora:"07:21 AM y 21:40 PM", series:"10 reps + 3 x 20 seg",
+    como:"En colchoneta/alfombra: 10 ciclos lentos de Gato-Vaca arqueando y redondeando la espalda. Luego boca abajo, empuja el pecho arriba (Cobra) dejando la cadera en el suelo.",
+    beneficio:"Moviliza la columna torácica rígida y contrarresta horas sentado.",
+    consejo:"Respira profundo al subir en Cobra para expandir la caja torácica." },
+  { icon:"🪝", nombre:"4. Colgado (Dead Hang) / Barra", hora:"07:25 AM y 21:43 PM", series:"2 series x 30-45 seg",
+    como:"Cuélgate de una barra de puerta (o borde firme) con brazos estirados, hombros sueltos hacia las orejas y piernas relajadas. Respira lento y profundo.",
+    beneficio:"Descomprime los discos intervertebrales por gravedad (+1 a 2 cm posturales) y fortalece el agarre.",
+    consejo:"Si no tienes barra aún, haz 'Estiramiento en Niño' en el suelo estirando manos lejos al frente." },
+  { icon:"🧱", nombre:"5. Ángeles en la Pared (Wall Angels)", hora:"07:27 AM", series:"2 series x 10 reps lentas",
+    como:"Espalda baja y cabeza pegadas a la pared, brazos en 'W'. Sube los brazos formando una 'Y' sin despegar codos ni muñecas de la pared.",
+    beneficio:"Fortalece la espalda alta para que la postura recta se mantenga sola sin esfuerzo.",
+    consejo:"Si se despega la espalda baja, adelanta un poco los pies." }
+];
+const ERGONOMIA = {
+  como:"1) Sube el celular a la altura de los ojos (no bajes el cuello). 2) Siéntate con la espalda apoyada o un cojín lumbar. 3) Duerme con almohada delgada boca arriba (sin almohada alta).",
+  beneficio:"De nada sirve estirar 10 min si pasas 8 horas encorvado mirando abajo.",
+  consejo:"Una almohada muy alta empuja el cuello hacia adelante toda la noche."
+};
+
+const FUERZA = [
+  { grupo:"ESPALDA", prio:"ALTA", prioTxt:"ALTA · Anchura y V-Taper", icon:"🦅",
+    ejercicios:[
+      {n:"Remo Invertido bajo Mesa (o Dominadas en puerta)", dias:"Lunes y Jueves", series:"4 x 8-12",
+       tec:"Acuéstate bajo una mesa firme, agarra el borde con manos algo más anchas que los hombros, cuerpo recto como tabla y sube el pecho hacia la mesa.",
+       prog:"Sube reps hasta 12; luego apoya pies sobre una silla o ponte mochila."},
+      {n:"Remo Unilateral con Mochila Cargada", dias:"Lunes y Jueves", series:"3 x 10-12/lado",
+       tec:"Apoya una mano en una silla, espalda recta paralela al piso, jala una mochila llena de libros/botellas hacia tu cadera pegando el codo al cuerpo.",
+       prog:"Cada semana agrega 1 libro o 1 botella de 1L dentro de la mochila."},
+      {n:"Superman + Y-T-W en el Suelo", dias:"Lunes y Jueves", series:"3 x 12-15",
+       tec:"Boca abajo en el piso, eleva pecho y brazos formando una 'Y', luego 'T' y luego 'W' apretando los omóplatos 2 seg arriba.",
+       prog:"Aumenta el tiempo de pausa arriba (de 2 seg a 4 seg)."}
+    ]},
+  { grupo:"HOMBROS", prio:"MAX", prioTxt:"MÁXIMA · Da anchura visual", icon:"🪖",
+    ejercicios:[
+      {n:"Flexiones en Pica (Pike Push-Ups)", dias:"Martes y Jueves", series:"4 x 6-12",
+       tec:"En posición de 'V' invertida (cadera alta), baja la coronilla hacia el suelo formando un triángulo con las manos y empuja fuerte arriba.",
+       prog:"Cuando llegues a 12 reps, sube los pies sobre la cama o una silla."},
+      {n:"Elevaciones Laterales con Botellas / Mochila", dias:"Martes y Jueves", series:"3 x 12-15 + Myo",
+       tec:"De pie con botellas de agua/arena (2-5 L) o bolsas, sube los brazos a los lados hasta la altura del hombro con codos levemente flexionados.",
+       prog:"Al llegar al fallo en la última serie, descansa 15 seg y haz 3-4 reps x 3 veces (Myo-Reps)."},
+      {n:"Pájaros Inclinados (Rear Delt Fly)", dias:"Martes y Jueves", series:"3 x 12-15",
+       tec:"Inclina el torso casi paralelo al suelo con espalda recta y abre los brazos con botellas hacia atrás/arriba apretando la parte trasera del hombro.",
+       prog:"Controla la bajada en 3 segundos lentos para máxima tensión."}
+    ]},
+  { grupo:"ANTEBRAZOS", prio:"MAX", prioTxt:"MÁXIMA · Volumen y agarre", icon:"🤝",
+    ejercicios:[
+      {n:"Rodillo de Muñeca (Palo de Escoba + Cuerda)", dias:"Lunes y Viernes", series:"3 subidas/bajadas",
+       tec:"Ata una cuerda al centro de un palo de escoba con una botella/mochila (2-4 kg) abajo. Brazos al frente, enrolla y desenrolla lento girando muñecas.",
+       prog:"Sube peso de la botella o hazlo sin bajar los brazos hasta quemar."},
+      {n:"Curl de Muñeca Supino y Prono (Apoyado)", dias:"Lunes y Viernes", series:"3 x 15-20 + Myo",
+       tec:"Sentado, apoya antebrazos en tus muslos dejando las muñecas libres. Sube y baja botellas/mochila solo moviendo las muñecas (palmas arriba y palmas abajo).",
+       prog:"Usa técnica 15s de pausa (3+3+3 reps extra) al terminar la última serie."},
+      {n:"Paseo del Granjero / Agarre de Toalla", dias:"Lunes y Viernes", series:"3 x 40-60 seg",
+       tec:"Sostén dos cubetas/bidones de agua pesados (o envuelve una toalla gruesa en las asas de mochilas pesadas) y camina o mantén de pie sin soltar.",
+       prog:"Aumenta los segundos de agarre o usa toalla más gruesa."}
+    ]},
+  { grupo:"ABDOMEN", prio:"MEDIA", prioTxt:"MEDIA · Core y faja", icon:"🧱",
+    ejercicios:[
+      {n:"Plancha RKC (Máxima Tensión)", dias:"Miércoles y Viernes", series:"3 x 30-45 seg",
+       tec:"Apoya antebrazos y puntas de pies. Aprieta glúteos y abdomen al máximo como si intentaras arrastrar los codos hacia los pies (sin moverlos).",
+       prog:"Más tensión = más estímulo en menos tiempo que planchas largas flojas."},
+      {n:"Elevaciones de Piernas Acostado", dias:"Miércoles y Viernes", series:"3 x 10-15",
+       tec:"Acostado boca arriba, manos bajo los glúteos, sube piernas rectas a 90° y baja lento en 3 seg sin que los talones toquen el suelo ni se arquee la espalda.",
+       prog:"Baja cada vez más lento (4 seg) o sostén 2 seg a 15 cm del piso."},
+      {n:"Dead Bug (Bicho Muerto) Lento", dias:"Miércoles y Viernes", series:"3 x 10/lado",
+       tec:"Boca arriba con rodillas a 90° y brazos arriba. Extiende brazo derecho y pierna izquierda casi al suelo manteniendo la espalda baja pegada al piso.",
+       prog:"Exhala todo el aire al extender para activar el transverso."}
+    ]},
+  { grupo:"TREN INFERIOR", prio:"ARM", prioTxt:"ARMONÍA · Piernas y cadera", icon:"🦵",
+    ejercicios:[
+      {n:"Sentadilla Búlgara (En Silla/Cama)", dias:"Miércoles", series:"3 x 8-12/pierna",
+       tec:"Apoya el empeine de un pie atrás sobre una silla/cama y baja con la pierna delantera hasta que el muslo quede paralelo al suelo.",
+       prog:"Sostén una mochila pesada al pecho o botellas en las manos."},
+      {n:"Puente de Glúteo a Una Pierna", dias:"Miércoles", series:"3 x 12-15/pierna",
+       tec:"Boca arriba con una rodilla doblada y la otra pierna estirada al aire, empuja con el talón subiendo la cadera y aprieta glúteo 2 seg arriba.",
+       prog:"Coloca la mochila cargada sobre la cadera."},
+      {n:"Elevación de Talones a Una Pierna", dias:"Miércoles", series:"3 x 15-20/pierna",
+       tec:"Párate con la punta de un pie en un escalón o libro grueso, baja el talón todo lo posible y sube explosivo sosteniendo 2 seg arriba.",
+       prog:"Sostén una botella/mochila en la mano del mismo lado."}
+    ]}
+];
+
+const HABITOS = [
+  { icon:"💧", pilar:"1. Agua Diaria", dato:"2,100 a 2,400 ml/día (50 kg + clima de Milagro)",
+    hacer:"Toma 350 ml al despertar, 500 ml media mañana, 400 ml almuerzo, 500 ml entreno y 400 ml tarde/noche. Sube de 1.5 L a 2.4 L en 2 semanas.",
+    evitar:"Pasar todo el día sin tomar agua y querer tomar 1 litro de golpe en la noche.",
+    impacto:"Menos ojeras, nariz menos hinchada, piel más limpia y mejor rendimiento." },
+  { icon:"😴", pilar:"2. Sueño Reparador", dato:"7.5 a 8.5 horas (antes dormías ~5 h)",
+    hacer:"Acuéstate a una hora fija (ej. 22:00 - 06:00). Deja el celular lejos 30 min antes y duerme boca arriba.",
+    evitar:"Dormir 5 horas y dormir aplastando un lado de la cara contra la almohada.",
+    impacto:"Es el cambio #1 para quitar ojeras, regenerar piel y liberar hormona de crecimiento." },
+  { icon:"🍗", pilar:"3. Alimentación (50 kg)", dato:"2,400 - 2,500 kcal y 90 - 110 g proteína/día",
+    hacer:"Come 4 veces al día: 3-4 huevos en desayuno, pollo/atún/carne/lentejas en almuerzo y cena, más arroz, avena, guineo y maní.",
+    evitar:"Saltarse comidas o entrenar fuerte sin comer suficiente proteína y carbohidratos.",
+    impacto:"Rellena la 'cara chupada' y permite construir hombros, espalda y antebrazos." },
+  { icon:"💇", pilar:"4. Cabello Sano", dato:"Lavar 3 veces por semana (ej. L-X-V)",
+    hacer:"Usa champú suave sin sulfatos, acondicionador solo en puntas, agua tibia o fría y seca presionando suave con toalla.",
+    evitar:"Lavar con champú todos los días, usar agua caliente o frotar fuerte con la toalla.",
+    impacto:"Cabello con más brillo, menos frizz y menos caída por quiebre." },
+  { icon:"📅", pilar:"5. Frecuencia de Entreno", dato:"5 días (Lunes a Viernes) + Sáb/Dom descanso",
+    hacer:"Entrena fuerte 45-50 min L-V y usa Sábado/Domingo para caminar 25 min, estirar postura y comer bien.",
+    evitar:"Entrenar 6-7 días seguidos durmiendo poco; sobreentrena y frena el crecimiento.",
+    impacto:"Recuperación total para progresar en repeticiones y peso cada semana." },
+  { icon:"📸", pilar:"6. Paciencia Realista", dato:"Cara/hinchazón: 2-4 sem · Músculo: 4-12 sem",
+    hacer:"Tómate 1 foto frontal y 1 de perfil con la misma luz el Día 1 y el Día 30 para medir cambios reales.",
+    evitar:"Compararte cada día en el espejo buscando cambios instantáneos en 3 días.",
+    impacto:"Constancia diaria = cambio visible en rostro, postura y tren superior al mes." }
+];
+
+const FUENTES = [
+  { t:"Péptidos en Pestañas (Ensayo Clínico)", u:"https://pubmed.ncbi.nlm.nih.gov/38572527/" },
+  { t:"Minoxidil en Cejas (Uso y Precauciones)", u:"https://istanbul-care.com/blog/minoxidil-eyebrows-growth-benefits/" },
+  { t:"Activos Despigmentantes (Vit C / Niacinamida / Azelaico)", u:"https://www.glowbareskin.com/library/blogs/best-face-serum-for-pigmentation" },
+  { t:"Ingredientes para Ojeras (Cafeína / Péptidos)", u:"https://ycode.co/blogs/journal/best-ingredients-for-dark-circles" },
+  { t:"Postura, Cifosis y Chin Tucks", u:"https://www.healthline.com/health/exercise-fitness/kyphosis-exercises" },
+  { t:"Hipertrofia y Frecuencia Semanal (Progressive Overload)", u:"https://strive-workout.com/2026/01/29/progressive-overload-training-program/" },
+  { t:"Hidratación por Peso (30-35 ml/kg)", u:"https://www.hydratis.co/en/blogs/blog/hydration-for-athletes-how-much-water-to-drink-to-stay-at-your-best-1" }
+];
+
+/* ================= ESTADO ================= */
+const store = {
+  get(k,def){ try{ return JSON.parse(localStorage.getItem(k)) ?? def; }catch(e){ return def; } },
+  set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+};
+const todayISO = () => new Date().toISOString().slice(0,10);
+
+function checklistItems(){
+  const dow = new Date().getDay();
+  const finSemana = (dow===0 || dow===6);
+  const G={1:"Espalda · Antebrazos",2:"Hombros",3:"Abdomen · Piernas",4:"Espalda · Hombros",5:"Antebrazos · Abdomen"};
+  return [
+    { id:"am1", tag:"am", tagTxt:"Mañana", txt:"Rostro AM: limpiador suave + Vitamina C (10-20%) + Niacinamida 5% + hidratante ligero + SPF 50+ obligatorio." },
+    { id:"am2", tag:"am", tagTxt:"Mañana", txt:"Ojos AM: compresa fría 2 min + contorno con cafeína." },
+    { id:"am3", tag:"am", tagTxt:"Mañana", txt:"Al despertar: 350 ml de agua + compresa fría en los costados de la nariz." },
+
+    { id:"po1", tag:"post", tagTxt:"Postura", txt:"Chin Tucks 3 series × 12 reps (mantén 5 seg) + Wall Angels 2 series × 10 reps lentos." },
+    { id:"po2", tag:"post", tagTxt:"Postura", txt:"Apertura de pecho en marco: 2 series × 30 seg por lado, hombros atrás y espalda larga." },
+    { id:"po3", tag:"post", tagTxt:"Postura", txt:"Movilidad de columna: Gato-Vaca 10 reps lentas + Cobra 3 × 20 seg, respirando profundo al subir." },
+
+    finSemana
+      ? { id:"trr", tag:"rest", tagTxt:"Descanso", txt:"Descanso activo: caminar 25 min, estirar postura y comer bien; hoy sin peso fuerte." }
+      : { id:"tr1", tag:"train", tagTxt:"Entreno", txt:`Entreno de fuerza hoy (45-50 min) · ${G[dow]||"Rutina"} · técnica, series y progresión en la pestaña 💪 Fuerza.` },
+
+    { id:"fd1", tag:"food", tagTxt:"Comida", txt:"Desayuno completo: 3-4 huevos o tu proteína + avena/arroz/pan + fruta; nunca lo saltes." },
+    { id:"fd2", tag:"food", tagTxt:"Comida", txt:"Almuerzo equilibrado: proteína (pollo, atún, carne o lentejas) + carbohidrato (arroz, guineo o papa) + verdura." },
+    { id:"fd3", tag:"food", tagTxt:"Comida", txt:"Cena ligera y nutritiva: proteína suave + carbohidrato, poca sal y nada de frituras nocturnas." },
+
+    { id:"pm1", tag:"pm", tagTxt:"Noche", txt:"Rostro PM: limpiador suave + Ácido Azelaico 10% o Alfa Arbutina 2% + hidratante." },
+    { id:"pm2", tag:"pm", tagTxt:"Noche", txt:"Ojos PM: contorno con Retinol/Retinal suave o Péptidos de colágeno + masaje linfático suave hacia las sienes." },
+    { id:"pm3", tag:"pm", tagTxt:"Noche", txt:"Cejas: sérum de Péptidos diario (o Minoxidil 2% SOLO en la línea de la ceja, con hisopo, sin escurrir)." },
+    { id:"pm4", tag:"pm", tagTxt:"Noche", txt:"Pestañas: sérum de Péptidos + Glicosaminoglicanos en la raíz superior (1 min). Nunca Minoxidil cerca de ojos." },
+    { id:"pm5", tag:"pm", tagTxt:"Noche", txt:"Postura PM: Dead Hang 2 × 30-45 seg (o Estiramiento de Niño con manos estiradas al frente) + Cobra." },
+    { id:"pm6", tag:"pm", tagTxt:"Noche", txt:"Descanso nocturno: cena baja en sal, dormir 100% boca arriba con almohada baja (7.5-8.5 h)." }
+  ];
+}
+function dayData(){ const all=store.get("g30_checks",{}); return all[todayISO()]||{items:{},water:[]}; }
+function saveDayData(d){ const all=store.get("g30_checks",{}); all[todayISO()]=d; store.set("g30_checks",all); fbSync(); }
+function completedDays(){ return store.get("g30_done",[]); }
+
+/* ================= PERFIL Y PLAN PERSONALIZADO ================= */
+function profile(){ return store.get("g30_profile",null); }
+const GOAL_META={
+  volumen:["Volumen y músculo · intensidad progresiva fuerte","Entrena 45–50 min L–V y sube reps o peso cada semana; come con energía suficiente."],
+  define:["Definición · ritmo moderado","Ritmo constante ~40–45 min, buena proteína y comidas ordenadas."],
+  salud:["Salud y energía · ritmo suave y constante","Empieza suave, sin forzar; gana primero el hábito diario."],
+  piel:["Piel, postura y cara · ritmo constante","Constancia suave diaria; el agua y el movimiento apoyan la piel."]
+};
+function plan(){
+  const p=profile(); if(!p) return null;
+  const ml=Math.round((Number(p.weight)||60)*36+250);
+  const cups=Math.max(6,Math.min(10,Math.round(ml/350)));
+  const level=GOAL_META[p.goal]||GOAL_META.salud;
+  return {p,ml,cups,level};
+}
+function waterGoal(){ const pl=plan(); return pl?pl.cups:7; }
+
+function refreshTodayDone(cur){
+  const allItems=checklistItems().every(x=>cur.items[x.id]);
+  const allWater=(cur.water||[]).filter(Boolean).length===waterGoal();
+  const d=completedDays(); const idx=d.indexOf(todayISO());
+  if(allItems&&allWater){ if(idx<0){ d.push(todayISO()); store.set("g30_done",d); fbSync(); } return true; }
+  if(idx>=0){ d.splice(idx,1); store.set("g30_done",d); fbSync(); }
+  return false;
+}
+function streakWatcher(){
+  const st=streak(); const today=todayISO();
+  const meta=store.get("g30_streakMeta",{date:"",last:0,lost:false});
+  if(meta.date!==today){
+    const lost=meta.last>0 && st===0;
+    store.set("g30_streakMeta",{date:today,last:st,lost});
+    return {st,lost};
+  }
+  return {st,lost:meta.lost};
+}
+function streak(){
+  const d=completedDays(); if(!d.length) return 0;
+  let c=0; const t=new Date();
+  if(!d.includes(t.toISOString().slice(0,10))) t.setDate(t.getDate()-1);
+  while(d.includes(t.toISOString().slice(0,10))){ c++; t.setDate(t.getDate()-1); }
+  return c;
+}
+const MSG=[[0,"🌱 Acabas de empezar. Lo más difícil es el primer paso. ¡Lo diste!"],[10,"💪 Ya hay movimiento. Tu cuerpo empieza a notar el cambio."],[25,"✨ Vas genial. Lo que haces hoy se ve en tu cara en 2 semanas."],[40,"🔥 La mayoría se rinde aquí. Tú no eres la mayoría."],[55,"🚀 Más de la mitad del camino. Tu constancia vale oro."],[75,"🏆 Casi llegas. Imagínate cómo te verás al terminar."],[100,"🎉 ¡Primera meta de 30 días! Los cambios ya se notan; ahora toca sostener el hábito y seguir a la siguiente fase."]];
+function motivacion(p){ let m=MSG[0][1]; for(const[l,msg] of MSG){ if(p>=l) m=msg; } return m; }
+
+/* ================= PERFIL: Firebase (correo + Google) + modo local ================= */
+// Pega aquí la configuración de tu proyecto Firebase (Authentication y Firestore).
+// Déjalo vacío ({}) para seguir en modo local sin cuentas.
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyCSf62-L4-v_sDvGVLdNYk9Dci1Xl_ZRI4",
+  authDomain:"habitos-b0a26.firebaseapp.com",
+  projectId:"habitos-b0a26",
+  storageBucket:"habitos-b0a26.firebasestorage.app",
+  messagingSenderId:"760731236516",
+  appId:"1:760731236516:web:ac340c6c787dc139620e31",
+  measurementId:"G-7GSBL01P50"
+};
+let FB=null;
+function getUser(){ return store.get("g30_user",null); }
+function saveUser(u){ store.set("g30_user",u); if(FB&&FB.ready) fbSync(); }
+
+function userBar(){
+  const u=getUser();
+  if(u){ return `<div class="user-chip">
+    ${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}
+    <div class="u-txt"><b>¡Hola, ${u.name||"usuario"}!</b><span>${u.email?(u.provider==="firebase"?"☁️ Cuenta sincronizada · ":"")+u.email:"Perfil guardado en este dispositivo"}</span></div>
+    <span class="user-spacer"></span><button class="link-btn" id="logoutBtn">Salir</button>
+  </div>`; }
+  if(!IS_FILE && FB && FB.ready) return fbAuthPanel();
+  return localPanel();
+}
+function localPanel(){
+  return `<div class="card login-card">
+    <h3>🔐 Tu perfil local</h3>
+    <div class="sub">App sin conexión: escribe tu nombre para personalizarla; el progreso se guarda en este dispositivo.</div>
+    <div class="row"><input class="wiz-input" id="localName" maxlength="24" placeholder="Escribe tu nombre"><button class="wiz-btn" id="localGo" style="margin-top:0;width:auto;padding:12px 18px">Listo</button></div>
+    <div class="hint">En el APK o archivo local no se usan cuentas de Google; el modo nube aparece al publicarse en una URL https.</div>
+  </div>`;
+}
+function fbAuthPanel(){
+  const ready=FB&&FB.ready;
+  return `<div class="card login-card">
+    <h3>🔐 Tu cuenta con Firebase</h3>
+    <div class="sub">Crear cuenta con correo y contraseña, o entrar con Google. Tu racha y tus tareas se guardan en la nube.</div>
+    <div class="row"><input class="wiz-input" id="authEmail" type="email" placeholder="correo@gmail.com" autocomplete="email" ${ready?"":"disabled"}></div>
+    <div class="row"><input class="wiz-input" id="authPass" type="password" placeholder="contraseña (mínimo 6 caracteres)" autocomplete="current-password" ${ready?"":"disabled"}></div>
+    <div class="auth-msg" id="authMsg">${ready?"":"Conecta tu firebaseConfig para activar este cuadro de inicio."}</div>
+    <button class="wiz-btn" id="fbRegister">Crear cuenta con correo</button>
+    <button class="wiz-btn ghost" id="fbLogin">Entrar con correo</button>
+    <div class="or">o</div>
+    <button class="g-btn" id="fbGoogle">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.5 35.1 26.9 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.3 5.6l6.2 5.2C36.9 39.4 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Iniciar sesión con Google
+    </button>
+  </div>`;
+}
+function fbMsg(t){ const el=document.getElementById("authMsg"); if(el) el.textContent=t; }
+const FB_ERR={
+  "auth/invalid-email":"Ese correo no es válido.",
+  "auth/weak-password":"La clave debe tener al menos 6 caracteres.",
+  "auth/email-already-in-use":"Ese correo ya tiene cuenta: usa Entrar con correo.",
+  "auth/user-not-found":"No existe esa cuenta: primero pulsa Crear cuenta.",
+  "auth/wrong-password":"Contraseña incorrecta.",
+  "auth/invalid-credential":"Correo o contraseña incorrectos, o el proveedor no está activado.",
+  "auth/operation-not-allowed":"Correo/contraseña desactivado en Firebase: Authentication → Sign-in method → habilita Correo electrónico.",
+  "auth/unauthorized-domain":"Dominio no autorizado: en Authentication → Settings → Authorized domains agrega my.dolawork.site.",
+  "auth/popup-blocked":"El navegador bloqueó la ventana de Google; permite ventanas emergentes para esta página.",
+  "auth/popup-closed-by-user":"Ventana de Google cerrada antes de terminar; inténtalo de nuevo.",
+  "auth/access_denied":"Google rechazó el acceso: en OAuth consent screen agrega tu correo como Test user.",
+  "auth/configuration-not-found":"Authentication no está habilitado en este proyecto de Firebase.",
+  "auth/network-request-failed":"Sin conexión a internet; revisa la red."
+};
+const IS_FILE = location.protocol==="file:";
+async function fbInit(){
+  if(IS_FILE || !FIREBASE_CONFIG.apiKey) return;
+  try{
+    const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const {getAuth,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+    const {getFirestore,doc,getDoc,setDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const app=initializeApp(FIREBASE_CONFIG);
+    const auth=getAuth(app); const db=getFirestore(app);
+    FB={ready:true,auth,db,doc,getDoc,setDoc,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile};
+    FB.onAuthStateChanged(auth,async user=>{
+      if(user){
+        await fbLoad(user.uid);
+        saveUser({name:user.displayName||user.email.split("@")[0],email:user.email,photo:user.photoURL||"",provider:"firebase"});
+      }else{
+        localStorage.removeItem("g30_user");
+      }
+      render();
+    });
+  }catch(e){ console.warn("Firebase no cargó",e); }
+}
+let fbTimer=null;
+function fbSync(){
+  if(!FB||!FB.ready||!FB.auth.currentUser) return;
+  clearTimeout(fbTimer);
+  fbTimer=setTimeout(async()=>{
+    try{
+      const uid=FB.auth.currentUser.uid;
+      await FB.setDoc(FB.doc(FB.db,"users",uid),{
+        checks:store.get("g30_checks",{}),
+        done:store.get("g30_done",[]),
+        profile:store.get("g30_profile",null),
+        updatedAt:Date.now()
+      },{merge:true});
+    }catch(e){}
+  },800);
+}
+async function fbLoad(uid){
+  try{
+    const snap=await FB.getDoc(FB.doc(FB.db,"users",uid));
+    if(!snap.exists()) return;
+    const d=snap.data();
+    if(d.checks) store.set("g30_checks",d.checks);
+    if(Array.isArray(d.done)){ const cur=store.get("g30_done",[]); store.set("g30_done",[...new Set([...cur,...d.done])]); }
+    if(d.profile) store.set("g30_profile",d.profile);
+  }catch(e){}
+}
+function fbBindAuth(){
+  if(!FB||!FB.ready){
+    ["fbRegister","fbLogin","fbGoogle"].forEach(id=>{
+      const b=document.getElementById(id);
+      if(b) b.addEventListener("click",()=>fbMsg("Falta conectar el firebaseConfig del proyecto en el código."));
+    });
+    return;
+  }
+  const reg=document.getElementById("fbRegister");
+  if(reg) reg.addEventListener("click",async()=>{
+    const email=document.getElementById("authEmail").value.trim();
+    const pass=document.getElementById("authPass").value;
+    try{
+      const cred=await FB.createUserWithEmailAndPassword(FB.auth,email,pass);
+      await FB.updateProfile(cred.user,{displayName:email.split("@")[0]});
+      fbMsg("✅ Cuenta creada. Bienvenido.");
+    }catch(e){ fbMsg(`${FB_ERR[e.code]||"No se pudo crear la cuenta."}  · código: ${e.code||"desconocido"}`); }
+  });
+  const log=document.getElementById("fbLogin");
+  if(log) log.addEventListener("click",async()=>{
+    const email=document.getElementById("authEmail").value.trim();
+    const pass=document.getElementById("authPass").value;
+    try{ await FB.signInWithEmailAndPassword(FB.auth,email,pass); }
+    catch(e){ fbMsg(`${FB_ERR[e.code]||"No se pudo iniciar sesión."}  · código: ${e.code||"desconocido"}`); }
+  });
+  const g=document.getElementById("fbGoogle");
+  if(g) g.addEventListener("click",async()=>{
+    g.disabled=true; g.textContent="Abriendo Google…";
+    try{ await FB.signInWithPopup(FB.auth,new FB.GoogleAuthProvider()); }
+    catch(e){
+      if(e.code==="auth/popup-blocked"||e.code==="auth/popup-closed-by-user"){
+        try{ await FB.signInWithRedirect(FB.auth,new FB.GoogleAuthProvider()); return; }
+        catch(e2){ fbMsg(`${FB_ERR[e2.code]||"No se pudo entrar con Google."} · código: ${e2.code||"desconocido"}`); }
+      }else{
+        fbMsg(`${FB_ERR[e.code]||"No se pudo entrar con Google."} · código: ${e.code||"desconocido"}`);
+      }
+      g.disabled=false; g.innerHTML='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.5 35.1 26.9 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.3 5.6l6.2 5.2C36.9 39.4 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Iniciar sesión con Google';
+    }
+  });
+}
+
+/* ================= RENDER ================= */
+const app=document.getElementById("app");
+const DOW=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+function greeting(){ const h=new Date().getHours(); if(h<12) return "Buenos días"; if(h<18) return "Buenas tardes"; return "Buenas noches"; }
+
+function render(){
+  const loggedIn=FB&&FB.ready&&FB.auth.currentUser;
+  if(!profile()&&!loggedIn){ renderWizard(); return; }
+  const view=(location.hash||"#/hoy").replace("#/","")||"hoy";
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  if(view==="hoy") viewHoy(); else if(view==="facial") viewFacial();
+  else if(view==="postura") viewPostura(); else if(view==="fuerza") viewFuerza();
+  else if(view==="habitos") viewHabitos(); else if(view==="fuentes") viewFuentes();
+  else viewHoy();
+}
+
+function viewHoy(){
+  const items=checklistItems(); const dd=dayData();
+  const doneCount=items.filter(i=>dd.items[i.id]).length;
+  const done=completedDays(); const prog=Math.min(done.length,30); const pct=Math.round(prog/30*100);
+  const {st,lost}=streakWatcher(); const dow=new Date().getDay(); const finSemana=(dow===0||dow===6);
+  const water=dd.water||[]; const vasos=water.filter(Boolean).length;
+  const pl=plan(); const wGoal=waterGoal(); const u=getUser();
+  const firstName=u&&u.name?u.name.trim().split(/\s+/)[0]:"campeón";
+  const G={1:"ESPALDA · ANTEBRAZOS",2:"HOMBROS",3:"ABDOMEN · PIERNAS",4:"ESPALDA · HOMBROS",5:"ANTEBRAZOS · ABDOMEN"};
+  const entrenoTxt = finSemana ? "Descanso activo" : (G[dow]||"—");
+  const groups={
+    am:items.filter(i=>i.tag==="am"),
+    post:items.filter(i=>i.tag==="post"),
+    train:items.filter(i=>i.tag==="train"||i.tag==="rest"),
+    food:items.filter(i=>i.tag==="food"),
+    pm:items.filter(i=>i.tag==="pm")
+  };
+  const gc=k=>groups[k].filter(i=>dd.items[i.id]).length;
+  const pct2 = Math.min(done.length/365*100,100);
+
+  let html=`
+  <div class="hero-banner">
+    <span class="badge">Reto 30 días · Cambio real, no magia</span>
+    <h1>${greeting()}, <span class="g">${firstName} ✨</span></h1>
+    <p><span class="fecha">${DOW[dow]}</span> · Bloque AM al despertar (10 min) y bloque PM antes de dormir (10 min)</p>
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat flame ${st>0?"lit":""}"><div class="tile">🔥</div><div class="num">${st>0?`<span class="flame-pop">${st}</span>`:"—"}</div><div class="lbl">Racha días</div></div>
+    <div class="stat tasks"><div class="tile">✅</div><div class="num">${doneCount}/${items.length}</div><div class="lbl">Tareas hoy</div></div>
+    <div class="stat goal"><div class="tile">💧</div><div class="num">${vasos}/${wGoal}</div><div class="lbl">Vasos de agua</div></div>
+  </div>
+
+  ${userBar()}
+
+  ${st>0?`<div class="streak-fire">
+    <div class="fire-stage">
+      <span class="flame-big">🔥</span>
+      <span class="spark" style="--d:0s">✦</span><span class="spark" style="--d:.6s">✧</span><span class="spark" style="--d:1.2s">✦</span><span class="spark" style="--d:1.8s">✧</span>
+    </div>
+    <div class="fire-side">
+      <b>¡Racha encendida! ${st} día${st>1?"s":""} seguido${st>1?"s":""}</b>
+      <span>Cada día completo alimenta el fuego · sigue sin apagarlo.</span>
+    </div>
+  </div>`:""}
+
+  ${lost?`<div class="lost-fire">
+    <div class="stage">
+      <span class="flame-sad">🕯️</span>
+      <span class="smoke" style="--d:0s">💨</span><span class="smoke" style="--d:1.1s">·</span>
+    </div>
+    <div class="lost-side">
+      <b>La racha se apagó</b>
+      <span>No pasa nada: hoy completa tareas + agua y la prendes de nuevo. Sin culpa, sin pausa.</span>
+    </div>
+  </div>`:""}
+
+  ${pl?`<div class="card profile-card">
+    <div class="ph"><span class="tile">🧭</span><h3>Tu plan personalizado</h3></div>
+    <div class="pgrid">
+      <div><b>${pl.p.gender==="mujer"?"Mujer":"Hombre"}</b><span>perfil</span></div>
+      <div><b>${pl.p.age} años</b><span>edad</span></div>
+      <div><b>${pl.p.weight} kg</b><span>peso</span></div>
+      <div><b>${pl.p.height} cm</b><span>estatura</span></div>
+    </div>
+    <div class="p-line">💧 Agua ideal: <b>~${pl.ml} ml al día</b> (${pl.cups} vasos de ~350 ml) según tu peso.</div>
+    <div class="p-line">🏋️ Entreno: <b>${pl.level[0]}</b> — ${pl.level[1]}</div>
+    ${pl.p.motive?`<div class="p-motive">💬 Tu motivo: “${pl.p.motive}”</div>`:""}
+  </div>`:""}
+
+  <div class="card tank-card">
+    <div class="tank-head"><h3>🌊 Tanque · meta inicial de 30 días</h3><span class="chip dur">${prog} de 30</span></div>
+    <div class="tank">
+      <div class="liquid" id="liquid">
+        <svg class="wave w1" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q25 0 50 8 T100 8 T150 8 T200 8 V16 H0 Z"/></svg>
+        <svg class="wave w2" viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 10 Q25 3 50 10 T100 10 T150 10 T200 10 V16 H0 Z"/></svg>
+        <span class="bubble" style="left:18%;animation-delay:.2s"></span>
+        <span class="bubble" style="left:42%;animation-delay:1.1s"></span>
+        <span class="bubble" style="left:66%;animation-delay:2s"></span>
+        <span class="bubble" style="left:84%;animation-delay:.7s"></span>
+      </div>
+      <div class="tank-label"><b>${pct}%</b><span>primera meta</span></div>
+    </div>
+    <div class="tank-msg">${motivacion(pct)}</div>
+    <div class="tank-sub">El agua sube cada día que completas tu rutina · cara e hinchazón se notan mejor entre la semana 2 y 4</div>
+  </div>
+
+  <div class="card agenda">
+    <h3>🗓️ ${DOW[dow]} · Tu plan de hoy</h3>
+    <div class="a-row"><span class="ic">🌅</span><span class="t">Rutina de mañana</span><span class="v">${gc("am")}/${groups.am.length}</span></div>
+    <div class="a-row"><span class="ic">🧍</span><span class="t">Postura y movilidad</span><span class="v">${gc("post")}/${groups.post.length}</span></div>
+    <div class="a-row"><span class="ic">🏋️</span><span class="t">${finSemana?"Descanso activo":"Entreno de fuerza"}</span><span class="v">${finSemana?entrenoTxt:(gc("train")?"✅ hecho":"⏳ pendiente")}</span></div>
+    <div class="a-row"><span class="ic">🥗</span><span class="t">Tres comidas completas</span><span class="v">${gc("food")}/3</span></div>
+    <div class="a-row"><span class="ic">💧</span><span class="t">Hidratación · ~${pl?pl.ml:2250} ml</span><span class="v">${vasos}/${wGoal} vasos</span></div>
+    <div class="a-row"><span class="ic">🌙</span><span class="t">Rutina de noche</span><span class="v">${gc("pm")}/${groups.pm.length}</span></div>
+  </div>
+
+  <div class="card const">
+    <h3>∞ Constancia acumulada <span class="chip time">sin fecha de cierre</span></h3>
+    <div class="bar2"><i id="barConst" style="width:${pct2}%"></i></div>
+    <div class="sub2"><b>${done.length}</b> días completos · cada día que marcas empuja esta barra hacia adelante</div>
+  </div>`;
+
+  const sections=[
+    ["am","🌅","Rutina de la Mañana"],
+    ["post","🧍","Postura y Movilidad"],
+    ["train","🏋️","Fuerza del Día"],
+    ["food","🥗","Tres Comidas Completas"],
+    ["pm","🌙","Rutina de la Noche"]
+  ];
+  sections.forEach(([k,emo,tit])=>{
+    if(!groups[k].length) return;
+    html+=`<div class="section-title"><span class="emo-tile">${emo}</span> ${tit} <span class="bar"></span></div>`;
+    groups[k].forEach(i=>{ html+=checkItemHtml(i,dd.items[i.id]); });
+  });
+
+  html+=`
+  <div class="card water-card">
+    <h3>💧 Agua de hoy · ~${pl?pl.ml:2250} ml (${wGoal} vasos × ~350 ml)</h3>
+    <div class="cups">`;
+  for(let n=0;n<wGoal;n++) html+=`<div class="drop ${water[n]?"on":""}" data-cup="${n}"></div>`;
+  html+=`</div>
+    <div class="water-meta"><b>${vasos} vasos</b> · ${(vasos*0.35).toFixed(2)} L · Reparte el agua durante el día y no la trages toda de golpe en la noche.</div>
+  </div>
+
+  <button class="reset-btn" id="editProfileBtn">✏️ Editar mis datos del plan</button>
+  <button class="reset-btn" id="resetBtn">🔄 Reiniciar todo el progreso</button>
+  <footer>Basado en tu guía: estética facial, postura/columna, fuerza en casa y hábitos con respaldo científico.<br>Marca cada tarea al cumplirla; el avance se guarda en este dispositivo.</footer>`;
+
+  app.innerHTML=html;
+  const liquid=document.getElementById("liquid"); if(liquid) liquid.style.height=pct+"%";
+
+  const logoutBtn=document.getElementById("logoutBtn");
+  if(logoutBtn) logoutBtn.addEventListener("click",async()=>{
+    try{ if(FB&&FB.ready&&FB.auth){ await FB.signOut(); } }catch(e){}
+    localStorage.removeItem("g30_user");
+    render();
+  });
+  const localGo=document.getElementById("localGo");
+  if(localGo) localGo.addEventListener("click",()=>{
+    const n=(document.getElementById("localName").value||"").trim();
+    if(n){ saveUser({name:n}); render(); }
+  });
+  fbBindAuth();
+
+  app.querySelectorAll(".check-item").forEach(el=>el.addEventListener("click",()=>{
+    const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
+    const cur=dayData(); cur.items[el.dataset.id]=!cur.items[el.dataset.id]; saveDayData(cur);
+    const ok=refreshTodayDone(cur);
+    if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
+    render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
+  }));
+  app.querySelectorAll(".drop").forEach(el=>el.addEventListener("click",()=>{
+    const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
+    const cur=dayData(); cur.water=cur.water||[]; cur.water[+el.dataset.cup]=!cur.water[+el.dataset.cup]; saveDayData(cur);
+    const ok=refreshTodayDone(cur);
+    if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
+    render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
+  }));
+  document.getElementById("editProfileBtn").addEventListener("click",()=>{
+    if(confirm("¿Volver a responder las preguntas del plan? Tu progreso de días se conserva.")){
+      localStorage.removeItem("g30_profile"); render();
+    }
+  });
+  document.getElementById("resetBtn").addEventListener("click",()=>{
+    if(confirm("¿Borrar todo el progreso guardado? Esta acción no se puede deshacer.")){
+      localStorage.removeItem("g30_checks"); localStorage.removeItem("g30_done"); render();
+    }
+  });
+}
+
+function checkItemHtml(i,done){
+  return `<div class="check-item ${done?"done":""}" data-id="${i.id}">
+    <div class="box">✔</div>
+    <div class="txt"><span class="tag tag-${i.tag}">${i.tagTxt}</span><br><span class="t">${i.txt}</span></div>
+  </div>`;
+}
+
+function todayTrainHtml(){
+  const dow=new Date().getDay(); const finSemana=(dow===0||dow===6);
+  const map={
+    1:[["ESPALDA",["Remo Invertido bajo Mesa","Remo Unilateral con Mochila","Superman + Y-T-W"]],["ANTEBRAZOS",["Rodillo de Muñeca","Curl de Muñeca Supino/Prono","Paseo del Granjero / Agarre de Toalla"]]],
+    2:[["HOMBROS",["Flexiones en Pica (Pike)","Elevaciones Laterales con Botellas","Pájaros Inclinados (Rear Delt Fly)"]]],
+    3:[["ABDOMEN",["Plancha RKC","Elevaciones de Piernas","Dead Bug Lento"]],["TREN INFERIOR",["Sentadilla Búlgara","Puente de Glúteo a Una Pierna","Elevación de Talones a Una Pierna"]]],
+    4:[["ESPALDA",["Remo Invertido bajo Mesa","Remo Unilateral con Mochila","Superman + Y-T-W"]],["HOMBROS",["Flexiones en Pica (Pike)","Elevaciones Laterales con Botellas","Pájaros Inclinados (Rear Delt Fly)"]]],
+    5:[["ANTEBRAZOS",["Rodillo de Muñeca","Curl de Muñeca Supino/Prono","Paseo del Granjero / Agarre de Toalla"]],["ABDOMEN",["Plancha RKC","Elevaciones de Piernas","Dead Bug Lento"]]]
+  };
+  let h=`<div class="card today-train"><h3>🏋️ Hoy toca: ${finSemana?"Descanso activo (Sáb/Dom)":"Entreno de fuerza · 45-50 min"}</h3>`;
+  if(finSemana){
+    h+=`<div class="ex-line">🚶 Camina 25 min</div><div class="ex-line">🧍 Estira postura (Gato-Vaca + Cobra + Dead Hang)</div><div class="ex-line">🥗 Come bien y duerme 7.5-8.5 h: la recuperación hace crecer el músculo.</div>`;
+  }else{
+    (map[dow]||[]).forEach(([g,exs])=>{ h+=`<div class="ex-line"><b>${g}:</b> ${exs.join(" · ")}</div>`; });
+    h+=`<div class="ex-line" style="color:var(--muted)">👉 Detalle, series y progresión en la pestaña 💪 Fuerza.</div>`;
+  }
+  return h+"</div>";
+}
+
+function viewFacial(){
+  let html=`<div class="hero plain"><span class="badge">Módulo 1 · Rostro</span><h1>🧴 <span class="g">Facial y Piel</span></h1><p>AM al despertar · PM antes de dormir · todo paso a paso comprobado</p></div>`;
+  html+=`<div class="card tipmin">
+    <h3>🧪 Principio de oro: menos productos, mejores resultados</h3>
+    <div class="row-lt">Por cada zona usa <b>1, máximo 2–3 productos</b> por rutina diaria. Más cantidad no equivale a más efecto.</div>
+    <div class="row-lt">🌅 <b>Orden simple AM:</b> limpiador → Vitamina C / Niacinamida → hidratante → <b>SPF 50+ obligatorio</b>.</div>
+    <div class="row-lt">🌙 <b>Orden simple PM:</b> limpiador → tratamiento (Azelaico / Alfa Arbutina o retinol suave de ojos) → hidratante.</div>
+    <div class="row-lt">⚠️ Sobrecargar la piel con muchos sérumes puede irritarla y anular el resultado: constancia + pocos activos bien aplicados es lo que gana.</div>
+  </div>`;
+  const grupos=[["AM","🌅","Mañana (AM)",f=>f.mom==="AM"],["AM+PM","👁️","Ojos y Ojeras (AM + PM)",f=>f.mom==="AM+PM"],["PM","🌙","Noche (PM)",f=>f.mom==="PM"],["DÍA","🗓️","Hábito del día completo",f=>f.mom==="DÍA"]];
+  grupos.forEach(([key,emo,tit,filt])=>{
+    html+=`<div class="section-title"><span class="emo-tile">${emo}</span> ${tit} <span class="bar"></span></div>`;
+    FACIAL.filter(filt).forEach(f=>{
+      html+=`<div class="card">
+        <h3>${f.icon} ${f.zona}</h3>
+        <div class="chips"><span class="chip time">🕒 ${f.hora}</span><span class="chip dur">⏱️ ${f.dur}</span></div>
+        <ul class="steps">${f.pasos.map(p=>`<li>${p}</li>`).join("")}</ul>
+        <div class="why"><b>✅ Por qué funciona:</b> ${f.why}</div>
+        <div class="note"><b>⚠️ Nota clave:</b> ${f.nota}</div>
+      </div>`;
+    });
+  });
+  app.innerHTML=html;
+}
+
+function viewPostura(){
+  let html=`<div class="hero plain"><span class="badge">Módulo 2 · Columna</span><h1>🧍 <span class="g">Postura y Columna</span></h1><p>Descomprimir vértebras, corregir cuello adelantado y recuperar 1–3 cm de estatura postural</p></div>`;
+  POSTURA.forEach(p=>{
+    html+=`<div class="card">
+      <h3>${p.icon} ${p.nombre}</h3>
+      <div class="chips"><span class="chip time">🕒 ${p.hora}</span><span class="chip dur">🔁 ${p.series}</span></div>
+      <ul class="steps"><li>${p.como}</li></ul>
+      <div class="why"><b>✅ Beneficio:</b> ${p.beneficio}</div>
+      <div class="note"><b>⚠️ Consejo clave:</b> ${p.consejo}</div>
+    </div>`;
+  });
+  html+=`<div class="card">
+    <h3>🪑 Ergonomía diaria (todo el día)</h3>
+    <ul class="steps"><li>${ERGONOMIA.como}</li></ul>
+    <div class="why"><b>✅ Beneficio:</b> ${ERGONOMIA.beneficio}</div>
+    <div class="note"><b>⚠️ Consejo clave:</b> ${ERGONOMIA.consejo}</div>
+  </div>`;
+  app.innerHTML=html;
+}
+
+function viewFuerza(){
+  let html=`<div class="hero plain"><span class="badge">Módulo 3 · Sin gym</span><h1>💪 <span class="g">Fuerza en Casa</span></h1><p>Espalda · Hombros · Antebrazos · Abdomen · Pierna · Entrena L–V, descansa Sáb/Dom</p></div>`;
+  FUERZA.forEach(g=>{
+    html+=`<div class="section-title"><span class="emo-tile">${g.icon}</span> ${g.grupo} <span class="chip prio-${g.prio}">${g.prioTxt}</span> <span class="bar"></span></div><div class="egrid">`;
+    g.ejercicios.forEach(e=>{
+      html+=`<div class="card">
+        <h3>${e.n}</h3>
+        <div class="chips"><span class="chip time">📅 ${e.dias}</span><span class="chip dur">🔁 ${e.series}</span></div>
+        <ul class="steps"><li><b>Técnica:</b> ${e.tec}</li><li><b>Cómo progresar:</b> ${e.prog}</li></ul>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  app.innerHTML=html;
+}
+
+function viewHabitos(){
+  let html=`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos para el cambio en 30 días</p></div><div class="hab-grid">`;
+  HABITOS.forEach(h=>{
+    html+=`<div class="card hab">
+      <div class="head"><div class="tile">${h.icon}</div><h3 style="margin:0">${h.pilar}</h3></div>
+      <div class="dato">📊 ${h.dato}</div>
+      <div class="row do"><b>✅ Haz hoy:</b> ${h.hacer}</div>
+      <div class="row dont"><b>🚫 Evita:</b> ${h.evitar}</div>
+      <div class="row impact"><b>📈 Impacto en 30 días:</b> ${h.impacto}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+  app.innerHTML=html;
+}
+
+function viewFuentes(){
+  let html=`<div class="hero plain"><span class="badge">Respaldos</span><h1>🔬 <span class="g">Fuentes científicas</span></h1><p>Cada recomendación está respaldada por una fuente pública; toca para abrir</p></div>`;
+  FUENTES.forEach(f=>{
+    html+=`<a class="fuente" href="${f.u}" target="_blank" rel="noopener"><span class="emo">📎</span><span><div class="t">${f.t}</div><div class="u">${f.u}</div></span><span class="arrow">→</span></a>`;
+  });
+  html+=`<footer>Sin promesas mágicas: lo que está aquí tiene evidencia detrás. Tu constancia diaria es el ingrediente principal.</footer>`;
+  app.innerHTML=html;
+}
+
+function confetti(){
+  const e=["🔥","✨","💧","💪","🌟","🎉","✅"];
+  for(let i=0;i<18;i++){
+    const s=document.createElement("span"); s.className="confetti";
+    s.textContent=e[Math.floor(Math.random()*e.length)];
+    s.style.left=Math.random()*100+"vw"; s.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),2400);
+  }
+}
+function fireBurst(){
+  for(let i=0;i<16;i++){
+    const s=document.createElement("span"); s.className="confetti firec";
+    s.textContent="🔥";
+    s.style.left=(15+Math.random()*70)+"vw"; s.style.animationDelay=(Math.random()*.55)+"s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),2700);
+  }
+}
+
+/* ================= WIZARD DE BIENVENIDA ================= */
+const QUESTIONS=[
+ {k:"gender",type:"chips",title:"¿Con qué género te identificas?",subtitle:"Para ajustar el enfoque del plan",options:[{v:"hombre",emoji:"🤵",label:"Hombre"},{v:"mujer",emoji:"👩",label:"Mujer"}]},
+ {k:"age",type:"number",title:"¿Cuántos años tienes?",subtitle:"tu edad en números",placeholder:"Ej. 20",min:10,max:90},
+ {k:"weight",type:"number",title:"¿Cuál es tu peso actual?",subtitle:"en kilogramos (kg)",placeholder:"Ej. 50",min:30,max:250},
+ {k:"height",type:"number",title:"¿Cuál es tu estatura?",subtitle:"en centímetros (cm)",placeholder:"Ej. 166",min:120,max:230},
+ {k:"goal",type:"chips",title:"¿Cuál es tu meta principal?",subtitle:"Elige la que más se parezca a ti",options:[
+   {v:"volumen",emoji:"💪",label:"Ganar músculo y volumen",small:"subir peso con forma"},
+   {v:"define",emoji:"🔥",label:"Marcarme y bajar hinchazón",small:"definir el cuerpo"},
+   {v:"salud",emoji:"🌿",label:"Salud, energía y hábito diario",small:"constancia sin forzar"},
+   {v:"piel",emoji:"✨",label:"Piel, postura y cara",small:"rostro y presencia"}]},
+ {k:"motive",type:"text",title:"¿Qué te motivó a empezar?",subtitle:"Esta frase la verás en tu plan para no olvidarla",placeholder:"Ej. Quiero verme y sentirme mejor en 30 días…"}
+];
+let WIZ={step:-1,data:{}};
+
+function renderWizard(){
+  document.body.classList.add("wizard-on");
+  let inner="";
+  if(WIZ.step===-1) inner=wizWelcome();
+  else if(WIZ.step==="compute") inner=wizCompute();
+  else if(WIZ.step==="done") inner=wizDone();
+  else inner=wizQuestion(WIZ.step);
+  app.innerHTML=`<div class="wiz-wrap">${inner}</div>`;
+  bindWizard();
+  if(WIZ.step==="compute") runCompute();
+}
+function wizWelcome(){ return `
+ <div class="wiz-welcome">
+  <div class="wiz-ring"><span class="orbit"></span><span class="orbit o2"></span><span class="core">✨</span></div>
+  <h1>Hola, <span class="g">tu cambio empieza hoy</span></h1>
+  <p>En unas preguntas rápidas armo tu plan con tu agua ideal, tu intensidad de entreno y tus hábitos del día. Sin vueltas.</p>
+  <button class="wiz-btn" data-act="start">🚀 Empezar mi plan</button>
+  <div class="tiny-note">🔒 Tus datos se guardan solo en este dispositivo.</div>
+ </div>`; }
+function wizQuestion(i){
+  const q=QUESTIONS[i]; const prog=Math.round(((i+1)/QUESTIONS.length)*100);
+  let body="";
+  if(q.type==="chips"){
+    body=`<div class="wiz-opts">${q.options.map(o=>`<button class="wiz-opt ${WIZ.data[q.k]===o.v?"sel":""}" data-k="${q.k}" data-v="${o.v}"><span class="em">${o.emoji}</span><span><b>${o.label}</b>${o.small?`<small>${o.small}</small>`:""}</span></button>`).join("")}</div>`;
+  }else if(q.type==="number"){
+    body=`<input class="wiz-input" id="wizInput" type="number" inputmode="numeric" min="${q.min}" max="${q.max}" placeholder="${q.placeholder}" value="${WIZ.data[q.k]??""}">`;
+  }else{
+    body=`<textarea class="wiz-input" id="wizInput" placeholder="${q.placeholder}">${WIZ.data[q.k]??""}</textarea>`;
+  }
+  return `
+  <div class="wiz-progress"><i style="width:${prog}%"></i></div>
+  <div class="wiz-card">
+    <div class="wiz-stepnum">Pregunta ${i+1} de ${QUESTIONS.length}</div>
+    <h2>${q.title}</h2>
+    ${q.subtitle?`<div class="sub">${q.subtitle}</div>`:""}
+    ${body}
+    ${q.type!=="chips"?`<button class="wiz-btn" data-act="next">${i===QUESTIONS.length-1?"⚙️ Adaptar mi plan":"Siguiente →"}</button>`:""}
+    ${i>0?`<button class="wiz-btn ghost" data-act="back">← Atrás</button>`:""}
+  </div>`;
+}
+function wizCompute(){ return `
+ <div class="wiz-compute">
+  <div class="load-ring"><span class="in">⚙️</span></div>
+  <h2>Adaptando tu plan personalizado…</h2>
+  <p class="sub" style="color:var(--muted);margin-top:8px">Calculando tu agua ideal, tu intensidad y tu rutina de inicio</p>
+  <div class="bar-load"><i id="loadBar"></i></div>
+  <div class="pct" id="loadPct">0%</div>
+ </div>`; }
+function wizDone(){ return `
+ <div class="wiz-success">
+  <div class="done-ring">✓</div>
+  <h2>¡Todo listo para empezar!</h2>
+  <p>Tu plan quedó armado con tus datos. Cada día te guío paso a paso: tareas, agua, entreno y hábitos.</p>
+  <button class="wiz-btn" data-act="enter">🔥 Entrar a mi día</button>
+ </div>`; }
+function advance(){
+  if(WIZ.step+1>=QUESTIONS.length) WIZ.step="compute"; else WIZ.step=WIZ.step+1;
+  renderWizard();
+}
+function bindWizard(){
+  app.querySelectorAll("[data-act]").forEach(b=>b.addEventListener("click",()=>{
+    const act=b.dataset.act;
+    if(act==="start"){ WIZ.step=0; renderWizard(); }
+    else if(act==="back"){ WIZ.step=Math.max(0,WIZ.step-1); renderWizard(); }
+    else if(act==="next"){
+      const q=QUESTIONS[WIZ.step]; const el=document.getElementById("wizInput");
+      let v=el.value.trim();
+      if(q.type==="number"){ v=parseFloat(v); if(!v||v<q.min||v>q.max){ el.style.borderColor="#fb7185"; return; } }
+      if(!v){ el.style.borderColor="#fb7185"; return; }
+      WIZ.data[q.k]=v;
+      advance();
+    }
+    else if(act==="enter") saveProfile();
+  }));
+  app.querySelectorAll(".wiz-opt").forEach(b=>b.addEventListener("click",()=>{
+    WIZ.data[b.dataset.k]=b.dataset.v;
+    app.querySelectorAll(".wiz-opt").forEach(o=>o.classList.toggle("sel",o===b));
+    clearTimeout(WIZ.t); WIZ.t=setTimeout(advance,280);
+  }));
+}
+function runCompute(){
+  let p=0; const bar=document.getElementById("loadBar"); const pct=document.getElementById("loadPct");
+  const t=setInterval(()=>{
+    p+=Math.random()*9+4;
+    if(p>=100){ p=100; clearInterval(t); setTimeout(()=>{ WIZ.step="done"; renderWizard(); },450); }
+    if(bar) bar.style.width=p+"%"; if(pct) pct.textContent=Math.round(p)+"%";
+  },180);
+}
+function saveProfile(){
+  store.set("g30_profile",{...WIZ.data}); fbSync();
+  WIZ={step:-1,data:{}};
+  document.body.classList.remove("wizard-on");
+  render();
+  app.classList.add("app-in"); setTimeout(()=>app.classList.remove("app-in"),750);
+}
+
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{ location.hash="#/"+b.dataset.view; }));
+window.addEventListener("hashchange",()=>{ render(); window.scrollTo({top:0,behavior:"smooth"}); });
+fbInit();
+render();
+</script>
+</body>
+</html>
