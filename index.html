@@ -1021,6 +1021,118 @@ nav.bottom button .e{font-size:20px}
   position:absolute;color:#fde68a;font-size:13px;opacity:.75;pointer-events:none;
   animation:pulse 2.2s ease-in-out infinite;
 }
+
+/* ================= BOTÓN TERMINAR DÍA Y ACTUALIZAR RANKING ================= */
+.finish-day-card{
+  background:linear-gradient(135deg,#1e1b4b,#4c1d95 55%,#7c3aed);
+  color:#fff;border-radius:22px;padding:18px;margin:16px 0;text-align:center;
+  box-shadow:0 16px 34px rgba(76,29,149,.26);border:1.5px solid rgba(255,255,255,.22);
+}
+.finish-day-card.closed{
+  background:linear-gradient(135deg,#064e3b,#047857);
+  box-shadow:0 12px 26px rgba(4,120,87,.22);
+}
+.finish-day-card h4{font-family:'Sora';font-size:16px;margin-bottom:5px}
+.finish-day-card p{font-size:12.5px;opacity:.9;line-height:1.45;margin-bottom:13px}
+.finish-day-btn{
+  width:100%;padding:14px;border:none;border-radius:15px;
+  background:linear-gradient(135deg,#fde68a,#f59e0b);color:#78350f;
+  font-family:'Sora';font-size:14.5px;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 20px rgba(245,158,11,.35);transition:.2s;
+}
+.finish-day-btn:active{transform:scale(.98)}
+.finish-day-btn:disabled{
+  background:rgba(255,255,255,.16);color:rgba(255,255,255,.7);
+  box-shadow:none;cursor:not-allowed;transform:none;
+}
+.rank-refresh-btn{
+  width:100%;margin-top:14px;padding:14px 18px;border:none;border-radius:17px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+  font-family:'Sora';font-size:14px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 12px 26px rgba(124,58,237,.28);transition:.2s;
+}
+.rank-refresh-btn:active{transform:scale(.98)}
+
+/* ================= 20 RANGOS, TÍTULOS Y MARCOS ANIMADOS ================= */
+.rank-badge-ico{width:74px;height:74px;font-size:38px;border-radius:22px}
+.rank-tier-pill{
+  display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+  background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);
+  padding:3px 10px;border-radius:999px;margin-bottom:4px;
+}
+/* Temas de los 20 rangos */
+.rk-0{background:linear-gradient(135deg,#78350f,#92400e)}
+.rk-1{background:linear-gradient(135deg,#475569,#64748b)}
+.rk-2{background:linear-gradient(135deg,#9a3412,#ea580c)}
+.rk-3{background:linear-gradient(135deg,#334155,#64748b,#94a3b8)}
+.rk-4{background:linear-gradient(135deg,#92400e,#d97706,#b45309)}
+.rk-5{background:linear-gradient(135deg,#64748b,#94a3b8,#cbd5e1)}
+.rk-6{background:linear-gradient(135deg,#b45309,#f59e0b,#fbbf24)}
+.rk-7{background:linear-gradient(135deg,#0f766e,#14b8a6,#5eead4)}
+.rk-8{background:linear-gradient(135deg,#047857,#10b981,#34d399)}
+.rk-9{background:linear-gradient(135deg,#1d4ed8,#3b82f6,#60a5fa)}
+.rk-10{background:linear-gradient(135deg,#9f1239,#e11d48,#fb7185)}
+.rk-11{background:linear-gradient(135deg,#0369a1,#06b6d4,#38bdf8)}
+.rk-12{background:linear-gradient(135deg,#3b0764,#6b21a8,#9333ea)}
+.rk-13{background:linear-gradient(135deg,#1e1b4b,#4338ca,#6366f1)}
+.rk-14{background:linear-gradient(135deg,#701a75,#a21caf,#e879f9)}
+.rk-15{background:linear-gradient(135deg,#0f172a,#1e293b,#f59e0b)}
+.rk-16{background:linear-gradient(135deg,#7c2d12,#dc2626,#f59e0b)}
+.rk-17{background:linear-gradient(135deg,#4c1d95,#9333ea,#ec4899)}
+.rk-18{background:linear-gradient(135deg,#064e3b,#047857,#fbbf24)}
+.rk-19{background:linear-gradient(135deg,#4c1d95,#ec4899,#f59e0b,#06b6d4);background-size:240% 240%;animation:legendGrad 4s ease infinite}
+
+/* Sistema de Marcos para Avatares */
+.av-frame{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;padding:3px;transition:.25s}
+.av-frame > img, .av-frame > div{border-radius:50%;display:flex;align-items:center;justify-content:center}
+.frame-0{background:linear-gradient(135deg,#78350f,#b45309)}
+.frame-1{background:linear-gradient(135deg,#64748b,#94a3b8)}
+.frame-2{background:linear-gradient(135deg,#c2410c,#fb923c)}
+.frame-3{background:linear-gradient(135deg,#475569,#cbd5e1)}
+.frame-4{background:linear-gradient(135deg,#92400e,#f59e0b);box-shadow:0 0 10px rgba(217,119,6,.45)}
+.frame-5{background:linear-gradient(135deg,#94a3b8,#f8fafc,#64748b);box-shadow:0 0 12px rgba(203,213,225,.6)}
+.frame-6{background:linear-gradient(135deg,#f59e0b,#fef08a,#d97706);box-shadow:0 0 14px rgba(250,204,21,.65)}
+.frame-7{background:linear-gradient(135deg,#14b8a6,#ccfbf1,#0d9488);box-shadow:0 0 14px rgba(20,184,166,.6)}
+.frame-8{background:linear-gradient(135deg,#10b981,#a7f3d0,#059669);box-shadow:0 0 16px rgba(16,185,129,.65)}
+.frame-9{background:linear-gradient(135deg,#2563eb,#93c5fd,#1d4ed8);box-shadow:0 0 16px rgba(59,130,246,.65)}
+.frame-10{background:linear-gradient(135deg,#e11d48,#fda4af,#9f1239);box-shadow:0 0 18px rgba(225,29,72,.65)}
+.frame-11{background:linear-gradient(135deg,#06b6d4,#e0f2fe,#3b82f6);box-shadow:0 0 20px rgba(6,182,212,.75)}
+.frame-12{background:linear-gradient(135deg,#7e22ce,#e9d5ff,#4c1d95);box-shadow:0 0 20px rgba(147,51,234,.75)}
+.frame-13{background:linear-gradient(135deg,#4338ca,#a5b4fc,#1e1b4b);box-shadow:0 0 20px rgba(99,102,241,.75)}
+.frame-14{background:linear-gradient(135deg,#c026d3,#fae8ff,#701a75);box-shadow:0 0 22px rgba(192,38,211,.8)}
+.frame-15{background:linear-gradient(135deg,#0f172a,#fbbf24,#1e293b);box-shadow:0 0 22px rgba(251,191,36,.75)}
+.frame-16{background:conic-gradient(#ef4444,#f59e0b,#fde047,#ef4444);padding:4px;box-shadow:0 0 22px rgba(239,68,68,.75)}
+.frame-17{background:conic-gradient(#7c3aed,#ec4899,#f59e0b,#7c3aed);padding:4px;box-shadow:0 0 24px rgba(236,72,153,.8)}
+.frame-18{background:conic-gradient(#10b981,#fbbf24,#06b6d4,#10b981);padding:4px;box-shadow:0 0 26px rgba(16,185,129,.85)}
+.frame-19{background:conic-gradient(#fde047,#ec4899,#06b6d4,#8b5cf6,#fde047);padding:4.5px;box-shadow:0 0 28px rgba(236,72,153,.9),0 0 14px rgba(253,224,71,.8);animation:frameGlow 2.4s ease-in-out infinite}
+@keyframes frameGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+
+/* Sala de Inventario de Marcos */
+.inv-preview{
+  text-align:center;border-radius:26px;padding:24px 18px;margin-bottom:18px;
+  background:linear-gradient(155deg,#1e1b4b,#4c1d95 58%,#7c3aed);color:#fff;
+  box-shadow:0 18px 40px rgba(76,29,149,.28);
+}
+.inv-preview .av-frame{padding:5px}
+.inv-preview .big-av{width:84px;height:84px;font-size:32px;font-family:'Sora';font-weight:800;background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;object-fit:cover}
+.inv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:600px){.inv-grid{grid-template-columns:repeat(3,1fr)}}
+.inv-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 10px;
+  text-align:center;box-shadow:0 6px 16px rgba(139,92,246,.06);transition:.2s;
+}
+.inv-card.equipped{border-color:#7c3aed;background:linear-gradient(145deg,#faf5ff,#f3e8ff);box-shadow:0 10px 24px rgba(124,58,237,.16)}
+.inv-card.locked{opacity:.58;background:#f8fafc}
+.inv-mini-av{width:46px;height:46px;font-size:18px;font-family:'Sora';font-weight:800;background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;object-fit:cover}
+.inv-name{font-family:'Sora';font-size:13px;font-weight:800;color:var(--ink);margin-top:8px}
+.inv-tier{font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.inv-btn{
+  width:100%;padding:8px 10px;border:none;border-radius:12px;font-family:'Sora';font-size:11.5px;font-weight:700;cursor:pointer;
+  background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;
+}
+.inv-card.equipped .inv-btn{background:#10b981;cursor:default}
+.inv-card.locked .inv-btn{background:#e2e8f0;color:#64748b;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1208,7 +1320,8 @@ const store = {
   get(k,def){ try{ return JSON.parse(localStorage.getItem(k)) ?? def; }catch(e){ return def; } },
   set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 };
-const todayISO = () => new Date().toISOString().slice(0,10);
+const localISO = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const todayISO = () => localISO(new Date());
 
 function checklistItems(){
   const dow = new Date().getDay();
@@ -1334,17 +1447,38 @@ function showToast(msg, xpPts=0, ico="✨"){
 
 /* ================= RANGOS Y EXPERIENCIA (XP) ================= */
 const RANKS=[
-  {name:"Aprendiz",ico:"🌱",min:0,desc:"Primeros pasos hacia tu cambio"},
-  {name:"Bronce",ico:"🥉",min:650,desc:"2 días de arranque firme"},
-  {name:"Plata",ico:"🥈",min:1750,desc:"5 días de disciplina constante"},
-  {name:"Oro",ico:"🥇",min:2900,desc:"8 días construyendo hábitos reales"},
-  {name:"Esmeralda",ico:"💚",min:5200,desc:"2 semanas imparables de enfoque"},
-  {name:"Diamante I",ico:"💎",min:11500,desc:"1 mes completo · Nivel élite"},
-  {name:"Diamante II",ico:"💠",min:17500,desc:"Constancia superior"},
-  {name:"Diamante III",ico:"🔷",min:23500,desc:"Dominio total de tu rutina"},
-  {name:"Diamante IV",ico:"👑",min:29500,desc:"A un paso de la leyenda"},
-  {name:"Leyenda",ico:"🔱",min:36000,desc:"3 meses reales · Cambio consolidado"}
+  {name:"Madera",ico:"🪵",min:0,tier:"Nivel Inicial · Semilla del Cambio",frame:"Marco Madera"},
+  {name:"Piedra",ico:"🪨",min:250,tier:"Nivel Inicial · Voluntad Firme",frame:"Marco Piedra"},
+  {name:"Cobre",ico:"🟠",min:550,tier:"Nivel Inicial · Chispa Naciente",frame:"Marco Cobre"},
+  {name:"Hierro",ico:"⛓️",min:900,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Hierro"},
+  {name:"Bronce",ico:"🥉",min:1350,tier:"Nivel Intermedio · Primer Guerrero",frame:"Marco Bronce"},
+  {name:"Plata",ico:"🥈",min:1900,tier:"Nivel Intermedio · Espada Brillante",frame:"Marco Plata"},
+  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Oro"},
+  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Platino"},
+  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Esmeralda"},
+  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Mente Cristalina",frame:"Marco Zafiro"},
+  {name:"Rubí",ico:"❤️‍🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rubí"},
+  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Diamante"},
+  {name:"Obsidiana",ico:"🖤",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Obsidiana"},
+  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Dominio Total",frame:"Marco Maestro"},
+  {name:"Gran Maestro",ico:"⚜️",min:21000,tier:"Nivel Experto · Aura Soberana",frame:"Marco Gran Maestro"},
+  {name:"Élite",ico:"🌟",min:25500,tier:"Nivel Experto · Vanguardia Real",frame:"Marco Élite"},
+  {name:"Campeón",ico:"🏆",min:30500,tier:"Nivel Supremo · Rey de la Arena",frame:"Marco Campeón"},
+  {name:"Leyenda",ico:"🔱",min:36000,tier:"Nivel Supremo · Mito Viviente",frame:"Marco Leyenda"},
+  {name:"Inmortal",ico:"🐉",min:42000,tier:"Nivel Supremo · Dragón Eterno",frame:"Marco Inmortal"},
+  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Ascensión Final",frame:"Marco Celestial"}
 ];
+function getEquippedFrame(){
+  const maxIdx=getRank().idx;
+  let f=store.get("g30_frame",maxIdx);
+  if(typeof f!=="number" || f<0 || f>maxIdx) f=maxIdx;
+  return f;
+}
+function setEquippedFrame(idx){
+  if(idx>getRank().idx) return;
+  store.set("g30_frame",idx);
+  SFX.check(); fbSync();
+}
 function getXP(){ return store.get("g30_xp",0); }
 function getRank(xp=getXP()){
   let idx=0;
@@ -1374,8 +1508,9 @@ function showRankUpModal(rankIdx){
   const m=document.createElement("div"); m.className="rankup-modal";
   m.innerHTML=`<div class="rankup-box rk-${rankIdx}">
     <span class="big-ico">${r.ico}</span>
+    <div class="rank-tier-pill" style="margin-bottom:8px">${r.tier}</div>
     <h2>¡Subiste a ${r.name}!</h2>
-    <p>${r.desc}. Tu constancia se está notando cada día más.</p>
+    <p>Desbloqueaste el <b>${r.frame}</b> en tu inventario de perfil.</p>
     <button class="rankup-btn" id="closeRankUp">🚀 ¡Seguir subiendo!</button>
   </div>`;
   document.body.appendChild(m);
@@ -1402,14 +1537,14 @@ function awardShieldsIfNeeded(){
 }
 function isoOffset(days){
   const d=new Date(); d.setDate(d.getDate()+days);
-  return d.toISOString().slice(0,10);
+  return localISO(d);
 }
 function streak(){
   const d=new Set([...completedDays(),...(getShieldData().protected||[])]);
   if(!d.size) return 0;
   let c=0; const t=new Date();
-  if(!d.has(t.toISOString().slice(0,10))) t.setDate(t.getDate()-1);
-  while(d.has(t.toISOString().slice(0,10))){ c++; t.setDate(t.getDate()-1); }
+  if(!d.has(localISO(t))) t.setDate(t.getDate()-1);
+  while(d.has(localISO(t))){ c++; t.setDate(t.getDate()-1); }
   return c;
 }
 function canRecoverStreak(){
@@ -1419,7 +1554,7 @@ function canRecoverStreak(){
   const d=new Set([...completedDays(),...(s.protected||[])]);
   if(d.has(yest) || !d.has(dby)) return {can:false,prevStreak:0};
   let prev=0; const t=new Date(); t.setDate(t.getDate()-2);
-  while(d.has(t.toISOString().slice(0,10))){ prev++; t.setDate(t.getDate()-1); }
+  while(d.has(localISO(t))){ prev++; t.setDate(t.getDate()-1); }
   return {can:prev>0,prevStreak:prev};
 }
 function useShieldToRecover(){
@@ -1678,7 +1813,7 @@ function saveUser(u){ store.set("g30_user",u); if(FB&&FB.ready) fbSync(); }
 function userBar(){
   const u=getUser();
   if(u){ return `<div class="user-chip">
-    ${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}
+    <span class="av-frame frame-${getEquippedFrame()}">${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}</span>
     <div class="u-txt"><b>¡Hola, ${u.name||"usuario"}!</b><span>${u.email?(u.provider==="firebase"?"☁️ Cuenta sincronizada · ":"")+u.email:"Perfil guardado en este dispositivo"}</span></div>
     <span class="user-spacer"></span><button class="link-btn" id="logoutBtn">Salir</button>
   </div>`; }
@@ -1779,6 +1914,7 @@ function fbSync(){
         bonus:store.get("g30_bonus",null),
         lastRank:store.get("g30_lastRank",0),
         startDate:store.get("g30_startDate",null),
+        frameIdx:getEquippedFrame(),
         updatedAt:Date.now()
       },{merge:true});
       const u=FB.auth.currentUser;
@@ -1788,6 +1924,7 @@ function fbSync(){
         photo:u.photoURL||"",
         xp:getXP(),
         rankIdx:getRank().idx,
+        frameIdx:getEquippedFrame(),
         streak:streak(),
         daysDone:completedDays().length,
         updatedAt:Date.now()
@@ -1808,6 +1945,7 @@ async function fbLoad(uid){
     if(d.bonus) store.set("g30_bonus",d.bonus);
     if(typeof d.lastRank==="number") store.set("g30_lastRank",d.lastRank);
     if(d.startDate) store.set("g30_startDate",d.startDate);
+    if(typeof d.frameIdx==="number") store.set("g30_frame",d.frameIdx);
   }catch(e){}
 }
 function fbBindAuth(){
@@ -2076,16 +2214,16 @@ function viewHoy(){
       <div class="rank-top">
         <div class="rank-badge-ico">${rk.cur.ico}</div>
         <div class="rank-info">
-          <div class="rank-kicker">Tu rango actual</div>
+          <div class="rank-tier-pill">${rk.cur.tier}</div>
           <div class="rank-name">${rk.cur.name}</div>
-          <div class="rank-sub">${rk.cur.desc}</div>
+          <div class="rank-sub">🖼️ Marco desbloqueado: ${rk.cur.frame}</div>
         </div>
-        <div class="rank-xp-pill"><b>${rk.xp.toLocaleString()} XP</b><span>${rk.next?`Meta: ${rk.next.min.toLocaleString()}`:"Nivel máximo"}</span></div>
+        <div class="rank-xp-pill"><b>${rk.xp.toLocaleString()} XP</b><span>${rk.next?`Meta: ${rk.next.min.toLocaleString()}`:"Rango Máximo"}</span></div>
       </div>
       <div class="rank-bar-wrap">
         <div class="rank-bar"><i style="width:${rk.pct}%"></i></div>
         <div class="rank-foot">
-          <span>${rk.next?`Faltan ${(rk.next.min-rk.xp).toLocaleString()} XP para ${rk.next.ico} ${rk.next.name}`:"👑 ¡Rango Leyenda alcanzado!"}</span>
+          <span>${rk.next?`Faltan ${(rk.next.min-rk.xp).toLocaleString()} XP para ${rk.next.ico} ${rk.next.name}`:"✨ ¡Ascendiste al rango máximo!"}</span>
           <span class="shield-pill">🛡️ ${sh.shields} escudo${sh.shields===1?"":"s"}</span>
         </div>
       </div>
@@ -2291,6 +2429,21 @@ function viewHoy(){
     <div class="water-meta"><b>${vasos} vasos</b> · ${(vasos*0.35).toFixed(2)} L · Puedes marcar tus vasos a cualquier hora del día (+5 XP por cada vaso).</div>
   </div>
 
+  ${(()=>{
+    const pmDone = groups.pm.length>0 && groups.pm.every(i=>dd.items[i.id]);
+    if(dd.dayClosed){
+      return `<div class="finish-day-card closed">
+        <h4>🌙 ¡Día cerrado con éxito!</h4>
+        <p>Ya aseguraste tu progreso de hoy. Descansa bien y mañana a las 00:00 empieza tu nuevo día.</p>
+      </div>`;
+    }
+    return `<div class="finish-day-card">
+      <h4>🌙 Cierre del día</h4>
+      <p>${pmDone?"¡Completaste toda tu rutina de la noche! Ya puedes cerrar tu día ahora o esperar a medianoche.":"Completa todas las tareas de la <b>Rutina de la Noche</b> para habilitar el cierre anticipado del día (o se cerrará solo después de las 12:00 AM)."}</p>
+      <button class="finish-day-btn" id="finishDayBtn" ${pmDone?"":"disabled"}>${pmDone?"✨ Terminar mi día y cobrar cierre":"🔒 Completa la noche para terminar"}</button>
+    </div>`;
+  })()}
+
 
   <footer>Basado en tu guía: estética facial, postura/columna, fuerza en casa y hábitos con respaldo científico.<br>${u&&u.provider==="firebase"?"Tu avance se guarda en este dispositivo y en tu cuenta.":"Marca cada tarea al cumplirla; el avance se guarda en este dispositivo."}</footer>`;
 
@@ -2330,8 +2483,27 @@ function viewHoy(){
     tEl.textContent="⏳ "+fmtLeft(left);
   },1000);
 
+  const fdb=document.getElementById("finishDayBtn");
+  if(fdb) fdb.addEventListener("click",()=>{
+    const cur=dayData();
+    const items=checklistItems();
+    const pmList=items.filter(i=>i.tag==="pm");
+    if(!pmList.every(i=>cur.items[i.id]) || cur.dayClosed) return;
+    cur.dayClosed=true;
+    saveDayData(cur);
+    const d=completedDays();
+    if(!d.includes(todayISO())){ d.push(todayISO()); store.set("g30_done",d); awardShieldsIfNeeded(); }
+    if(!cur.closeBonus){
+      cur.closeBonus=true; saveDayData(cur);
+      addXP(25,"Cierre nocturno del día");
+    }
+    SFX.rankUp(); confetti(); fireBurst();
+    fbSync();
+    render();
+  });
   app.querySelectorAll(".check-item").forEach(el=>el.addEventListener("click",()=>{
     const cur=dayData();
+    if(cur.dayClosed){ SFX.blocked(); showToast("🌙 Ya cerraste tu día de hoy. ¡Descansa hasta mañana!"); return; }
     const id=el.dataset.id;
     if(cur.items[id]) return;
     const item=checklistItems().find(x=>x.id===id);
@@ -2367,7 +2539,9 @@ function viewHoy(){
     SFX.drop(); render();
   }));
   app.querySelectorAll(".drop").forEach(el=>el.addEventListener("click",()=>{
-    const cur=dayData(); cur.water=cur.water||[];
+    const cur=dayData();
+    if(cur.dayClosed){ SFX.blocked(); showToast("🌙 Ya cerraste tu día de hoy. ¡Descansa hasta mañana!"); return; }
+    cur.water=cur.water||[];
     const idx=+el.dataset.cup;
     if(cur.water[idx]) return;
     const ws=waterDropStatus(idx,waterGoal(),cur);
@@ -2675,17 +2849,20 @@ async function viewMas(){
 
 
 function lbAvatar(u,cls){
-  if(u.photo) return `<img class="${cls}" src="${u.photo}" alt="" referrerpolicy="no-referrer">`;
-  const ch=(u.name||"U").trim()[0].toUpperCase();
-  return `<div class="${cls}">${ch}</div>`;
+  const fr=typeof u.frameIdx==="number"?u.frameIdx:(u.rankIdx||0);
+  const inner = u.photo
+    ? `<img class="${cls}" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
+    : `<div class="${cls}">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
+  return `<span class="av-frame frame-${fr}">${inner}</span>`;
 }
 function showPlayerModal(p){
   const rk=RANKS[p.rankIdx||0]||RANKS[0];
   const m=document.createElement("div"); m.className="rankup-modal";
   m.innerHTML=`<div class="rankup-box rk-${p.rankIdx||0}">
     <div style="margin-bottom:10px">${lbAvatar(p,"pod-av")}</div>
-    <h2 style="font-size:21px">${p.name||"Usuario"}</h2>
-    <p style="margin-bottom:12px">${rk.ico} <b>${rk.name}</b></p>
+    <div class="rank-tier-pill" style="margin-bottom:6px">${rk.tier}</div>
+    <h2 style="font-size:22px">${p.name||"Usuario"}</h2>
+    <p style="margin-bottom:14px;font-size:17px">${rk.ico} <b>${rk.name}</b></p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px">
       <div style="background:rgba(255,255,255,.18);padding:10px 6px;border-radius:14px"><b style="font-family:'Sora';font-size:15px">${(p.xp||0).toLocaleString()}</b><div style="font-size:10px;opacity:.9">XP</div></div>
       <div style="background:rgba(255,255,255,.18);padding:10px 6px;border-radius:14px"><b style="font-family:'Sora';font-size:15px">🔥 ${p.streak||0}</b><div style="font-size:10px;opacity:.9">Racha</div></div>
@@ -2697,32 +2874,85 @@ function showPlayerModal(p){
   document.getElementById("closePlayerMod").addEventListener("click",()=>m.remove());
 }
 
+let RANK_TAB="podio";
+function viewInventarioMarcos(){
+  const u=getUser()||{name:"Tú",photo:""};
+  const myRk=getRank();
+  const eq=getEquippedFrame();
+  let html=`<div class="hero plain"><span class="badge">Personalización</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Equipa tu marco desbloqueado para lucirlo en tu perfil y en el podio</p></div>`;
+  html+=`<div class="seg-tabs">
+    <button data-rktab="podio">🏆 Podio</button>
+    <button data-rktab="marcos" class="active">🖼️ Mis Marcos (${myRk.idx+1}/20)</button>
+  </div>`;
+  const avInner = u.photo
+    ? `<img class="big-av" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
+    : `<div class="big-av">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
+  html+=`<div class="inv-preview">
+    <div style="margin-bottom:10px"><span class="av-frame frame-${eq}">${avInner}</span></div>
+    <div class="rank-tier-pill">${myRk.cur.tier}</div>
+    <div style="font-family:'Sora';font-size:20px;font-weight:800;margin:4px 0">${u.name||"Usuario"}</div>
+    <div style="font-size:14px;opacity:.95">${myRk.cur.ico} <b>${myRk.cur.name}</b> · Equipado: <b>${RANKS[eq].frame}</b></div>
+  </div>`;
+  html+=`<div class="inv-grid">`;
+  RANKS.forEach((r,i)=>{
+    const unlocked = i <= myRk.idx;
+    const isEq = i === eq;
+    const mini = u.photo
+      ? `<img class="inv-mini-av" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
+      : `<div class="inv-mini-av">${r.ico}</div>`;
+    html+=`<div class="inv-card ${isEq?"equipped":(unlocked?"":"locked")}">
+      <div><span class="av-frame frame-${i}">${mini}</span></div>
+      <div class="inv-name">${r.ico} ${r.name}</div>
+      <div class="inv-tier">${r.min.toLocaleString()} XP</div>
+      <button class="inv-btn" data-equip="${i}" ${unlocked?"":"disabled"}>${isEq?"✅ Equipado":(unlocked?"Equipar":"🔒 Bloqueado")}</button>
+    </div>`;
+  });
+  html+=`</div>`;
+  app.innerHTML=html;
+  app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
+  app.querySelectorAll("[data-equip]").forEach(b=>b.addEventListener("click",()=>{
+    const idx=+b.dataset.equip;
+    if(idx>myRk.idx) return;
+    setEquippedFrame(idx);
+    showToast(`🖼️ ¡Equipaste el ${RANKS[idx].frame}!`);
+    viewInventarioMarcos();
+  }));
+}
+
 async function viewRanking(){
-  let html=`<div class="hero plain"><span class="badge">Comunidad</span><h1>🏆 <span class="g">Tabla de Posiciones</span></h1><p>Los más constantes con cuenta conectada · toca a alguien para ver su tarjeta</p></div>`;
+  if(RANK_TAB==="marcos"){ viewInventarioMarcos(); return; }
+  const myRk=getRank();
+  let html=`<div class="hero plain"><span class="badge">Comunidad</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Compite por rango y puntos · toca a alguien para ver su tarjeta</p></div>`;
+  html+=`<div class="seg-tabs">
+    <button data-rktab="podio" class="active">🏆 Podio</button>
+    <button data-rktab="marcos">🖼️ Mis Marcos (${myRk.idx+1}/20)</button>
+  </div>`;
   if(IS_FILE || !FB || !FB.ready || !FB.auth.currentUser){
     html+=`<div class="card" style="text-align:center">
       <h3>🔐 Inicia sesión para ver el ranking</h3>
-      <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px">Inicia sesión con tu correo o Google para ver el podio y competir en la tabla de posiciones.</p>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px">Inicia sesión con tu correo o Google para ver el podio y competir en la tabla de posiciones (igual puedes probar tus marcos en la pestaña <b>🖼️ Mis Marcos</b>).</p>
       <button class="wiz-btn" id="backFromRank">← Volver a Hoy</button>
     </div>`;
     app.innerHTML=html;
+    app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
     document.getElementById("backFromRank").addEventListener("click",()=>{ location.hash="#/hoy"; });
     return;
   }
   app.innerHTML=html+`<div class="card" style="text-align:center;color:var(--muted)">⏳ Cargando podio y posiciones…</div>`;
+  app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
   try{
     const q=FB.query(FB.collection(FB.db,"leaderboard"),FB.orderBy("xp","desc"),FB.limit(30));
     const snap=await FB.getDocs(q);
     const list=[]; snap.forEach(doc=>list.push(doc.data()));
     if(!list.length){
       app.innerHTML=html+`<div class="card" style="text-align:center">Aún no hay jugadores registrados en la tabla. ¡Suma puntos hoy para inaugurar el #1!</div>`;
+      app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
       return;
     }
     const myUid=FB.auth.currentUser.uid;
     const myPos=list.findIndex(x=>x.uid===myUid);
-    const myRk=getRank();
     html+=`<div class="my-rank-banner">
-      <div><b>${myRk.cur.ico} Tu posición actual</b><span>${myRk.cur.name} · ${myRk.xp.toLocaleString()} XP · 🔥 ${streak()} días</span></div>
+      <div><b>${myRk.cur.ico} ${myRk.cur.name}</b><span>${myRk.cur.tier} · ${myRk.xp.toLocaleString()} XP</span></div>
       <div class="my-rank-pos">${myPos>=0?"#"+(myPos+1):"Top 30+"}</div>
     </div>`;
     const p1=list[0], p2=list[1], p3=list[2];
@@ -2742,7 +2972,7 @@ async function viewRanking(){
         <div class="pod-xp">${(p.xp||0).toLocaleString()} XP</div>
         <div class="pod-step">
           <span class="pod-step-num">${med}</span>
-          <span class="pod-step-rk">${rk.ico} ${rk.name}</span>
+          <span class="pod-step-rk" style="font-size:12px">${rk.ico} ${rk.name}</span>
           <span class="pod-step-st">🔥 ${p.streak||0}d</span>
         </div>
       </div>`;
@@ -2769,12 +2999,13 @@ async function viewRanking(){
       html+=`<div class="lb-row ${p.uid===myUid?"me":""}" data-lbidx="${pos-1}">
         <div class="lb-pos">#${pos}</div>
         ${lbAvatar(p,"lb-av")}
-        <div class="lb-info"><b>${p.name||"Usuario"} ${p.uid===myUid?"(Tú)":""}</b><span>${rk.ico} ${rk.name} · 🔥 ${p.streak||0}d</span></div>
+        <div class="lb-info"><b>${p.name||"Usuario"} ${p.uid===myUid?"(Tú)":""}</b><span>${rk.ico} <b>${rk.name}</b> · ${rk.tier.split("·")[0].trim()}</span></div>
         <div class="lb-pts">${(p.xp||0).toLocaleString()} XP</div>
       </div>`;
     });
-    html+=`<button class="wiz-btn ghost" id="refreshRankBtn">🔄 Actualizar tabla</button>`;
+    html+=`<button class="rank-refresh-btn" id="refreshRankBtn"><span>🔄</span><span>Actualizar posiciones</span></button>`;
     app.innerHTML=html;
+    app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
     app.querySelectorAll("[data-lbidx]").forEach(el=>el.addEventListener("click",()=>{
       const item=list[+el.dataset.lbidx];
       if(item) showPlayerModal(item);
@@ -2782,6 +3013,7 @@ async function viewRanking(){
     document.getElementById("refreshRankBtn").addEventListener("click",()=>viewRanking());
   }catch(e){
     app.innerHTML=html+`<div class="card" style="text-align:center;color:#be123c">No se pudo cargar la tabla en este momento. Revisa tu conexión e inténtalo de nuevo.</div>`;
+    app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
   }
 }
 
