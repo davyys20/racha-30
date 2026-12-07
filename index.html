@@ -2434,7 +2434,11 @@ window.addEventListener("scroll",updateScrollTopBtn,{passive:true});
 
 
 /* ================= SISTEMA DE 20 CLAVES DE UN SOLO USO ================= */
-const VALID_KEYS = ["G30-ETWY-2RB7", "G30-VD79-WK3V", "G30-3PPL-ETJ2", "G30-YA8B-QMTN", "G30-UEN8-EFH5", "G30-GV83-62MB", "G30-BKBD-TNH8", "G30-W7GY-HDKD", "G30-GJA6-6QK4", "G30-R2X9-HM9R", "G30-ZNAP-7255", "G30-RJHD-P2AC", "G30-3A76-2ZAW", "G30-ZXVX-Y868", "G30-HK5D-84PH", "G30-FEZE-HURJ", "G30-LTLN-WDJG", "G30-W9N9-7HUR", "G30-7BAL-9DLY", "G30-SUKE-TWYH"];
+const VALID_KEY_HASHES = ["d089a2201db100d0ce4522e8db576672d21e03d730deb6209b7f7b8f48918b7d", "299577d9949295d70bf5309613e94cf49ecbbc9acdfb15629d12be45bf0506e1", "c3dc23f356d9234e4528fb1370b1b82ee24bcf2b3abea46426388659617d8c7d", "05fd80e396c0170c4f916294351d34f971464bda2aa548dcf4840cdf681b9ee8", "400e5b7ab09af58af4e244605258b54f4a43ffcfd9fd0a398276d6e48b769b7e", "56b666f8925e620056264694968e137801ecd2ebce0a1e5510cd6d55f5bfdfe6", "eedf9f77aaca1d62e8ce80c8652f094cab0a39095122fe0e25be97e6dbb1673c", "3d8e5b6fb7a19d6b79ca4388ade83458f13f79fb18d06865462420beab200a0f", "766e8474c9d771b350267bc575be3e3ca26a43ab74677e42a73543c62a49d973", "134cda54d664328f22d1a2ab75684b44b5db9d3024762dc93316c766e12c9c34", "1f4bfb11eda2b71a90fcd6e25a2e804cd125caa0b6067635ea8d44e73893e83d", "77dbe20325f2d68295a288bf5d21e040476e939db32f8263d25368c639564b79", "5d29e253a38711e714f2bfe2d47d3c06f8160522523621077ab4a52de4cbb147", "a5a569304f0c3dba8691039a8f083e711dee8d07772cd983111099f66d22c56b", "e97099aae8bfb905b17033496c99588170b8d21069b21ab0681e0e67f7d7ab63", "d5544d30ae741e42f4a9f51561d42f2f4d375988cfe03567b96ec84230c7a83c", "d2454eaffadb053fbca028c30901d1c83fd6fdd729dbdee1238e10fec730826d", "fc8e764cadd614fb6d62df0e4673697c89c183d562abfae6fddb84458cd42a5a", "149800d05b5122206f87e1cd60ac763d2059cfa8c72c64ecc7774a1897d71025", "31cf96e2b4d992f59bea41cb5ae20fa93973e2b71fd19a477d3edbf443c90faa"];
+async function sha256Hex(str){
+  const buf=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
 function isAppUnlocked(){ return store.get("g30_licensed", false) === true; }
 function renderLockScreen(){
   document.body.classList.add("wizard-on");
@@ -2454,8 +2458,9 @@ function renderLockScreen(){
   btn.addEventListener("click",async()=>{
     const code=(inp.value||"").trim().toUpperCase();
     if(!code){ msg.textContent="Escribe tu clave de activación."; SFX.blocked(); return; }
-    if(!VALID_KEYS.includes(code)){ msg.textContent="❌ Clave incorrecta o no válida."; SFX.blocked(); return; }
     btn.disabled=true; btn.textContent="Verificando clave…"; msg.textContent="";
+    const keyHash=await sha256Hex(code);
+    if(!VALID_KEY_HASHES.includes(keyHash)){ msg.textContent="❌ Clave incorrecta o no válida."; SFX.blocked(); btn.disabled=false; btn.textContent="🔓 Desbloquear App"; return; }
     try{
       if(IS_FILE){
         msg.textContent="🌐 Abre la app desde la APK o enlace con internet para validar tu clave.";
@@ -2468,7 +2473,7 @@ function renderLockScreen(){
         msg.textContent="🌐 Se necesita conexión a internet para validar la clave por primera vez.";
         btn.disabled=false; btn.textContent="🔓 Desbloquear App"; return;
       }
-      const ref=FB.doc(FB.db,"licenses",code);
+      const ref=FB.doc(FB.db,"licenses",keyHash);
       const snap=await FB.getDoc(ref);
       if(snap.exists()){
         msg.textContent="🚫 Esta clave ya fue utilizada en otro dispositivo.";
@@ -2478,7 +2483,7 @@ function renderLockScreen(){
       }
       await FB.setDoc(ref,{ used:true, usedAt:Date.now() });
       store.set("g30_licensed", true);
-      store.set("g30_license_key", code);
+      store.set("g30_license_key", keyHash);
       SFX.rankUp(); confetti();
       render();
     }catch(e){
