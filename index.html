@@ -1133,6 +1133,72 @@ nav.bottom button .e{font-size:20px}
 }
 .inv-card.equipped .inv-btn{background:#10b981;cursor:default}
 .inv-card.locked .inv-btn{background:#e2e8f0;color:#64748b;cursor:not-allowed}
+
+/* ================= INVENTARIO LIMPIO CON PORCENTAJE FLOTANTE Y DESEQUIPAR ================= */
+.inv-card{position:relative;overflow:visible}
+.inv-pct-float{
+  position:absolute;top:-8px;right:10px;
+  background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;
+  font-family:'Sora';font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
+  box-shadow:0 4px 10px rgba(76,29,149,.28);border:1.5px solid #fff;
+}
+.inv-card.unlocked .inv-pct-float{background:linear-gradient(135deg,#059669,#10b981)}
+.inv-slot-box{
+  width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(139,92,246,.18);display:flex;align-items:center;justify-content:center;
+}
+.inv-frame-rect{
+  display:inline-flex;align-items:center;justify-content:center;border-radius:19px;padding:4px;
+}
+.inv-frame-rect .inv-slot-box{border-radius:15px}
+.inv-card.equipped .inv-btn{background:linear-gradient(135deg,#ef4444,#f97316);cursor:pointer}
+.av-frame.frame--1{padding:0;background:none;box-shadow:none}
+
+/* ================= MARCOS PNG REALES, ANIMACIÓN SELECTIVA Y BORRAR CUENTA ================= */
+.no-anim .card, .no-anim .stat, .no-anim .section-title, .no-anim .check-item,
+.no-anim .tank-card, .no-anim .agenda, .no-anim .rank-card, .no-anim .streak-fire,
+.no-anim .user-chip, .no-anim .year-card {
+  animation: none !important;
+}
+.check-item.just-checked{animation:justPop .38s cubic-bezier(.2,1.35,.4,1) !important}
+.drop.just-checked{animation:dropPop .4s ease !important}
+@keyframes justPop{0%{transform:scale(.96)}50%{transform:scale(1.025)}100%{transform:scale(1)}}
+
+/* Marco PNG real superpuesto sobre avatar circular */
+.av-frame{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:50%;padding:0;background:none !important;box-shadow:none !important;
+}
+.av-frame .frame-png{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:136%;height:136%;max-width:none;object-fit:contain;pointer-events:none;z-index:3;
+}
+.av-frame > img:not(.frame-png), .av-frame > div{position:relative;z-index:1}
+.inv-frame-preview{
+  position:relative;width:72px;height:72px;margin:4px auto 8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.inv-frame-inner{
+  width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#ede9fe,#ddd6fe);
+  border:1.5px solid rgba(139,92,246,.22);display:flex;align-items:center;justify-content:center;
+}
+.inv-frame-preview img.frame-png{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:72px;height:72px;object-fit:contain;pointer-events:none;
+}
+.rank-head-wrap{position:relative}
+.del-acc-corner{
+  position:absolute;top:14px;right:4px;background:#fff1f2;border:1px solid #fecdd3;
+  color:#be123c;font-family:'Sora';font-size:11px;font-weight:700;padding:6px 10px;
+  border-radius:12px;cursor:pointer;box-shadow:0 4px 12px rgba(190,18,60,.1);transition:.2s;
+}
+.del-acc-corner:active{transform:scale(.95)}
+.del-confirm-btn{
+  width:100%;padding:14px;border:none;border-radius:15px;font-family:'Sora';font-size:14px;font-weight:800;
+  background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;cursor:pointer;
+  box-shadow:0 10px 22px rgba(225,29,72,.3);transition:.2s;
+}
+.del-confirm-btn:disabled{background:#cbd5e1;color:#64748b;box-shadow:none;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1447,35 +1513,38 @@ function showToast(msg, xpPts=0, ico="✨"){
 
 /* ================= RANGOS Y EXPERIENCIA (XP) ================= */
 const RANKS=[
-  {name:"Madera",ico:"🪵",min:0,tier:"Nivel Inicial · Semilla del Cambio",frame:"Marco Madera"},
-  {name:"Piedra",ico:"🪨",min:250,tier:"Nivel Inicial · Voluntad Firme",frame:"Marco Piedra"},
-  {name:"Cobre",ico:"🟠",min:550,tier:"Nivel Inicial · Chispa Naciente",frame:"Marco Cobre"},
-  {name:"Hierro",ico:"⛓️",min:900,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Hierro"},
-  {name:"Bronce",ico:"🥉",min:1350,tier:"Nivel Intermedio · Primer Guerrero",frame:"Marco Bronce"},
-  {name:"Plata",ico:"🥈",min:1900,tier:"Nivel Intermedio · Espada Brillante",frame:"Marco Plata"},
-  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Oro"},
-  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Platino"},
-  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Esmeralda"},
-  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Mente Cristalina",frame:"Marco Zafiro"},
-  {name:"Rubí",ico:"❤️‍🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rubí"},
-  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Diamante"},
-  {name:"Obsidiana",ico:"🖤",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Obsidiana"},
-  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Dominio Total",frame:"Marco Maestro"},
-  {name:"Gran Maestro",ico:"⚜️",min:21000,tier:"Nivel Experto · Aura Soberana",frame:"Marco Gran Maestro"},
-  {name:"Élite",ico:"🌟",min:25500,tier:"Nivel Experto · Vanguardia Real",frame:"Marco Élite"},
-  {name:"Campeón",ico:"🏆",min:30500,tier:"Nivel Supremo · Rey de la Arena",frame:"Marco Campeón"},
-  {name:"Leyenda",ico:"🔱",min:36000,tier:"Nivel Supremo · Mito Viviente",frame:"Marco Leyenda"},
-  {name:"Inmortal",ico:"🐉",min:42000,tier:"Nivel Supremo · Dragón Eterno",frame:"Marco Inmortal"},
-  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Ascensión Final",frame:"Marco Celestial"}
+  {name:"Madera",ico:"🌳",min:0,tier:"Nivel Inicial · Aprendiz del Bosque",frame:"Marco Tanjiro",frameImg:"https://i.postimg.cc/zvvhgfHN/Tanjiro-Kamado-(Demon-Slayer.png"},
+  {name:"Piedra",ico:"⛰️",min:220,tier:"Nivel Inicial · Voluntad de Roca",frame:"Marco Rock Lee",frameImg:"https://i.postimg.cc/sfH7R5b2/Rock-Lee-(Naruto-inicio.png"},
+  {name:"Tierra",ico:"🏜️",min:450,tier:"Nivel Inicial · Maestro Tierra",frame:"Marco Toph",frameImg:"https://i.postimg.cc/RV3fCNzp/Toph-(Avatar.png"},
+  {name:"Cobre",ico:"🔸",min:720,tier:"Nivel Inicial · Chispa de Combate",frame:"Marco Deku",frameImg:"https://i.postimg.cc/DwLXsH0V/Deku-(My-Hero-Academi.png"},
+  {name:"Hierro",ico:"⚔️",min:1050,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Erza",frameImg:"https://i.postimg.cc/9QZ7TK0Q/Erza-Scarlet-(Fairy-Tail.png"},
+  {name:"Bronce",ico:"🥉",min:1450,tier:"Nivel Intermedio · Cazador Novato",frame:"Marco Gon",frameImg:"https://i.postimg.cc/K8BMLwjn/Gon-Freecss-(Hunter-x-Hunte.png"},
+  {name:"Plata",ico:"🥈",min:1950,tier:"Nivel Intermedio · Filo de Luna",frame:"Marco Mikasa",frameImg:"https://i.postimg.cc/1zKV7FpP/Mikasa-Ackerman-(Attack-on-Titan.png"},
+  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Edward",frameImg:"https://i.postimg.cc/Jn6DMW6N/Edward-Elric-(Fullmetal-Alchemist.png"},
+  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Saber",frameImg:"https://i.postimg.cc/7PRGRwTr/Saber-Artoria-(Fate.png"},
+  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Tatsumaki",frameImg:"https://i.postimg.cc/8PrJQ9hB/Tatsumaki-(One-Punch-Man.png"},
+  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Ojo del Infinito",frame:"Marco Gojo",frameImg:"https://i.postimg.cc/L8tJhPQZ/Satoru-Gojo-(Jujutsu-Kaisen.png"},
+  {name:"Rubí",ico:"🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rengoku",frameImg:"https://i.postimg.cc/pdPpjd3g/Rengoku-(Demon-Slayer.png"},
+  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Killua",frameImg:"https://i.postimg.cc/hjjvC5DX/Killua-Zoldyck-(Hunter-x-Hunter).png"},
+  {name:"Obsidiana",ico:"🔮",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Sung Jin-Woo",frameImg:"https://i.postimg.cc/9z3fQXGd/Sung-Jin-Woo-(Solo-Leveling.png"},
+  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Espada Suprema",frame:"Marco Zoro",frameImg:"https://i.postimg.cc/8zShyNqr/Roronoa-Zoro-(One-Piece.png"},
+  {name:"Gran Maestro",ico:"⚡",min:20500,tier:"Nivel Experto · Destello Relámpago",frame:"Marco Yoruichi",frameImg:"https://i.postimg.cc/hG4VBM4X/Yoruichi-(Bleach.png"},
+  {name:"Sannin",ico:"⚜️",min:24000,tier:"Nivel Experto · Fuerza Legendaria",frame:"Marco Tsunade",frameImg:"https://i.postimg.cc/NM5TyMr4/Tsunade-(Naruto.png"},
+  {name:"Élite",ico:"🌟",min:28000,tier:"Nivel Experto · Vanguardia Estelar",frame:"Marco Ichigo",frameImg:"https://i.postimg.cc/26MWnDQk/Ichigo-Kurosaki-(Bleach.png"},
+  {name:"Campeón",ico:"🏆",min:32500,tier:"Nivel Supremo · Orgullo Sayajin",frame:"Marco Vegeta",frameImg:"https://i.postimg.cc/NFXH4zDH/Vegeta-(Dragon-Ball-Super.png"},
+  {name:"Leyenda",ico:"🔱",min:37500,tier:"Nivel Supremo · Héroe de la Aldea",frame:"Marco Naruto",frameImg:"https://i.postimg.cc/3NGvBc9M/Naruto-Uzumaki-(Modo-Sabio-Kurama.png"},
+  {name:"Inmortal",ico:"🐲",min:43500,tier:"Nivel Supremo · Guerrero Sin Límites",frame:"Marco Goku UI",frameImg:"https://i.postimg.cc/L6dfXm4w/Son-Goku-(Ultra-Instinto-Divino-Arcoiris.png"},
+  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Guerrero de la Libertad",frame:"Marco Luffy Gear 5",frameImg:"https://i.postimg.cc/yYFR32kB/Monkey-D-Luffy-(Gear-5-Divino-Arcoiris.png"}
 ];
 function getEquippedFrame(){
   const maxIdx=getRank().idx;
   let f=store.get("g30_frame",maxIdx);
+  if(f===-1) return -1;
   if(typeof f!=="number" || f<0 || f>maxIdx) f=maxIdx;
   return f;
 }
 function setEquippedFrame(idx){
-  if(idx>getRank().idx) return;
+  if(idx!==-1 && idx>getRank().idx) return;
   store.set("g30_frame",idx);
   SFX.check(); fbSync();
 }
@@ -1813,7 +1882,7 @@ function saveUser(u){ store.set("g30_user",u); if(FB&&FB.ready) fbSync(); }
 function userBar(){
   const u=getUser();
   if(u){ return `<div class="user-chip">
-    <span class="av-frame frame-${getEquippedFrame()}">${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}</span>
+    ${(()=>{ const eq=getEquippedFrame(); const frImg=(eq>=0&&RANKS[eq])?`<img class="frame-png" src="${RANKS[eq].frameImg}" alt="">`:""; return `<span class="av-frame">${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}${frImg}</span>`; })()}
     <div class="u-txt"><b>¡Hola, ${u.name||"usuario"}!</b><span>${u.email?(u.provider==="firebase"?"☁️ Cuenta sincronizada · ":"")+u.email:"Perfil guardado en este dispositivo"}</span></div>
     <span class="user-spacer"></span><button class="link-btn" id="logoutBtn">Salir</button>
   </div>`; }
@@ -1878,10 +1947,10 @@ async function fbInit(){
   try{
     const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
     const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-    const {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
     const app=initializeApp(FIREBASE_CONFIG);
     const auth=getAuth(app); const db=getFirestore(app);
-    FB={ready:false,auth,db,doc,getDoc,setDoc,collection,query,orderBy,limit,getDocs,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
+    FB={ready:false,auth,db,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
     getRedirectResult(auth).then(result=>{
       if(result&&result.user) FB.redirectError="";
     }).catch(e=>{ FB.redirectError=authErrorText(e); });
@@ -2140,13 +2209,14 @@ async function setupLocalNotifications(forceAsk=false){
   }catch(e){ return false; }
 }
 
-function render(){
+function render(silent=false){
   if(!profile()){ renderWizard(); return; }
   document.body.classList.remove("wizard-on");
   let view=(location.hash||"#/hoy").replace("#/","")||"hoy";
   if(view==="facial"||view==="postura"||view==="fuerza"){ RUTINA_SUB=view; view="rutinas"; }
   if(view==="fuentes"){ view="mas"; }
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  app.classList.toggle("no-anim",!!silent);
   if(view==="hoy") viewHoy();
   else if(view==="rutinas") viewRutinas();
   else if(view==="habitos") viewHabitos();
@@ -2516,7 +2586,10 @@ function viewHoy(){
     checkBlockBonuses(cur);
     const ok=refreshTodayDone(cur);
     if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
-    render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
+    render(true);
+    const targetEl=app.querySelector(`.check-item[data-id="${id}"]`);
+    if(targetEl) targetEl.classList.add("just-checked");
+    window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
   }));
   const cp=document.getElementById("calPrevBtn");
   if(cp) cp.addEventListener("click",()=>{ window._calMonth=Math.max(0,(window._calMonth||0)-1); render(); });
@@ -2552,7 +2625,10 @@ function viewHoy(){
     addXP(5,"Vaso de agua");
     const ok=refreshTodayDone(cur);
     if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
-    render(); window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
+    render(true);
+    const targetDrop=app.querySelector(`.drop[data-cup="${idx}"]`);
+    if(targetDrop) targetDrop.classList.add("just-checked");
+    window.scrollTo(0,y); setTimeout(()=>window.scrollTo(0,y),140);
   }));
 
 }
@@ -2848,12 +2924,69 @@ async function viewMas(){
 }
 
 
+
+function openDeleteAccountModal(){
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="rankup-box" style="background:linear-gradient(145deg,#ffffff,#fff1f2);color:var(--ink);border-color:#fecdd3">
+    <span class="big-ico" style="font-size:48px">⚠️</span>
+    <h2 style="font-size:21px;color:#9f1239">¿Borrar tu cuenta?</h2>
+    <p style="color:#475569;font-size:13px;margin-bottom:16px">Esta acción eliminará tu cuenta, tu posición en el ranking y tus datos guardados en la nube de forma permanente.</p>
+    <button class="del-confirm-btn" id="delAccConfirm" disabled>Espera 3s…</button>
+    <button class="wiz-btn ghost" id="delAccCancel" style="margin-top:10px">Cancelar</button>
+  </div>`;
+  document.body.appendChild(m);
+  const btn=document.getElementById("delAccConfirm");
+  let sec=3;
+  const iv=setInterval(()=>{
+    sec--;
+    if(sec<=0){
+      clearInterval(iv);
+      btn.disabled=false;
+      btn.textContent="🗑️ Confirmar y borrar cuenta";
+    }else{
+      btn.textContent=`Espera ${sec}s…`;
+    }
+  },1000);
+  document.getElementById("delAccCancel").addEventListener("click",()=>{ clearInterval(iv); m.remove(); });
+  btn.addEventListener("click",async()=>{
+    if(btn.disabled) return;
+    btn.disabled=true; btn.textContent="Borrando…";
+    try{
+      if(FB && FB.ready && FB.auth && FB.auth.currentUser){
+        const u=FB.auth.currentUser;
+        const uid=u.uid;
+        try{ await FB.deleteDoc(FB.doc(FB.db,"leaderboard",uid)); }catch(e){}
+        try{ await FB.deleteDoc(FB.doc(FB.db,"users",uid)); }catch(e){}
+        await u.delete();
+      }
+      localStorage.removeItem("g30_user");
+      m.remove();
+      showToast("Cuenta eliminada correctamente");
+      location.hash="#/hoy";
+      render();
+    }catch(err){
+      if(err && err.code==="auth/requires-recent-login"){
+        try{ await FB.signOut(FB.auth); }catch(e){}
+        localStorage.removeItem("g30_user");
+        m.remove();
+        showToast("Por seguridad, vuelve a iniciar sesión e inténtalo de nuevo");
+        location.hash="#/hoy";
+        render();
+      }else{
+        btn.disabled=false; btn.textContent="🗑️ Confirmar y borrar cuenta";
+        showToast("No se pudo borrar la cuenta en este momento");
+      }
+    }
+  });
+}
+
 function lbAvatar(u,cls){
   const fr=typeof u.frameIdx==="number"?u.frameIdx:(u.rankIdx||0);
+  const frImg=(fr>=0&&RANKS[fr]&&RANKS[fr].frameImg)?`<img class="frame-png" src="${RANKS[fr].frameImg}" alt="">`:"";
   const inner = u.photo
     ? `<img class="${cls}" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
     : `<div class="${cls}">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
-  return `<span class="av-frame frame-${fr}">${inner}</span>`;
+  return `<span class="av-frame">${inner}${frImg}</span>`;
 }
 function showPlayerModal(p){
   const rk=RANKS[p.rankIdx||0]||RANKS[0];
@@ -2879,32 +3012,32 @@ function viewInventarioMarcos(){
   const u=getUser()||{name:"Tú",photo:""};
   const myRk=getRank();
   const eq=getEquippedFrame();
-  let html=`<div class="hero plain"><span class="badge">Personalización</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Equipa tu marco desbloqueado para lucirlo en tu perfil y en el podio</p></div>`;
+  let html=`<div class="hero plain"><span class="badge">Personalización</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Equipa o desequipa tu marco para lucirlo en tu perfil y en el podio</p></div>`;
   html+=`<div class="seg-tabs">
     <button data-rktab="podio">🏆 Podio</button>
-    <button data-rktab="marcos" class="active">🖼️ Mis Marcos (${myRk.idx+1}/20)</button>
+    <button data-rktab="marcos" class="active">🖼️ Mis Marcos (${myRk.idx+1}/${RANKS.length})</button>
   </div>`;
   const avInner = u.photo
     ? `<img class="big-av" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
     : `<div class="big-av">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
+  const eqImg = (eq>=0&&RANKS[eq]) ? `<img class="frame-png" src="${RANKS[eq].frameImg}" alt="">` : "";
   html+=`<div class="inv-preview">
-    <div style="margin-bottom:10px"><span class="av-frame frame-${eq}">${avInner}</span></div>
+    <div style="margin-bottom:14px;padding-top:6px"><span class="av-frame">${avInner}${eqImg}</span></div>
     <div class="rank-tier-pill">${myRk.cur.tier}</div>
     <div style="font-family:'Sora';font-size:20px;font-weight:800;margin:4px 0">${u.name||"Usuario"}</div>
-    <div style="font-size:14px;opacity:.95">${myRk.cur.ico} <b>${myRk.cur.name}</b> · Equipado: <b>${RANKS[eq].frame}</b></div>
+    <div style="font-size:14px;opacity:.95">${myRk.cur.ico} <b>${myRk.cur.name}</b> · ${eq>=0?`Equipado: <b>${RANKS[eq].frame}</b>`:"Sin marco equipado"}</div>
   </div>`;
   html+=`<div class="inv-grid">`;
   RANKS.forEach((r,i)=>{
     const unlocked = i <= myRk.idx;
     const isEq = i === eq;
-    const mini = u.photo
-      ? `<img class="inv-mini-av" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
-      : `<div class="inv-mini-av">${r.ico}</div>`;
-    html+=`<div class="inv-card ${isEq?"equipped":(unlocked?"":"locked")}">
-      <div><span class="av-frame frame-${i}">${mini}</span></div>
+    const pct = r.min===0 ? 100 : Math.min(100, Math.round((myRk.xp / r.min)*100));
+    html+=`<div class="inv-card ${isEq?"equipped":(unlocked?"unlocked":"locked")}">
+      <span class="inv-pct-float">${unlocked?"100%":pct+"%"}</span>
+      <div class="inv-frame-preview"><div class="inv-frame-inner">${unlocked?"":'<span style="font-size:15px;opacity:.55">🔒</span>'}</div><img class="frame-png" src="${r.frameImg}" alt="${r.frame}" loading="lazy"></div>
       <div class="inv-name">${r.ico} ${r.name}</div>
       <div class="inv-tier">${r.min.toLocaleString()} XP</div>
-      <button class="inv-btn" data-equip="${i}" ${unlocked?"":"disabled"}>${isEq?"✅ Equipado":(unlocked?"Equipar":"🔒 Bloqueado")}</button>
+      <button class="inv-btn" data-equip="${i}" ${unlocked?"":"disabled"}>${isEq?"Desequipar":(unlocked?"Equipar":"🔒 Bloqueado")}</button>
     </div>`;
   });
   html+=`</div>`;
@@ -2913,8 +3046,13 @@ function viewInventarioMarcos(){
   app.querySelectorAll("[data-equip]").forEach(b=>b.addEventListener("click",()=>{
     const idx=+b.dataset.equip;
     if(idx>myRk.idx) return;
-    setEquippedFrame(idx);
-    showToast(`🖼️ ¡Equipaste el ${RANKS[idx].frame}!`);
+    if(idx===getEquippedFrame()){
+      setEquippedFrame(-1);
+      showToast("Marco desequipado");
+    }else{
+      setEquippedFrame(idx);
+      showToast(`🖼️ ¡Equipaste el ${RANKS[idx].frame}!`);
+    }
     viewInventarioMarcos();
   }));
 }
@@ -2922,10 +3060,11 @@ function viewInventarioMarcos(){
 async function viewRanking(){
   if(RANK_TAB==="marcos"){ viewInventarioMarcos(); return; }
   const myRk=getRank();
-  let html=`<div class="hero plain"><span class="badge">Comunidad</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Compite por rango y puntos · toca a alguien para ver su tarjeta</p></div>`;
+  const canDel = !IS_FILE && FB && FB.ready && FB.auth && FB.auth.currentUser;
+  let html=`<div class="rank-head-wrap"><div class="hero plain"><span class="badge">Comunidad</span><h1>🏆 <span class="g">Ranking y Marcos</span></h1><p>Compite por rango y puntos · toca a alguien para ver su tarjeta</p></div>${canDel?`<button class="del-acc-corner" id="delAccBtn" title="Borrar mi cuenta">🗑️ Cuenta</button>`:""}</div>`;
   html+=`<div class="seg-tabs">
     <button data-rktab="podio" class="active">🏆 Podio</button>
-    <button data-rktab="marcos">🖼️ Mis Marcos (${myRk.idx+1}/20)</button>
+    <button data-rktab="marcos">🖼️ Mis Marcos (${myRk.idx+1}/${RANKS.length})</button>
   </div>`;
   if(IS_FILE || !FB || !FB.ready || !FB.auth.currentUser){
     html+=`<div class="card" style="text-align:center">
@@ -3011,6 +3150,7 @@ async function viewRanking(){
       if(item) showPlayerModal(item);
     }));
     document.getElementById("refreshRankBtn").addEventListener("click",()=>viewRanking());
+    const dab=document.getElementById("delAccBtn"); if(dab) dab.addEventListener("click",openDeleteAccountModal);
   }catch(e){
     app.innerHTML=html+`<div class="card" style="text-align:center;color:#be123c">No se pudo cargar la tabla en este momento. Revisa tu conexión e inténtalo de nuevo.</div>`;
     app.querySelectorAll("[data-rktab]").forEach(b=>b.addEventListener("click",()=>{ RANK_TAB=b.dataset.rktab; viewRanking(); }));
