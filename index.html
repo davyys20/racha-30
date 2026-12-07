@@ -2883,7 +2883,12 @@ function isAppUnlocked(){
   if(store.get("g30_licensed", false) !== true) return false;
   const k=store.get("g30_license_key", "");
   if(k!=="MASTER" && !VALID_KEY_HASHES.includes(k)) return false;
-  return store.get("g30_lic_sig", "") === licenseSig(k);
+  const sig=store.get("g30_lic_sig", "");
+  if(!sig){
+    store.set("g30_lic_sig", licenseSig(k));
+    return true;
+  }
+  return sig === licenseSig(k);
 }
 function renderLockScreen(){
   document.body.classList.add("wizard-on");
