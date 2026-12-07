@@ -1713,28 +1713,28 @@ function showToast(msg, xpPts=0, ico="✨", imgUrl=""){
 
 /* ================= RANGOS Y EXPERIENCIA (XP) ================= */
 const RANKS=[
-{name:"Madera",ico:"🌳",min:0,tier:"Nivel Inicial · Aprendiz del Bosque",frame:"Marco Tanjiro",frameImg:"https://i.ibb.co/v4qYYnXw/Tanjiro-Kamado-Demon-Slayer.png",logoImg:"https://i.ibb.co/jvwztk7y/tanjiro-kumada.png"},
-  {name:"Piedra",ico:"⛰️",min:220,tier:"Nivel Inicial · Voluntad de Roca",frame:"Marco Rock Lee",frameImg:"https://i.ibb.co/PsNyDg5W/Rock-Lee-Naruto-inicio.png",logoImg:"https://i.ibb.co/CpSkYX86/Rock-Lee-Naruto-inicios.png"},
-  {name:"Tierra",ico:"🏜️",min:450,tier:"Nivel Inicial · Maestro Tierra",frame:"Marco Toph",frameImg:"https://i.ibb.co/YT4bG5QP/Toph-Avatar.png",logoImg:"https://i.ibb.co/0pCdtXrx/Toph-Avatar.png"},
-  {name:"Cobre",ico:"🔸",min:720,tier:"Nivel Inicial · Chispa de Combate",frame:"Marco Deku",frameImg:"https://i.ibb.co/FqWsVwPK/Deku-My-Hero-Academi.png",logoImg:"https://i.ibb.co/JWx99zKW/Deku-My-Hero-Academia.png"},
-  {name:"Hierro",ico:"⚔️",min:1050,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Erza",frameImg:"https://i.ibb.co/hxRqpM4h/Erza-Scarlet-Fairy-Tail.png",logoImg:"https://i.ibb.co/tTvdvtfP/Erza-Scarlet-Fairy-Tail.png"},
-  {name:"Bronce",ico:"🥉",min:1450,tier:"Nivel Intermedio · Cazador Novato",frame:"Marco Gon",frameImg:"https://i.ibb.co/qMYGjvyB/Gon-Freecss-Hunter-x-Hunte.png",logoImg:"https://i.ibb.co/1fNpwqZJ/Gon-Freecss-Hunter-x-Hunter.png"},
-  {name:"Plata",ico:"🥈",min:1950,tier:"Nivel Intermedio · Filo de Luna",frame:"Marco Mikasa",frameImg:"https://i.ibb.co/G3Pv0RTz/Mikasa-Ackerman-Attack-on-Titan.png",logoImg:"https://i.ibb.co/p6dGPMyH/Mikasa-Ackerman-Attack-on-Titan.png"},
-  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Edward",frameImg:"https://i.ibb.co/BmrZsfP/Edward-Elric-Fullmetal-Alchemist.png",logoImg:"https://i.ibb.co/hJHN3Fp8/Edward-Elric-Fullmetal-Alchemist.png"},
-  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Saber",frameImg:"https://i.ibb.co/bRG8cMBs/Saber-Artoria-Fate.png",logoImg:"https://i.ibb.co/rKpWmsZd/Saber-Artoria-Fate.png"},
-  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Tatsumaki",frameImg:"https://i.ibb.co/tp1WQwZv/Tatsumaki-One-Punch-Man.png",logoImg:"https://i.ibb.co/fJ0fsxC/Tatsumaki-One-Punch-Man.png"},
-  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Ojo del Infinito",frame:"Marco Gojo",frameImg:"https://i.ibb.co/23tsjCLG/Satoru-Gojo-Jujutsu-Kaisen.png",logoImg:"https://i.ibb.co/BKPrbK7T/Satoru-Gojo-Jujutsu-Kaisen.png"},
-  {name:"Rubí",ico:"🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rengoku",frameImg:"https://i.ibb.co/9kLVwLd7/Rengoku-Demon-Slayer.png",logoImg:"https://i.ibb.co/B2J60JGN/Rengoku-Demon-Slaye.png"},
-  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Killua",frameImg:"https://i.ibb.co/svgFypTL/Killua-Zoldyck-Hunter-x-Hunter.png",logoImg:"https://i.ibb.co/nMTdvR27/Killua-Zoldyck-Hunter-x-Hunter.png"},
-  {name:"Obsidiana",ico:"🔮",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Sung Jin-Woo",frameImg:"https://i.ibb.co/yF7v88G1/Sung-Jin-Woo-Solo-Leveling.png",logoImg:"https://i.ibb.co/zTsZZbMr/Sung-Jin-Woo-Solo-Leveling.png"},
-  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Espada Suprema",frame:"Marco Zoro",frameImg:"https://i.ibb.co/84x4VM18/Roronoa-Zoro-One-Piece.png",logoImg:"https://i.ibb.co/4RBxQs7D/roronoa-zoro.png"},
-  {name:"Gran Maestro",ico:"⚡",min:20500,tier:"Nivel Experto · Destello Relámpago",frame:"Marco Yoruichi",frameImg:"https://i.ibb.co/7x4Ftj5K/Yoruichi-Bleach.png",logoImg:"https://i.ibb.co/Cpw9T0sZ/Yoruichi-Bleach.png"},
-  {name:"Sannin",ico:"⚜️",min:24000,tier:"Nivel Experto · Fuerza Legendaria",frame:"Marco Tsunade",frameImg:"https://i.ibb.co/bRszhdfC/Tsunade-Naruto.png",logoImg:"https://i.ibb.co/8gBWdx1f/Tsunade-Naruto.png"},
-  {name:"Élite",ico:"🌟",min:28000,tier:"Nivel Experto · Vanguardia Estelar",frame:"Marco Ichigo",frameImg:"https://i.ibb.co/tpxKNnQq/Ichigo-Kurosaki-Bleach.png",logoImg:"https://i.ibb.co/ZRGNs5mH/Ichigo-Kurosaki-Bleach.png"},
-  {name:"Campeón",ico:"🏆",min:32500,tier:"Nivel Supremo · Orgullo Sayajin",frame:"Marco Vegeta",frameImg:"https://i.ibb.co/x88PJC5K/Vegeta-Dragon-Ball-Super.png",logoImg:"https://i.ibb.co/Wvnp8N50/Vegeta-Dragon-Ball-Super.png"},
-  {name:"Leyenda",ico:"🔱",min:37500,tier:"Nivel Supremo · Héroe de la Aldea",frame:"Marco Naruto",frameImg:"https://i.ibb.co/4nT9gNwZ/Naruto-Uzumaki-Modo-Sabio-Kurama.png",logoImg:"https://i.ibb.co/HLrWjftg/Naruto-Uzumaki-Modo-Sa.png"},
-  {name:"Inmortal",ico:"🐲",min:43500,tier:"Nivel Supremo · Guerrero Sin Límites",frame:"Marco Goku UI",frameImg:"https://i.ibb.co/Pvch05J5/Son-Goku-Ultra-Instinto-Divino-Arco-ris.png",logoImg:"https://i.ibb.co/d3KRP0x/Son-Goku-Ultra-Instinto.png"},
-  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Guerrero de la Libertad",frame:"Marco Luffy Gear 5",frameImg:"https://i.ibb.co/99J77n9Z/Monkey-D-Luffy-Gear-5-Divino-Arco-ris.png",logoImg:"https://i.ibb.co/bgTb09nW/Monkey-D-Luffy-Gear-5-One-Piece.png"}
+{name:"Madera",ico:"🌳",min:0,tier:"Nivel Inicial · Aprendiz del Bosque",frame:"Marco Tanjiro",frameImg:"./marcos/1.png",logoImg:"./logos/1.png"},
+  {name:"Piedra",ico:"⛰️",min:220,tier:"Nivel Inicial · Voluntad de Roca",frame:"Marco Rock Lee",frameImg:"./marcos/2.png",logoImg:"./logos/2.png"},
+  {name:"Tierra",ico:"🏜️",min:450,tier:"Nivel Inicial · Maestro Tierra",frame:"Marco Toph",frameImg:"./marcos/3.png",logoImg:"./logos/3.png"},
+  {name:"Cobre",ico:"🔸",min:720,tier:"Nivel Inicial · Chispa de Combate",frame:"Marco Deku",frameImg:"./marcos/4.png",logoImg:"./logos/4.png"},
+  {name:"Hierro",ico:"⚔️",min:1050,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Erza",frameImg:"./marcos/5.png",logoImg:"./logos/5.png"},
+  {name:"Bronce",ico:"🥉",min:1450,tier:"Nivel Intermedio · Cazador Novato",frame:"Marco Gon",frameImg:"./marcos/6.png",logoImg:"./logos/6.png"},
+  {name:"Plata",ico:"🥈",min:1950,tier:"Nivel Intermedio · Filo de Luna",frame:"Marco Mikasa",frameImg:"./marcos/7.png",logoImg:"./logos/7.png"},
+  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Edward",frameImg:"./marcos/8.png",logoImg:"./logos/8.png"},
+  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Saber",frameImg:"./marcos/9.png",logoImg:"./logos/9.png"},
+  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Tatsumaki",frameImg:"./marcos/10.png",logoImg:"./logos/10.png"},
+  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Ojo del Infinito",frame:"Marco Gojo",frameImg:"./marcos/11.png",logoImg:"./logos/11.png"},
+  {name:"Rubí",ico:"🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rengoku",frameImg:"./marcos/12.png",logoImg:"./logos/12.png"},
+  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Killua",frameImg:"./marcos/13.png",logoImg:"./logos/13.png"},
+  {name:"Obsidiana",ico:"🔮",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Sung Jin-Woo",frameImg:"./marcos/14.png",logoImg:"./logos/14.png"},
+  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Espada Suprema",frame:"Marco Zoro",frameImg:"./marcos/15.png",logoImg:"./logos/15.png"},
+  {name:"Gran Maestro",ico:"⚡",min:20500,tier:"Nivel Experto · Destello Relámpago",frame:"Marco Yoruichi",frameImg:"./marcos/16.png",logoImg:"./logos/16.png"},
+  {name:"Sannin",ico:"⚜️",min:24000,tier:"Nivel Experto · Fuerza Legendaria",frame:"Marco Tsunade",frameImg:"./marcos/17.png",logoImg:"./logos/17.png"},
+  {name:"Élite",ico:"🌟",min:28000,tier:"Nivel Experto · Vanguardia Estelar",frame:"Marco Ichigo",frameImg:"./marcos/18.png",logoImg:"./logos/18.png"},
+  {name:"Campeón",ico:"🏆",min:32500,tier:"Nivel Supremo · Orgullo Sayajin",frame:"Marco Vegeta",frameImg:"./marcos/19.png",logoImg:"./logos/19.png"},
+  {name:"Leyenda",ico:"🔱",min:37500,tier:"Nivel Supremo · Héroe de la Aldea",frame:"Marco Naruto",frameImg:"./marcos/20.png",logoImg:"./logos/20.png"},
+  {name:"Inmortal",ico:"🐲",min:43500,tier:"Nivel Supremo · Guerrero Sin Límites",frame:"Marco Goku UI",frameImg:"./marcos/21.png",logoImg:"./logos/21.png"},
+  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Guerrero de la Libertad",frame:"Marco Luffy Gear 5",frameImg:"./marcos/22.png",logoImg:"./logos/22.png"}
 ];
 function getEquippedFrame(){
   const maxIdx=getRank().idx;
@@ -3200,7 +3200,7 @@ async function viewMas(){
   FUENTES.forEach(f=>{
     html+=`<a class="fuente" href="${f.u}" target="_blank" rel="noopener"><span class="emo">📎</span><span><div class="t">${f.t}</div><div class="u">${f.u}</div></span><span class="arrow">→</span></a>`;
   });
-  html+=`<footer>Sin promesas mágicas: cada recomendación tiene respaldo público. Tu constancia diaria hace la diferencia.</footer>`;
+  html+=`<footer>Sin promesas mágicas: cada recomendación tiene respaldo público. Esta guía es informativa y educativa; no sustituye atención médica o dermatológica profesional.</footer>`;
   app.innerHTML=html;
 
   const rng=document.getElementById("baRange");
