@@ -1882,7 +1882,7 @@ function saveUser(u){ store.set("g30_user",u); if(FB&&FB.ready) fbSync(); }
 function userBar(){
   const u=getUser();
   if(u){ return `<div class="user-chip">
-    ${(()=>{ const eq=getEquippedFrame(); const frImg=(eq>=0&&RANKS[eq])?`<img class="frame-png" src="${RANKS[eq].frameImg}" alt="">`:""; return `<span class="av-frame">${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}${frImg}</span>`; })()}
+    ${(()=>{ const eq=getEquippedFrame(); const frImg=(eq>=0&&RANKS[eq])?`<img class="frame-png" referrerpolicy="no-referrer" onerror="this.style.display='none'" src="${RANKS[eq].frameImg}" alt="">`:""; return `<span class="av-frame">${u.photo?`<img class="avatar" src="${u.photo}" alt="foto de perfil" referrerpolicy="no-referrer">`:`<div class="avatar">${(u.name||"U").trim()[0].toUpperCase()}</div>`}${frImg}</span>`; })()}
     <div class="u-txt"><b>¡Hola, ${u.name||"usuario"}!</b><span>${u.email?(u.provider==="firebase"?"☁️ Cuenta sincronizada · ":"")+u.email:"Perfil guardado en este dispositivo"}</span></div>
     <span class="user-spacer"></span><button class="link-btn" id="logoutBtn">Salir</button>
   </div>`; }
@@ -2982,7 +2982,7 @@ function openDeleteAccountModal(){
 
 function lbAvatar(u,cls){
   const fr=typeof u.frameIdx==="number"?u.frameIdx:(u.rankIdx||0);
-  const frImg=(fr>=0&&RANKS[fr]&&RANKS[fr].frameImg)?`<img class="frame-png" src="${RANKS[fr].frameImg}" alt="">`:"";
+  const frImg=(fr>=0&&RANKS[fr]&&RANKS[fr].frameImg)?`<img class="frame-png" referrerpolicy="no-referrer" onerror="this.style.display='none'" src="${RANKS[fr].frameImg}" alt="">`:"";
   const inner = u.photo
     ? `<img class="${cls}" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
     : `<div class="${cls}">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
@@ -3020,7 +3020,7 @@ function viewInventarioMarcos(){
   const avInner = u.photo
     ? `<img class="big-av" src="${u.photo}" alt="" referrerpolicy="no-referrer">`
     : `<div class="big-av">${(u.name||"U").trim()[0].toUpperCase()}</div>`;
-  const eqImg = (eq>=0&&RANKS[eq]) ? `<img class="frame-png" src="${RANKS[eq].frameImg}" alt="">` : "";
+  const eqImg = (eq>=0&&RANKS[eq]) ? `<img class="frame-png" referrerpolicy="no-referrer" onerror="this.style.display='none'" src="${RANKS[eq].frameImg}" alt="">` : "";
   html+=`<div class="inv-preview">
     <div style="margin-bottom:14px;padding-top:6px"><span class="av-frame">${avInner}${eqImg}</span></div>
     <div class="rank-tier-pill">${myRk.cur.tier}</div>
@@ -3034,7 +3034,7 @@ function viewInventarioMarcos(){
     const pct = r.min===0 ? 100 : Math.min(100, Math.round((myRk.xp / r.min)*100));
     html+=`<div class="inv-card ${isEq?"equipped":(unlocked?"unlocked":"locked")}">
       <span class="inv-pct-float">${unlocked?"100%":pct+"%"}</span>
-      <div class="inv-frame-preview"><div class="inv-frame-inner">${unlocked?"":'<span style="font-size:15px;opacity:.55">🔒</span>'}</div><img class="frame-png" src="${r.frameImg}" alt="${r.frame}" loading="lazy"></div>
+      <div class="inv-frame-preview"><div class="inv-frame-inner">${unlocked?"":'<span style="font-size:15px;opacity:.55">🔒</span>'}</div><img class="frame-png" referrerpolicy="no-referrer" onerror="this.style.display='none'" src="${r.frameImg}" alt="${r.frame}" loading="lazy"></div>
       <div class="inv-name">${r.ico} ${r.name}</div>
       <div class="inv-tier">${r.min.toLocaleString()} XP</div>
       <button class="inv-btn" data-equip="${i}" ${unlocked?"":"disabled"}>${isEq?"Desequipar":(unlocked?"Equipar":"🔒 Bloqueado")}</button>
