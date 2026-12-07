@@ -1385,6 +1385,359 @@ nav.bottom button .e{font-size:20px}
 }
 .lock-btn:disabled{opacity:.6;cursor:wait}
 .lock-btn:active{transform:scale(.98)}
+
+/* ================= MODO OSCURO (DARK MODE) ================= */
+.theme-btn{
+  position:absolute;top:16px;right:62px;z-index:3;
+  width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);
+  transition:.2s;
+}
+.theme-btn:active{transform:scale(.92)}
+body.dark{
+  --bg1:#0d091a; --bg2:#16102b;
+  --ink:#f3efff; --ink2:#d6ccf2; --muted:#9e91c4;
+  --card:#1b1433; --soft:#261d45; --soft2:#221940; --line:#35295e;
+  background:
+    radial-gradient(600px 320px at 90% -5%, rgba(139,92,246,.22), transparent 60%),
+    radial-gradient(560px 320px at -10% 30%, rgba(236,72,153,.14), transparent 60%),
+    radial-gradient(640px 420px at 50% 115%, rgba(56,189,248,.12), transparent 60%),
+    linear-gradient(165deg,#0d091a 0%,#16102b 100%);
+}
+body.dark nav.bottom{
+  background:rgba(22,16,43,.94);
+  border-top:1px solid rgba(167,139,250,.22);
+  box-shadow:0 -12px 32px rgba(0,0,0,.45);
+}
+body.dark .card, body.dark .stat, body.dark .user-chip, body.dark .fuente, body.dark .lb-row, body.dark .inv-card, body.dark .wiz-card{
+  background:var(--card);border-color:var(--line);
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+}
+body.dark .hero.plain .badge{background:#2a1f4d;border-color:#433275;color:#c4b5fd}
+body.dark .stat.flame{background:linear-gradient(155deg,#2a1f10,#3b2712);border-color:#92400e}
+body.dark .stat.flame.lit{background:linear-gradient(155deg,#331e0d,#4a2810);border-color:#ea580c}
+body.dark .stat.flame .lbl{color:#fcd34d}
+body.dark .stat.tasks{background:linear-gradient(155deg,#0d2920,#12382b);border-color:#047857}
+body.dark .stat.tasks .num, body.dark .stat.tasks .lbl{color:#6ee7b7}
+body.dark .stat.goal{background:linear-gradient(155deg,#0f2338,#132e4a);border-color:#0369a1}
+body.dark .stat.goal .num, body.dark .stat.goal .lbl{color:#7dd3fc}
+body.dark .stat-mini-bar{background:rgba(255,255,255,.14)}
+body.dark .tank-card{background:linear-gradient(155deg,#1b1433,#231942);border-color:var(--line)}
+body.dark .tank{background:linear-gradient(180deg,#140e29,#1f163b);border-color:#3a2c66}
+body.dark .tank-glass{background:rgba(27,20,51,.84);border-color:rgba(167,139,250,.35)}
+body.dark .tank-glass b{color:#e9d5ff}
+body.dark .tank-glass span{color:#c4b5fd}
+body.dark .tank-msg{background:#261d45;border-color:#3d2f6b;color:#ddd6fe}
+body.dark .agenda{background:linear-gradient(155deg,#1b1433,#21183d);border-color:var(--line)}
+body.dark .a-row{background:#241b42;border-color:#35295e}
+body.dark .a-row.done-row{background:#112e24;border-color:#065f46}
+body.dark .a-pill{background:#34265e;color:#ddd6fe}
+body.dark .a-row.done-row .a-pill{background:#064e3b;color:#6ee7b7}
+body.dark .year-card{background:linear-gradient(145deg,#1b1433,#251b47);border-color:#433275}
+body.dark .year-track{background:#120d24;border-color:#35295e}
+body.dark .ym-box{background:#241b42;border-color:#35295e}
+body.dark .ym-box.hit{background:#0f2e24;border-color:#059669}
+body.dark .ym-box.hit b{color:#6ee7b7}
+body.dark .cal-cell{background:#241b42;border-color:#35295e;color:#d6ccf2}
+body.dark .cal-cell.future{background:#140f26;color:#6c5f94}
+body.dark .cal-cell.part{background:#34265e;color:#e9d5ff;border-color:#6d28d9}
+body.dark .check-item{background:#221940;border-color:#35295e}
+body.dark .check-item:hover{background:#2a204d;border-color:#7c3aed}
+body.dark .check-item.done{background:linear-gradient(135deg,#0f2b22,#133328);border-color:#059669}
+body.dark .check-item.done .txt{color:#9ca3af}
+body.dark .check-item.locked{background:#17112b;border-color:#35295e}
+body.dark .lock-pill{background:#2e2157;color:#ddd6fe}
+body.dark .steps li{background:#241b42;color:var(--ink)}
+body.dark .why{background:#0f2b21;border-color:#065f46;color:#6ee7b7}
+body.dark .note{background:#2b200d;border-color:#92400e;color:#fcd34d}
+body.dark .chip{background:#261d45;color:#d6ccf2;border-color:#3d2f6b}
+body.dark .chip.time{background:#132642;color:#7dd3fc;border-color:#1e40af}
+body.dark .chip.dur{background:#2b1f0e;color:#fcd34d;border-color:#92400e}
+body.dark .food-box.good{background:linear-gradient(155deg,#0d261e,#112f25);border-color:#065f46}
+body.dark .food-box.bad{background:linear-gradient(155deg,#2e121b,#3b1521);border-color:#9f1239}
+body.dark .food-box.good h3{color:#6ee7b7}
+body.dark .food-box.bad h3{color:#fda4af}
+body.dark .food-list li{background:rgba(15,10,30,.65);color:var(--ink)}
+body.dark .food-box.good .food-list li{color:#d1fae5}
+body.dark .food-box.bad .food-list li{color:#ffe4e6}
+body.dark .hab .do{background:#0f2b21;border-color:#065f46;color:#6ee7b7}
+body.dark .hab .dont{background:#2e121b;border-color:#9f1239;color:#fda4af}
+body.dark .hab .impact{background:#132642;border-color:#1e40af;color:#93c5fd}
+body.dark .derm-warn{background:linear-gradient(135deg,#2e121b,#3d1622);border-color:#be123c;color:#fecdd3}
+body.dark .tipmin{background:linear-gradient(135deg,#291e10,#112b22);border-color:#92400e}
+body.dark .tipmin h3{color:#fcd34d}
+body.dark .profile-card{background:linear-gradient(135deg,#1b1433,#261c47)}
+body.dark .p-motive{background:#2b2052;color:#ddd6fe}
+body.dark .streak-progress{background:linear-gradient(135deg,#2b1f0e,#362510);border-color:#92400e;color:#fde68a}
+body.dark .streak-progress.active{background:linear-gradient(135deg,#0f2b21,#13382b);border-color:#059669;color:#6ee7b7}
+body.dark .streak-fire{background:linear-gradient(135deg,#2e1b0e,#3b2210);border-color:#9a3412}
+body.dark .fire-side b{color:#fed7aa}
+body.dark .fire-side span{color:#fdba74}
+body.dark .lost-fire{background:linear-gradient(135deg,#1e293b,#0f172a);border-color:#334155}
+body.dark .lost-side b{color:#e2e8f0}
+body.dark .lost-side span{color:#94a3b8}
+body.dark .bonus-card{background:linear-gradient(135deg,#2b1f0d,#3d2a0f);border-color:#d97706}
+body.dark .bonus-txt b{color:#fde68a}
+body.dark .bonus-txt span{color:#fcd34d}
+body.dark .bonus-timer{background:rgba(0,0,0,.35);color:#fde68a}
+body.dark .shield-alert{background:linear-gradient(135deg,#132242,#1a2d57);border-color:#3b82f6}
+body.dark .shield-alert h4, body.dark .shield-alert p{color:#dbeafe}
+body.dark .my-rank-banner{background:linear-gradient(135deg,#241a47,#312261);border-color:#6d28d9}
+body.dark .my-rank-banner b{color:#f3efff}
+body.dark .my-rank-banner span{color:#c4b5fd}
+body.dark .lb-row.me{background:linear-gradient(135deg,#2a1f4d,#352663);border-color:#a78bfa}
+body.dark .lb-pts{color:#c4b5fd}
+body.dark .inv-card.equipped{background:linear-gradient(145deg,#271c4a,#332461);border-color:#a78bfa}
+body.dark .inv-card.locked{background:#140f26}
+body.dark .inv-frame-inner{background:linear-gradient(145deg,#2a1f4d,#3a2b6b);border-color:#5b469c}
+body.dark .drop{background:#2d2252;border-color:#4c3985}
+body.dark .scroll-top-btn{background:rgba(27,20,51,.88);border-color:rgba(167,139,250,.4);color:#e9d5ff}
+body.dark .mood-support{background:#2b200d;border-color:#92400e;color:#fde68a}
+body.dark .quick-timer{background:#2a1f4d;border-color:#5b469c;color:#ddd6fe}
+body.dark .g-btn{background:#241b42;border-color:#3d2f6b;color:#f3efff}
+body.dark .del-acc-corner{background:#3b121d;border-color:#9f1239;color:#fda4af}
+
+/* ================= BOTÓN COMPARTIR LOGRO ================= */
+.share-btn{
+  width:100%;margin-top:12px;padding:12px 16px;border:none;border-radius:15px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+  font-family:'Sora';font-size:13.5px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 10px 24px rgba(124,58,237,.28);transition:.2s;
+}
+.share-btn:active{transform:scale(.98)}
+
+/* ================= TAREAS OPCIONALES (NO USO ESTE PRODUCTO) ================= */
+.opt-row{margin-top:8px;display:flex;justify-content:flex-end}
+.skip-opt-btn{
+  background:transparent;border:1px dashed var(--muted);color:var(--muted);
+  font-family:'Outfit';font-size:11px;font-weight:700;padding:3px 10px;
+  border-radius:999px;cursor:pointer;transition:.2s;
+}
+.skip-opt-btn:hover{border-color:var(--violet);color:var(--violet)}
+.check-item.skipped{opacity:.62;border-style:dashed;background:var(--soft2)}
+.check-item.skipped:hover{transform:none;box-shadow:none}
+.check-item.skipped .t{text-decoration:line-through;opacity:.75}
+.restore-opt-btn{
+  background:var(--soft);border:1px solid var(--line);color:var(--violet);
+  font-family:'Sora';font-size:11px;font-weight:700;padding:4px 11px;
+  border-radius:999px;cursor:pointer;margin-top:6px;display:inline-block;
+}
+
+/* ================= MODALES DE SOPORTE Y PRIVACIDAD ================= */
+.legal-box{
+  width:100%;max-width:440px;max-height:84vh;overflow-y:auto;border-radius:26px;
+  padding:24px 20px;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left;
+}
+.legal-box h3{font-family:'Sora';font-size:18px;margin-bottom:10px;color:var(--ink)}
+.legal-box p,.legal-box li{font-size:13px;color:var(--ink2);line-height:1.58;margin-bottom:8px}
+.legal-box ul{padding-left:18px;margin-bottom:12px}
+
+
+/* ================= REDISEÑO COMPACTO, SÓLIDO Y ANIMACIONES PRO ================= */
+.wrap{max-width:780px;padding:12px 13px 26px}
+.hero-banner{
+  border-radius:24px;padding:20px 18px 18px;margin-bottom:13px;
+  border:1px solid rgba(255,255,255,.26);
+}
+.hero-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);
+  transform:translateX(-100%);animation:heroSheen 6.5s ease-in-out infinite;
+}
+@keyframes heroSheen{
+  0%,55%{transform:translateX(-110%)}
+  85%,100%{transform:translateX(120%)}
+}
+.hero-banner h1{font-size:25px}
+.hero-banner .badge{margin-bottom:10px;padding:4px 12px;font-size:10px}
+.hero-banner p{font-size:12.5px;margin-top:6px}
+.hero.plain{padding:14px 8px 10px}
+.hero.plain h1{font-size:22px}
+
+/* Stats más compactas y sólidas */
+.stats{gap:9px;margin-bottom:13px}
+.stat{
+  border-radius:18px;padding:11px 8px 10px;
+  box-shadow:0 8px 20px rgba(91,33,182,.08), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s;
+}
+.stat:active{transform:scale(.96)}
+.stat .tile{width:36px;height:36px;border-radius:12px;font-size:17px;margin-bottom:6px}
+.stat .num{font-size:19px}
+.stat .lbl{font-size:10.5px}
+body.dark .stat{box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* Tarjetas más compactas, sólidas y táctiles */
+.card{
+  border-radius:20px;padding:15px 15px;margin-bottom:11px;
+  box-shadow:0 8px 22px rgba(91,33,182,.07), inset 0 1px 0 rgba(255,255,255,.75);
+  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+}
+.card h3{font-size:15.5px;margin-bottom:9px}
+body.dark .card{box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07)}
+
+.section-title{margin:18px 2px 10px;font-size:15.5px;gap:9px}
+.section-title .emo-tile{width:34px;height:34px;border-radius:11px;font-size:16px}
+
+/* Rank card con brillo y profundidad */
+.rank-card{border-radius:22px;padding:15px 16px;margin-bottom:13px}
+.rank-badge-ico{width:64px;height:64px;border-radius:19px}
+.rank-name{font-size:19px}
+.rank-bar i, .stat-mini-bar i, .year-fill{position:relative;overflow:hidden}
+.rank-bar i::after, .stat-mini-bar i::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  animation:barGloss 2.2s linear infinite;
+}
+@keyframes barGloss{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* Checklist más compacto y ágil */
+.check-item{
+  border-radius:16px;padding:12px 13px;margin-bottom:9px;gap:12px;
+  transition:transform .18s cubic-bezier(.22,1,.36,1), box-shadow .2s, border-color .2s, background .2s;
+}
+.check-item:active:not(.done):not(.locked):not(.skipped){transform:scale(.975)}
+.check-item .box{width:25px;height:25px;flex:0 0 25px;border-radius:9px;font-size:14px}
+.check-item .txt{font-size:14px;line-height:1.52}
+
+/* Tanque y agenda compactos */
+.tank{height:116px;border-radius:18px}
+.tank-glass{padding:8px 20px;border-radius:16px}
+.tank-glass b{font-size:23px}
+.a-row{padding:8px 10px;border-radius:14px}
+.a-ico-tile{width:32px;height:32px;border-radius:10px;font-size:16px}
+
+/* Barra inferior flotante tipo dock sólido */
+nav.bottom{
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -10px 30px rgba(76,29,149,.14), inset 0 1px 0 rgba(255,255,255,.6);
+}
+body.dark nav.bottom{
+  box-shadow:0 -12px 34px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+}
+nav.bottom .inner{max-width:780px;gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}
+nav.bottom button{
+  min-height:50px;border-radius:14px;padding:5px 2px;font-size:10.5px;
+  transition:transform .18s cubic-bezier(.22,1,.36,1), background .22s, color .22s, box-shadow .22s;
+}
+nav.bottom button:active{transform:scale(.92)}
+nav.bottom button .e{font-size:19px}
+
+/* Transición suave al cambiar de pestaña */
+.view-enter{animation:viewIn .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px) scale(.992)}to{opacity:1;transform:none}}
+
+/* Popup flotante +XP al tocar tareas/agua */
+.xp-float{
+  position:fixed;z-index:2600;pointer-events:none;
+  font-family:'Sora';font-size:14px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+  padding:4px 11px;border-radius:999px;
+  box-shadow:0 8px 20px rgba(124,58,237,.42);
+  border:1px solid rgba(255,255,255,.45);
+  animation:xpRise .85s cubic-bezier(.16,.88,.3,1) forwards;
+}
+@keyframes xpRise{
+  0%{opacity:0;transform:translate(-50%,6px) scale(.75)}
+  20%{opacity:1;transform:translate(-50%,-8px) scale(1.06)}
+  100%{opacity:0;transform:translate(-50%,-46px) scale(.94)}
+}
+
+
+.split-guide{display:grid;gap:10px;margin:10px 0 4px}
+@media(min-width:640px){.split-guide{grid-template-columns:1fr 1fr}}
+.split-box{border-radius:16px;padding:12px 13px;border:1px solid var(--line);background:var(--soft2)}
+.split-box.puff{border-left:3.5px solid #38bdf8;background:#f0f9ff}
+.split-box.thin{border-left:3.5px solid #a78bfa;background:#f5f3ff}
+.split-box h4{font-family:'Sora';font-size:13.5px;margin-bottom:6px;color:var(--ink)}
+.split-box ul{list-style:none;display:grid;gap:5px}
+.split-box li{font-family:'Nunito';font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink2)}
+.split-box .sci{font-size:12px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700;line-height:1.45}
+body.dark .split-box.puff{background:#0f2236;border-color:#1e40af;border-left-color:#38bdf8}
+body.dark .split-box.thin{background:#231942;border-color:#433275;border-left-color:#a78bfa}
+
+
+/* ================= ARMONÍA VISUAL EN HOY ================= */
+.stat.flame, .stat.tasks, .stat.goal{
+  background:var(--card) !important;
+  border:1.5px solid var(--line) !important;
+  box-shadow:0 8px 22px rgba(91,33,182,.07), inset 0 1px 0 rgba(255,255,255,.8) !important;
+}
+.stat.flame.lit{
+  border-color:#fdba74 !important;
+  background:linear-gradient(160deg,#ffffff,#fffaf5) !important;
+}
+.stat.flame::before{background:radial-gradient(circle,rgba(245,158,11,.14),transparent 70%) !important}
+.stat.tasks::before{background:radial-gradient(circle,rgba(16,185,129,.13),transparent 70%) !important}
+.stat.goal::before{background:radial-gradient(circle,rgba(56,189,248,.14),transparent 70%) !important}
+.stat.flame .tile{background:#fef3c7 !important;color:#d97706 !important;box-shadow:none !important}
+.stat.tasks .tile{background:#dcfce7 !important;color:#059669 !important;box-shadow:none !important}
+.stat.goal .tile{background:#e0f2fe !important;color:#0284c7 !important;box-shadow:none !important}
+.stat.flame .num{color:#c2410c !important}
+.stat.tasks .num{color:#047857 !important}
+.stat.goal .num{color:#0369a1 !important}
+.stat .lbl{color:var(--muted) !important;opacity:1 !important}
+.stat-mini-bar{background:var(--soft) !important}
+
+body.dark .stat.flame, body.dark .stat.tasks, body.dark .stat.goal{
+  background:var(--card) !important;
+  border-color:var(--line) !important;
+  box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+body.dark .stat.flame.lit{border-color:#9a3412 !important;background:linear-gradient(160deg,#1b1433,#261a14) !important}
+body.dark .stat.flame .tile{background:rgba(245,158,11,.18) !important;color:#fbbf24 !important}
+body.dark .stat.tasks .tile{background:rgba(16,185,129,.18) !important;color:#34d399 !important}
+body.dark .stat.goal .tile{background:rgba(56,189,248,.18) !important;color:#38bdf8 !important}
+body.dark .stat.flame .num{color:#fbbf24 !important}
+body.dark .stat.tasks .num{color:#6ee7b7 !important}
+body.dark .stat.goal .num{color:#7dd3fc !important}
+
+/* Suavizar Madera (.rk-0) para armonizar con la paleta lila */
+.rk-0{background:linear-gradient(135deg,#4c3b6e,#6d4c7d,#8b6f5c)}
+
+/* Suavizar Misión Relámpago para no chocar en amarillo neón */
+.bonus-card{
+  background:linear-gradient(135deg,#ffffff,#faf5ff 55%,#fef9ec);
+  border:1.5px solid #e9d5ff;
+  box-shadow:0 10px 26px rgba(124,58,237,.10);
+}
+.bonus-tag{background:linear-gradient(135deg,#8b5cf6,#f59e0b)}
+.bonus-timer{color:#6d28d9;background:#f3ecff}
+.bonus-txt b{color:var(--ink)}
+.bonus-txt span{color:var(--ink2)}
+.bonus-go{background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 8px 20px rgba(124,58,237,.25)}
+body.dark .bonus-card{
+  background:linear-gradient(135deg,#1b1433,#241942 60%,#292038);
+  border-color:#433275;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+}
+body.dark .bonus-timer{background:#2d2152;color:#ddd6fe}
+body.dark .bonus-txt b{color:#f3efff}
+body.dark .bonus-txt span{color:#d6ccf2}
+
+
+.lock-divider{margin:16px 0 12px;font-size:11.5px;color:rgba(255,255,255,.72);font-weight:600}
+.wa-buy-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:14px 16px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;
+  font-family:'Sora';font-size:14px;font-weight:800;
+  border:1.5px solid rgba(255,255,255,.32);
+  box-shadow:0 10px 26px rgba(37,211,102,.38);
+  animation:waPulse 2.2s ease-in-out infinite;
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s;
+}
+.wa-buy-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(37,211,102,.52)}
+.wa-buy-btn:active{transform:scale(.97)}
+.wa-buy-btn svg{flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 10px 26px rgba(37,211,102,.36), 0 0 0 0 rgba(37,211,102,.45)}
+  50%{box-shadow:0 12px 30px rgba(37,211,102,.52), 0 0 0 8px rgba(37,211,102,0)}
+}
+
 </style>
 </head>
 <body>
@@ -1429,10 +1782,18 @@ const FACIAL = [
     pasos:["Aplicar cada noche en la raíz superior un Sérum de Péptidos + Glicosaminoglicanos. (El aceite de ricino solo hidrata, no crea pelo nuevo)."],
     why:"Ensayos clínicos muestran +8.3% largo, +10.1% grosor y +14.1% volumen en 12 semanas.",
     nota:"NUNCA apliques Minoxidil cerca de ojos ni pestañas." },
-  { icon:"💪", mom:"DÍA", zona:"Mandíbula, Labios y Cara Chupada", hora:"Todo el día + Comidas", dur:"Hábito diario",
-    pasos:["Mewing (lengua pegada al paladar, respirar por nariz) + Chin Tucks.","Masticar por ambos lados.","Mantener una nutrición limpia y suficiente según tu meta física.","Bálsamo labial SPF AM / vaselina PM."],
-    why:"Alinea cuello-mandíbula, rellena mejillas hundidas (suaviza barbilla en triángulo) y evita labios partidos.",
-    nota:"El equilibrio nutricional y la buena hidratación evitan un rostro cansado o deshidratado." }
+  { icon:"💪", mom:"DÍA", zona:"Mandíbula, Labios y Contorno Facial", hora:"Todo el día + Comidas", dur:"Hábito diario",
+    pasos:["Postura lingual y cervical: lengua apoyada suave en el paladar, respiración nasal y Chin Tucks para alinear el ángulo cuello-mandíbula.","Masticar por ambos lados para equilibrio muscular y usar bálsamo labial SPF AM / vaselina PM."],
+    split:[
+      { cls:"puff", titulo:"💧 Si tienes cara hinchada o sobrepeso",
+        puntos:["Reduce exceso de sal/ultraprocesados en la cena y prioriza potasio natural (aguacate, guineo, espinaca) + hidratación constante.","Aplica déficit calórico moderado y entrenamiento de fuerza para bajar grasa corporal progresivamente."],
+        sci:"Respaldo fisiológico: Menos sodio nocturno y buen balance hídrico reducen el edema facial en días; el déficit calórico disminuye el volumen subcutáneo en mejillas y papada." },
+      { cls:"thin", titulo:"🥗 Si tienes cara muy delgada o “chupada”",
+        puntos:["Mantén un superávit calórico limpio (+250 a +350 kcal) con proteína suficiente (1.6–2.0 g/kg) y carbohidratos de calidad.","Prioriza 2.2–2.4 L de agua al día y 7.5–8.5 h de sueño para evitar aspecto hundido por fatiga."],
+        sci:"Respaldo fisiológico: El aporte energético/proteico adecuado y la hidratación celular mejoran la turgencia cutánea y suavizan mejillas hundidas." }
+    ],
+    why:"Combina alineación postural (cuello-mandíbula) con control metabólico e hídrico adaptado a tu punto de partida: desinflama si retienes líquido/grasa o devuelve firmeza si estás bajo de peso.",
+    nota:"No existe pérdida ni ganancia de grasa localizada con trucos rápidos; el contorno facial responde al balance nutricional, hidratación, sueño y constancia." }
 ];
 
 const POSTURA = [
@@ -1573,6 +1934,33 @@ const store = {
   set(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
 };
 const localISO = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+/* ================= CONFIGURACIÓN DE SOPORTE Y TEMA ================= */
+const SUPPORT_CONFIG = {
+  whatsapp: "593961454918",
+  email: "bryan1torres2025@gmail.com"
+};
+function isDarkMode(){ return store.get("g30_theme", "light") === "dark"; }
+function applyTheme(){
+  const dk = isDarkMode();
+  document.body.classList.toggle("dark", dk);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", dk ? "#0d091a" : "#f7f3ff");
+}
+function toggleTheme(){
+  store.set("g30_theme", isDarkMode() ? "light" : "dark");
+  applyTheme();
+}
+applyTheme();
+
+function getSkipped(){ return store.get("g30_skipped", {}); }
+function toggleSkipped(id){
+  const s = getSkipped();
+  if(s[id]) delete s[id]; else s[id] = true;
+  store.set("g30_skipped", s);
+  fbSync();
+}
+
 const todayISO = () => localISO(new Date());
 
 function checklistItems(){
@@ -1580,8 +1968,8 @@ function checklistItems(){
   const finSemana = (dow===0 || dow===6);
   const G={1:"Espalda · Antebrazos",2:"Hombros",3:"Abdomen · Piernas",4:"Espalda · Hombros",5:"Antebrazos · Abdomen"};
   return [
-    { id:"am1", tag:"am", tagTxt:"Mañana", txt:"Rostro AM: limpiador suave + Vitamina C (10-20%) + Niacinamida 5% + hidratante ligero + SPF 50+ obligatorio." },
-    { id:"am2", tag:"am", tagTxt:"Mañana", txt:"Ojos AM: compresa fría 2 min + contorno con cafeína." },
+    { id:"am1", opt:true, tag:"am", tagTxt:"Mañana", txt:"Rostro AM: limpiador suave + Vitamina C (10-20%) + Niacinamida 5% + hidratante ligero + SPF 50+ obligatorio." },
+    { id:"am2", opt:true, tag:"am", tagTxt:"Mañana", txt:"Ojos AM: compresa fría 2 min + contorno con cafeína." },
     { id:"am3", tag:"am", tagTxt:"Mañana", txt:"Al despertar: 350 ml de agua + compresa fría en los costados de la nariz." },
 
     { id:"po1", tag:"post", tagTxt:"Postura", txt:"Chin Tucks 3 series × 12 reps (mantén 5 seg) + Wall Angels 2 series × 10 reps lentos." },
@@ -1596,10 +1984,10 @@ function checklistItems(){
     { id:"fd2", tag:"food", tagTxt:"Comida", txt:"Almuerzo equilibrado: proteína (pollo, atún, carne o lentejas) + carbohidrato (arroz, guineo o papa) + verdura." },
     { id:"fd3", tag:"food", tagTxt:"Comida", txt:"Cena ligera y nutritiva: proteína suave + carbohidrato, poca sal y nada de frituras nocturnas." },
 
-    { id:"pm1", tag:"pm", tagTxt:"Noche", txt:"Rostro PM: limpiador suave + Ácido Azelaico 10% o Alfa Arbutina 2% + hidratante." },
-    { id:"pm2", tag:"pm", tagTxt:"Noche", txt:"Ojos PM: contorno con Retinol/Retinal suave o Péptidos de colágeno + masaje linfático suave hacia las sienes." },
-    { id:"pm3", tag:"pm", tagTxt:"Noche", txt:"Cejas: sérum de Péptidos diario (o Minoxidil 2% SOLO en la línea de la ceja, con hisopo, sin escurrir)." },
-    { id:"pm4", tag:"pm", tagTxt:"Noche", txt:"Pestañas: sérum de Péptidos + Glicosaminoglicanos en la raíz superior (1 min). Nunca Minoxidil cerca de ojos." },
+    { id:"pm1", opt:true, tag:"pm", tagTxt:"Noche", txt:"Rostro PM: limpiador suave + Ácido Azelaico 10% o Alfa Arbutina 2% + hidratante." },
+    { id:"pm2", opt:true, tag:"pm", tagTxt:"Noche", txt:"Ojos PM: contorno con Retinol/Retinal suave o Péptidos de colágeno + masaje linfático suave hacia las sienes." },
+    { id:"pm3", opt:true, tag:"pm", tagTxt:"Noche", txt:"Cejas: sérum de Péptidos diario (o Minoxidil 2% SOLO en la línea de la ceja, con hisopo, sin escurrir)." },
+    { id:"pm4", opt:true, tag:"pm", tagTxt:"Noche", txt:"Pestañas: sérum de Péptidos + Glicosaminoglicanos en la raíz superior (1 min). Nunca Minoxidil cerca de ojos." },
     { id:"pm5", tag:"pm", tagTxt:"Noche", txt:"Postura PM: Dead Hang 2 × 30-45 seg (o Estiramiento de Niño con manos estiradas al frente) + Cobra." },
     { id:"pm6", tag:"pm", tagTxt:"Noche", txt:"Descanso nocturno: cena baja en sal, dormir 100% boca arriba con almohada baja (7.5-8.5 h)." }
   ];
@@ -1662,6 +2050,19 @@ const SFX={
   shield(){ tone(440,0.1,"sine",0.1); tone(554.37,0.1,"sine",0.1,0.08); tone(880,0.26,"triangle",0.12,0.16); },
   rankUp(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>tone(f,0.22,"triangle",0.12,i*0.09)); }
 };
+
+
+function spawnXpFloat(el, pts){
+  if(!el || !pts) return;
+  const r=el.getBoundingClientRect();
+  const s=document.createElement("span");
+  s.className="xp-float";
+  s.textContent=`+${pts} XP`;
+  s.style.left=Math.min(window.innerWidth-48, Math.max(48, r.left + r.width/2))+"px";
+  s.style.top=Math.max(50, r.top + 8)+"px";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),880);
+}
 
 function spawnToastSparks(emojiList){
   const ems=emojiList||["✨","🎉","⭐","💫","🔥","💎"];
@@ -1856,27 +2257,68 @@ function waterDropStatus(idx,goal,dd){
   return {done:false,ok:true,reason:""};
 }
 
-/* ================= MISIONES BONUS DIARIAS (3 HORAS ACTIVAS) ================= */
-const BONUS_POOL=[
-  {emo:"🍬",t:"Cero azúcar añadida hoy",d:"Evita gaseosas, dulces y jugos azucarados durante todo el día."},
-  {emo:"☀️",t:"15 min de caminata al sol",d:"Sal a caminar 15 minutos con buena postura y sin mirar el celular."},
-  {emo:"📵",t:"30 min sin celular antes de dormir",d:"Deja el teléfono lejos y relaja la vista y el cuello."},
-  {emo:"🧊",t:"Compresa fría extra en ojos",d:"Aplica frío suave 2 minutos para desinflamar bolsas y ojeras."},
-  {emo:"🍎",t:"1 fruta fresca adicional hoy",d:"Suma una porción de fruta natural para hidratación y vitaminas."},
-  {emo:"👃",t:"3 min de respiración nasal + Mewing",d:"Respira lento por la nariz manteniendo la lengua pegada al paladar."},
-  {emo:"🧍",t:"Chequeo de postura frente al espejo",d:"Alinea orejas, hombros y cadera durante 2 minutos seguidos."},
-  {emo:"🥗",t:"Cena 100% libre de frituras",d:"Elige proteína limpia y carbohidrato suave para amanecer sin hinchazón."}
-];
+/* ================= MISIONES RELÁMPAGO POR HORARIO (5 MIN INICIO · 2H ACTIVA · CADA 5H) ================= */
+const BONUS_POOL_BY_TIME={
+  am:[
+    {emo:"☀️",t:"Misión Solar AM",d:"Sal 10 min a recibir luz natural de la mañana (con SPF puesto) y espalda recta."},
+    {emo:"💧",t:"Misión Primer Vaso",d:"Toma 350 ml de agua pura antes de revisar redes sociales para activar tu cuerpo."},
+    {emo:"🧊",t:"Misión Desinflamación AM",d:"Aplica compresa fría 2 min en ojos y pómulos para bajar la retención matutina."},
+    {emo:"🧍",t:"Misión Postura de Poder",d:"Haz 2 min de Chin Tucks y hombros atrás frente al espejo antes de empezar el día."}
+  ],
+  pm_day:[
+    {emo:"🚶",t:"Misión Paso Activo",d:"Camina 10 minutos con la mirada al frente, sin encorvar el cuello viendo el celular."},
+    {emo:"🍎",t:"Misión Combustible Real",d:"Elige 1 fruta fresca o frutos secos en lugar de snacks ultraprocesados o dulces."},
+    {emo:"🥤",t:"Misión Cero Azúcar Líquida",d:"Supera toda la tarde tomando solo agua o té sin azúcar (cero gaseosas ni jugos)."},
+    {emo:"🧱",t:"Misión Pausa de Columna",d:"Levántate ahora, estira brazos arriba 30 seg y haz 10 repeticiones de cuello recto."}
+  ],
+  night:[
+    {emo:"🥗",t:"Misión Cena Limpia",d:"Cena proteína ligera con poca sal y cero frituras para amanecer sin ojeras ni hinchazón."},
+    {emo:"📵",t:"Misión Desconexión Nocturna",d:"Deja el celular lejos 30 minutos antes de dormir para proteger tu descanso profundo."},
+    {emo:"🌬️",t:"Misión Calma y Mandíbula",d:"Haz 3 min de respiración nasal lenta con lengua al paladar para relajar mandíbula y mente."},
+    {emo:"🛏️",t:"Misión Descanso Boca Arriba",d:"Prepara tu almohada baja y duerme boca arriba hoy para evitar arrugas y asimetría facial."}
+  ]
+};
+function currentTimeSlot(){
+  const h=new Date().getHours();
+  if(h>=5 && h<12) return "am";
+  if(h>=12 && h<18) return "pm_day";
+  return "night";
+}
+function pickLogicalMission(prevTitle){
+  const slot=currentTimeSlot();
+  const pool=BONUS_POOL_BY_TIME[slot];
+  const filtered=pool.filter(m=>m.t!==prevTitle);
+  const list=filtered.length?filtered:pool;
+  return { ...list[Math.floor(Math.random()*list.length)], slot };
+}
 function getDailyBonus(){
-  const today=todayISO();
+  const now=Date.now();
   let b=store.get("g30_bonus",null);
-  if(!b || b.date!==today){
-    const pick=BONUS_POOL[Math.floor(Math.random()*BONUS_POOL.length)];
-    const now=Date.now();
-    // Aparece de inmediato o tras unos minutos y dura 3 horas activas desde su aparición
+  // Primera vez tras usar la app: aparece a los 5 min, dura 2 horas, luego cada 5 horas
+  if(!b || !b.nextAt){
+    const appearsAt=now + 5*60*1000;
+    const expiresAt=appearsAt + 2*60*60*1000;
+    const nextAt=expiresAt + 5*60*60*1000;
+    const pick=pickLogicalMission("");
+    b={mission:pick,appearsAt,expiresAt,nextAt,done:false};
+    store.set("g30_bonus",b);
+    fbSync();
+    return b;
+  }
+  // Si ya llegó la hora de la siguiente misión (5 horas después de terminar la anterior)
+  if(now>=b.nextAt){
+    const pick=pickLogicalMission(b.mission?b.mission.t:"");
     const appearsAt=now;
-    const expiresAt=appearsAt + 3*60*60*1000;
-    b={date:today,mission:pick,appearsAt,expiresAt,done:false};
+    const expiresAt=appearsAt + 2*60*60*1000;
+    const nextAt=expiresAt + 5*60*60*1000;
+    b={mission:pick,appearsAt,expiresAt,nextAt,done:false};
+    store.set("g30_bonus",b);
+    fbSync();
+    return b;
+  }
+  // Si va a aparecer ahora y el horario cambió desde que se programó (ej. se programó de tarde y ya es de noche), actualizarla al horario actual
+  if(!b.done && now>=b.appearsAt && now<=b.expiresAt && b.mission && b.mission.slot!==currentTimeSlot()){
+    b.mission=pickLogicalMission(b.mission.t);
     store.set("g30_bonus",b);
     fbSync();
   }
@@ -1901,7 +2343,8 @@ function fmtLeft(ms){
 
 function checkBlockBonuses(cur){
   cur.blockBonuses=cur.blockBonuses||{};
-  const items=checklistItems();
+  const sk=getSkipped();
+  const items=checklistItems().filter(i=>!sk[i.id]);
   const blocks=["am","post","train","food","pm"];
   let extra=0;
   blocks.forEach(bk=>{
@@ -2013,9 +2456,10 @@ function openBreathModal(){
 }
 
 function refreshTodayDone(cur){
-  const items=checklistItems();
+  const sk=getSkipped();
+  const items=checklistItems().filter(x=>!sk[x.id]);
   const checkedCount=items.filter(x=>cur.items[x.id]).length;
-  const allItems=checkedCount===items.length;
+  const allItems=items.length>0 && checkedCount===items.length;
   const allWater=(cur.water||[]).filter(Boolean).length===waterGoal();
   const d=completedDays(); const idx=d.indexOf(todayISO());
   // La racha se activa con al menos 5 tareas marcadas (sin dar el bono completo de XP)
@@ -2039,10 +2483,10 @@ function refreshTodayDone(cur){
 function streakWatcher(){
   const st=streak(); const today=todayISO();
   const rec=canRecoverStreak();
-  const meta=store.get("g30_streakMeta",{date:"",last:0,lost:false});
+  const meta=store.get("g30_streakMeta","g30_skipped",{date:"",last:0,lost:false});
   if(meta.date!==today){
     const lost=meta.last>0 && st===0 && !rec.can;
-    store.set("g30_streakMeta",{date:today,last:st,lost});
+    store.set("g30_streakMeta","g30_skipped",{date:today,last:st,lost});
     return {st,lost};
   }
   return {st,lost:meta.lost && !rec.can && st===0};
@@ -2171,6 +2615,7 @@ function fbSync(){
         lastRank:store.get("g30_lastRank",0),
         startDate:store.get("g30_startDate",null),
         frameIdx:getEquippedFrame(),
+        skipped:getSkipped(),
         updatedAt:Date.now()
       },{merge:true});
       const u=FB.auth.currentUser;
@@ -2202,6 +2647,7 @@ async function fbLoad(uid){
     if(typeof d.lastRank==="number") store.set("g30_lastRank",d.lastRank);
     if(d.startDate) store.set("g30_startDate",d.startDate);
     if(typeof d.frameIdx==="number") store.set("g30_frame",d.frameIdx);
+    if(d.skipped && typeof d.skipped==="object") store.set("g30_skipped",d.skipped);
   }catch(e){}
 }
 function fbBindAuth(){
@@ -2449,6 +2895,11 @@ function renderLockScreen(){
       <input class="lock-input" id="licenseInput" maxlength="22" placeholder="G30-XXXX-XXXX" autocomplete="off">
       <div class="lock-msg" id="licenseMsg"></div>
       <button class="lock-btn" id="licenseBtn">🔓 Desbloquear App</button>
+      <div class="lock-divider">¿Aún no tienes tu clave de acceso?</div>
+      <a class="wa-buy-btn" href="https://wa.me/593961454918?text=Hola%2C%20quiero%20conseguir%20mi%20clave%20de%20acceso%20para%20la%20app%20Gu%C3%ADa%2030%20D%C3%ADas" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C8.82 3 3 8.82 3 16.004c0 2.29.598 4.525 1.735 6.494L3 29l6.688-1.71A12.94 12.94 0 0 0 16.004 29C23.188 29 29 23.188 29 16.004S23.188 3 16.004 3zm0 23.62c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.97 1.015 1.06-3.87-.265-.423a10.58 10.58 0 0 1-1.62-5.62c0-5.86 4.77-10.63 10.63-10.63 5.86 0 10.63 4.77 10.63 10.63 0 5.86-4.77 10.63-10.63 10.63zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.71.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.3.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+        <span>Consigue tu clave por WhatsApp</span>
+      </a>
     </div>
   </div>`;
   const inp=document.getElementById("licenseInput");
@@ -2512,6 +2963,7 @@ function render(silent=false){
   if(view==="fuentes"){ view="mas"; }
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   app.classList.toggle("no-anim",!!silent);
+  if(!silent){ app.classList.remove("view-enter"); void app.offsetWidth; app.classList.add("view-enter"); }
   setTimeout(updateScrollTopBtn,40);
   if(view==="hoy") viewHoy();
   else if(view==="rutinas") viewRutinas();
@@ -2523,7 +2975,8 @@ function render(silent=false){
 }
 
 function viewHoy(){
-  const items=checklistItems(); const dd=dayData();
+  const allItemsList=checklistItems(); const sk=getSkipped(); const dd=dayData();
+  const items=allItemsList.filter(i=>!sk[i.id]);
   const doneCount=items.filter(i=>dd.items[i.id]).length;
   const done=completedDays(); const prog=Math.min(done.length,30); const pct=Math.round(prog/30*100);
   const {st,lost}=streakWatcher(); const dow=new Date().getDay(); const finSemana=(dow===0||dow===6);
@@ -2532,16 +2985,21 @@ function viewHoy(){
   const firstName=u&&u.name?u.name.trim().split(/\s+/)[0]:"campeón";
   const G={1:"ESPALDA · ANTEBRAZOS",2:"HOMBROS",3:"ABDOMEN · PIERNAS",4:"ESPALDA · HOMBROS",5:"ANTEBRAZOS · ABDOMEN"};
   const groups={
-    am:items.filter(i=>i.tag==="am"),
-    post:items.filter(i=>i.tag==="post"),
-    train:items.filter(i=>i.tag==="train"||i.tag==="rest"),
-    food:items.filter(i=>i.tag==="food"),
-    pm:items.filter(i=>i.tag==="pm")
+    am:allItemsList.filter(i=>i.tag==="am"),
+    post:allItemsList.filter(i=>i.tag==="post"),
+    train:allItemsList.filter(i=>i.tag==="train"||i.tag==="rest"),
+    food:allItemsList.filter(i=>i.tag==="food"),
+    pm:allItemsList.filter(i=>i.tag==="pm")
   };
-  const gc=k=>groups[k].filter(i=>dd.items[i.id]).length;
+  const gc=k=>{
+    const act=groups[k].filter(i=>!sk[i.id]);
+    return act.filter(i=>dd.items[i.id]).length;
+  };
+  const gt=k=>groups[k].filter(i=>!sk[i.id]).length;
 
   let html=`
   <div class="hero-banner">
+    <button class="theme-btn" id="themeToggle" title="Modo claro / oscuro">${isDarkMode()?"☀️":"🌙"}</button>
     <button class="sound-btn" id="soundToggle" title="Activar o silenciar sonidos">${soundOn()?"🔊":"🔇"}</button>
     <span class="badge">Reto 30 días · Cambio real, no magia</span>
     <h1>${greeting()}, <span class="g">${firstName} ✨</span></h1>
@@ -2595,6 +3053,7 @@ function viewHoy(){
           <span class="shield-pill">🛡️ ${sh.shields} escudo${sh.shields===1?"":"s"}</span>
         </div>
       </div>
+      <button class="share-btn" id="shareAchievementBtn" style="margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);box-shadow:none">📤 Compartir mi rango y racha</button>
     </div>`;
     if(rec.can){
       out+=`<div class="shield-alert">
@@ -2612,16 +3071,21 @@ function viewHoy(){
       </div>`;
     }
     if(bnActive){
+      const slotLabel={am:"Mañana",pm_day:"Tarde",night:"Noche"}[bn.mission.slot||currentTimeSlot()]||"Hoy";
       out+=`<div class="bonus-card ${bn.done?"done":""}">
         <div class="bonus-top">
-          <span class="bonus-tag">${bn.done?"✅ Misión completada":"⚡ Misión Relámpago · +35 XP"}</span>
+          <span class="bonus-tag">${bn.done?"✅ MISIÓN COMPLETADA":"🎯 MISIÓN ACTIVA · "+slotLabel+" · +35 XP"}</span>
           <span class="bonus-timer" id="bonusTimer">${bn.done?"+35 XP ganados":"⏳ "+fmtLeft(bn.expiresAt-nowMs)}</span>
         </div>
         <div class="bonus-body">
           <span class="bonus-emo">${bn.mission.emo}</span>
-          <div class="bonus-txt"><b>${bn.mission.t}</b><span>${bn.mission.d}</span></div>
+          <div class="bonus-txt">
+            <span style="font-size:10.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--violet)">Objetivo de la misión</span>
+            <b>${bn.mission.t}</b>
+            <span>${bn.mission.d}</span>
+          </div>
         </div>
-        ${bn.done?"":`<button class="bonus-go" id="bonusGoBtn">✨ Marcar misión (+35 XP)</button>`}
+        ${bn.done?"":`<button class="bonus-go" id="bonusGoBtn">🎯 Completar Misión (+35 XP)</button>`}
       </div>`;
     }
     return out;
@@ -2689,12 +3153,12 @@ function viewHoy(){
     <h3>🗓️ ${DOW[dow]} · Tu plan de hoy</h3>
     <div class="agenda-list">
       ${[
-        ["am","🌅","Rutina de mañana",gc("am"),groups.am.length,`${gc("am")}/${groups.am.length}`],
-        ["po","🧍","Postura y movilidad",gc("post"),groups.post.length,`${gc("post")}/${groups.post.length}`],
+        ["am","🌅","Rutina de mañana",gc("am"),gt("am"),`${gc("am")}/${gt("am")}`],
+        ["po","🧍","Postura y movilidad",gc("post"),gt("post"),`${gc("post")}/${gt("post")}`],
         ["tr","🏋️",finSemana?"Descanso activo":"Entreno de fuerza",gc("train"),1,gc("train")?"✅ Hecho":(finSemana?"Opcional":"⏳ Pendiente")],
         ["fd","🥗","Tres comidas completas",gc("food"),3,`${gc("food")}/3`],
         ["wa","💧",`Hidratación · ~${pl?pl.ml:2250} ml`,vasos,wGoal,`${vasos}/${wGoal} vasos`],
-        ["pm","🌙","Rutina de noche",gc("pm"),groups.pm.length,`${gc("pm")}/${groups.pm.length}`]
+        ["pm","🌙","Rutina de noche",gc("pm"),gt("pm"),`${gc("pm")}/${gt("pm")}`]
       ].map(([cls,ic,tit,curN,totN,pill])=>{
         const ok=curN>=totN && totN>0;
         const pBar=totN?Math.min(100,Math.round(curN/totN*100)):0;
@@ -2810,7 +3274,8 @@ function viewHoy(){
   </div>
 
   ${(()=>{
-    const pmDone = groups.pm.length>0 && groups.pm.every(i=>dd.items[i.id]);
+    const pmAct = groups.pm.filter(i=>!sk[i.id]);
+    const pmDone = pmAct.length===0 || pmAct.every(i=>dd.items[i.id]);
     if(dd.dayClosed){
       return `<div class="finish-day-card closed">
         <h4>🌙 ¡Día cerrado con éxito!</h4>
@@ -2839,7 +3304,7 @@ function viewHoy(){
   const logoutBtn=document.getElementById("logoutBtn");
   if(logoutBtn) logoutBtn.addEventListener("click",async()=>{
     try{ if(FB&&FB.ready&&FB.auth){ await FB.signOut(FB.auth); } }catch(e){}
-    ["g30_user","g30_checks","g30_done","g30_profile","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_startDate","g30_frame","g30_advice_used","g30_advice_pick","g30_streakMeta"].forEach(k=>localStorage.removeItem(k));
+    ["g30_user","g30_checks","g30_done","g30_profile","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_startDate","g30_frame","g30_advice_used","g30_advice_pick","g30_streakMeta","g30_skipped"].forEach(k=>localStorage.removeItem(k));
     render();
   });
   const localGo=document.getElementById("localGo");
@@ -2849,6 +3314,22 @@ function viewHoy(){
   });
   fbBindAuth();
 
+  const thBtn=document.getElementById("themeToggle");
+  if(thBtn) thBtn.addEventListener("click",()=>{ toggleTheme(); thBtn.textContent=isDarkMode()?"☀️":"🌙"; SFX.check(); });
+  const shAchBtn=document.getElementById("shareAchievementBtn");
+  if(shAchBtn) shAchBtn.addEventListener("click",shareAchievement);
+  app.querySelectorAll("[data-skip]").forEach(btn=>btn.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    const id=btn.dataset.skip;
+    const wasSkipped=!!getSkipped()[id];
+    toggleSkipped(id);
+    const cur=dayData();
+    refreshTodayDone(cur);
+    checkBlockBonuses(cur);
+    SFX.drop();
+    showToast(wasSkipped?"✅ Tarea reactivada":"⏭️ Producto omitido de tu meta de hoy");
+    render(true);
+  }));
   const snd=document.getElementById("soundToggle");
   if(snd) snd.addEventListener("click",()=>{ toggleSound(); snd.textContent=soundOn()?"🔊":"🔇"; if(soundOn()) SFX.check(); });
   const shBtn=document.getElementById("useShieldBtn");
@@ -2860,11 +3341,18 @@ function viewHoy(){
 
   if(window._bonusInt) clearInterval(window._bonusInt);
   window._bonusInt=setInterval(()=>{
-    const tEl=document.getElementById("bonusTimer");
-    if(!tEl) return;
+    const now=Date.now();
     const b=getDailyBonus();
-    if(b.done) return;
-    const left=b.expiresAt-Date.now();
+    const tEl=document.getElementById("bonusTimer");
+    if(!tEl){
+      if(now>=b.appearsAt && now<=b.expiresAt){ clearInterval(window._bonusInt); SFX.bonus(); render(); }
+      return;
+    }
+    if(b.done){
+      if(now>=b.nextAt){ clearInterval(window._bonusInt); render(); }
+      return;
+    }
+    const left=b.expiresAt-now;
     if(left<=0){ clearInterval(window._bonusInt); render(); return; }
     tEl.textContent="⏳ "+fmtLeft(left);
   },1000);
@@ -2873,7 +3361,7 @@ function viewHoy(){
   if(fdb) fdb.addEventListener("click",()=>{
     const cur=dayData();
     const items=checklistItems();
-    const pmList=items.filter(i=>i.tag==="pm");
+    const sk=getSkipped(); const pmList=items.filter(i=>i.tag==="pm" && !sk[i.id]);
     if(!pmList.every(i=>cur.items[i.id]) || cur.dayClosed) return;
     cur.dayClosed=true;
     saveDayData(cur);
@@ -2888,6 +3376,7 @@ function viewHoy(){
     render();
   });
   app.querySelectorAll(".check-item").forEach(el=>el.addEventListener("click",()=>{
+    if(el.dataset.skipped==="1") return;
     const cur=dayData();
     if(cur.dayClosed){ SFX.blocked(); showToast("🌙 Ya cerraste tu día de hoy. ¡Descansa hasta mañana!"); return; }
     const id=el.dataset.id;
@@ -2898,6 +3387,7 @@ function viewHoy(){
     const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
     cur.items[id]=true; saveDayData(cur);
     SFX.check();
+    spawnXpFloat(el, 10);
     addXP(10,"Tarea completada");
     checkBlockBonuses(cur);
     const ok=refreshTodayDone(cur);
@@ -2938,6 +3428,7 @@ function viewHoy(){
     const y=window.scrollY; const before=streak(); const wasDone=completedDays().includes(todayISO());
     cur.water[idx]=true; cur.lastWaterAt=Date.now(); saveDayData(cur);
     SFX.drop();
+    spawnXpFloat(el, 5);
     addXP(5,"Vaso de agua");
     const ok=refreshTodayDone(cur);
     if(ok&&!wasDone){ confetti(); if(streak()>before) fireBurst(); }
@@ -2950,18 +3441,37 @@ function viewHoy(){
 }
 
 function checkItemHtml(i,done){
+  const sk=getSkipped();
+  if(sk[i.id]){
+    return `<div class="check-item skipped" data-id="${i.id}" data-skipped="1">
+      <div class="box" style="border-style:dashed;color:var(--muted)">—</div>
+      <div class="txt">
+        <span class="tag tag-${i.tag}">${i.tagTxt}</span>
+        <span class="lock-pill">Omitida · No uso este producto</span><br>
+        <span class="t">${i.txt}</span><br>
+        <button class="restore-opt-btn" data-skip="${i.id}">↩️ Volver a activar</button>
+      </div>
+    </div>`;
+  }
   const win=taskWindowStatus(i);
   const locked=!done && !win.ok;
   return `<div class="check-item ${done?"done":(locked?"locked":"")}" data-id="${i.id}">
     <div class="box">${locked?"🔒":"✔"}</div>
-    <div class="txt"><span class="tag tag-${i.tag}">${i.tagTxt}</span>${locked?`<span class="lock-pill">🕒 ${win.label}</span>`:""}<br><span class="t">${i.txt}</span></div>
+    <div class="txt">
+      <span class="tag tag-${i.tag}">${i.tagTxt}</span>${locked?`<span class="lock-pill">🕒 ${win.label}</span>`:""}<br>
+      <span class="t">${i.txt}</span>
+      ${(!done && i.opt)?`<div class="opt-row"><button class="skip-opt-btn" data-skip="${i.id}">No uso este producto</button></div>`:""}
+    </div>
   </div>`;
 }
 
 
 function viewFacial(embedded=false){
   let html=embedded?"":`<div class="hero plain"><span class="badge">Módulo 1 · Rostro</span><h1>🧴 <span class="g">Facial y Piel</span></h1><p>AM al despertar · PM antes de dormir · todo paso a paso comprobado</p></div>`;
-  html+=`<div class="derm-warn"><b>🩺 Cuidado dermatológico:</b> Si tienes piel sensible, acné severo o condiciones previas, haz primero una prueba de 24 h en el antebrazo antes de usar activos nuevos (Vitamina C, Ácido Azelaico, Retinol o Minoxidil) y consulta con un dermatólogo.</div>`;
+  html+=`<div class="derm-warn">
+  <b>🩺 Uso responsable y respaldo científico:</b> Esta guía recomienda <b>únicamente</b> activos respaldados por las fuentes científicas incluidas en la app (haz prueba de 24 h en el antebrazo si tienes piel sensible).<br><br>
+  <b>⚠️ Productos externos:</b> Si decides aplicar cualquier otro producto fuera de los recomendados aquí, hazlo <b>bajo tu propia responsabilidad</b> y consulta primero con un <b>dermatólogo</b>. La aplicación y su creador no se hacen responsables por reacciones o resultados de productos no comprobados científicamente usados por voluntad propia.
+</div>`;
   html+=`<div class="card tipmin">
     <h3>🧪 Principio de oro: menos productos, mejores resultados</h3>
     <div class="row-lt">Por cada zona usa <b>1, máximo 2–3 productos</b> por rutina diaria. Más cantidad no equivale a más efecto.</div>
@@ -2977,6 +3487,7 @@ function viewFacial(embedded=false){
         <h3>${f.icon} ${f.zona}</h3>
         <div class="chips"><span class="chip time">🕒 ${f.hora}</span><span class="chip dur">⏱️ ${f.dur}</span></div>
         <ul class="steps">${f.pasos.map(p=>`<li>${p}</li>`).join("")}</ul>
+        ${f.split?`<div class="split-guide">${f.split.map(s=>`<div class="split-box ${s.cls}"><h4>${s.titulo}</h4><ul>${s.puntos.map(pt=>`<li>• ${pt}</li>`).join("")}</ul><div class="sci">🔬 ${s.sci}</div></div>`).join("")}</div>`:""}
         <div class="why"><b>✅ Por qué funciona:</b> ${f.why}</div>
         <div class="note"><b>⚠️ Nota clave:</b> ${f.nota}</div>
       </div>`;
@@ -3175,12 +3686,19 @@ async function viewMas(){
   </div>`;
 
   html+=`<div class="card">
+    <h3>🎨 Apariencia</h3>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Cambia entre tema claro lila pastel o modo oscuro descansado para tus rutinas nocturnas.</div>
+    <div class="backup-row">
+      <button class="backup-btn" id="masThemeBtn">${isDarkMode()?"☀️ Cambiar a Modo Claro":"🌙 Activar Modo Oscuro"}</button>
+    </div>
+  </div>
+  ${(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications)?`<div class="card">
     <h3>🔔 Recordatorios diarios (APK Android)</h3>
     <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Programa alertas automáticas en tu teléfono a las <b>08:00 AM</b>, <b>01:00 PM</b> y <b>08:30 PM</b> para no olvidar tus bloques ni perder tu racha.</div>
     <div class="backup-row">
       <button class="backup-btn" id="toggleNotifBtn">${notifEnabled()?"🔔 Recordatorios: ACTIVOS":"🔕 Recordatorios: PAUSADOS"}</button>
     </div>
-  </div>
+  </div>`:""}
 
   <div class="card">
     <h3>💾 Copia de seguridad de tu progreso</h3>
@@ -3195,9 +3713,16 @@ async function viewMas(){
   FUENTES.forEach(f=>{
     html+=`<a class="fuente" href="${f.u}" target="_blank" rel="noopener"><span class="emo">📎</span><span><div class="t">${f.t}</div><div class="u">${f.u}</div></span><span class="arrow">→</span></a>`;
   });
-  html+=`<div class="card" style="background:linear-gradient(135deg,#f8fafc,#f1f5f9);border-color:#cbd5e1;margin-top:16px">
-    <h3 style="font-size:15px;margin-bottom:6px">⚕️ Aviso de bienestar</h3>
-    <div style="font-size:12.5px;color:#475569;line-height:1.55">Sin promesas mágicas: cada recomendación tiene respaldo público. Esta guía es informativa y educativa; no sustituye atención médica o dermatológica profesional.</div>
+  html+=`<div class="card" style="margin-top:16px">
+    <h3>🛟 Soporte y Legal</h3>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.55">¿Problemas con tu clave de acceso, sincronización o dudas sobre la app? Contáctanos o revisa nuestras condiciones.</div>
+    <div class="backup-row">
+      <button class="backup-btn" id="supportBtn">💬 Contactar Soporte</button>
+      <button class="backup-btn" id="privacyBtn">📜 Privacidad y Términos</button>
+    </div>
+  </div>
+  <div class="derm-warn" style="margin-top:14px">
+    <b>⚕️ Aviso de bienestar y descargo:</b> Esta guía es educativa y recomienda solo activos con respaldo científico público. Si usas cualquier producto fuera de lo indicado aquí, consulta antes con un dermatólogo; ni la app ni su creador se responsabilizan por efectos de productos externos elegidos por tu cuenta.
   </div>`;
   app.innerHTML=html;
 
@@ -3218,6 +3743,12 @@ async function viewMas(){
     const f=e.target.files[0]; if(!f) return;
     compressImageFile(f,async data=>{ await PhotoDB.set("after",data); showToast("✨ Foto actual guardada en tu dispositivo"); viewMas(); });
   });
+  const mtb=document.getElementById("masThemeBtn");
+  if(mtb) mtb.addEventListener("click",()=>{ toggleTheme(); mtb.textContent=isDarkMode()?"☀️ Cambiar a Modo Claro":"🌙 Activar Modo Oscuro"; SFX.check(); });
+  const supBtn=document.getElementById("supportBtn");
+  if(supBtn) supBtn.addEventListener("click",openSupportModal);
+  const prvBtn=document.getElementById("privacyBtn");
+  if(prvBtn) prvBtn.addEventListener("click",openPrivacyModal);
   const tn=document.getElementById("toggleNotifBtn");
   if(tn) tn.addEventListener("click",async()=>{
     store.set("g30_notif",!notifEnabled());
@@ -3482,6 +4013,138 @@ async function viewRanking(){
   }
 }
 
+
+
+async function shareAchievement(){
+  const u=getUser()||{name:"Guerrero"};
+  const rk=getRank();
+  const st=streak();
+  const days=completedDays().length;
+  const firstName=(u.name||"Guerrero").trim().split(/\s+/)[0];
+
+  const c=document.createElement("canvas");
+  c.width=900; c.height=1050;
+  const ctx=c.getContext("2d");
+
+  const grad=ctx.createLinearGradient(0,0,900,1050);
+  grad.addColorStop(0,"#1e1b4b");
+  grad.addColorStop(0.55,"#4c1d95");
+  grad.addColorStop(1,"#8b5cf6");
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,900,1050);
+
+  // Decorative glow
+  ctx.fillStyle="rgba(236,72,153,0.22)";
+  ctx.beginPath(); ctx.arc(760,160,240,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="rgba(56,189,248,0.16)";
+  ctx.beginPath(); ctx.arc(140,920,260,0,Math.PI*2); ctx.fill();
+
+  ctx.textAlign="center";
+  ctx.fillStyle="#fde68a";
+  ctx.font="bold 28px sans-serif";
+  ctx.fillText("GUÍA 30 DÍAS · CAMBIO REAL",450,110);
+
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 62px sans-serif";
+  ctx.fillText(firstName,450,210);
+
+  // Rank pill
+  ctx.fillStyle="rgba(255,255,255,0.16)";
+  ctx.beginPath(); ctx.roundRect(170,265,560,120,30); ctx.fill();
+  ctx.fillStyle="#ffffff";
+  ctx.font="bold 44px sans-serif";
+  ctx.fillText(`${rk.cur.ico} ${rk.cur.name}`,450,330);
+  ctx.fillStyle="#fde68a";
+  ctx.font="600 24px sans-serif";
+  ctx.fillText(rk.cur.tier,450,368);
+
+  // Stats boxes
+  const stats=[[ "🔥 "+st, "Días en racha" ],[ "⚡ "+rk.xp.toLocaleString(), "Experiencia XP" ],[ "📅 "+days, "Días cumplidos" ]];
+  stats.forEach((s,idx)=>{
+    const y=445 + idx*155;
+    ctx.fillStyle="rgba(15,10,36,0.38)";
+    ctx.beginPath(); ctx.roundRect(130,y,640,128,26); ctx.fill();
+    ctx.fillStyle="#ffffff";
+    ctx.font="bold 46px sans-serif";
+    ctx.fillText(s[0],450,y+62);
+    ctx.fillStyle="#d8b4fe";
+    ctx.font="600 24px sans-serif";
+    ctx.fillText(s[1],450,y+102);
+  });
+
+  ctx.fillStyle="rgba(255,255,255,0.82)";
+  ctx.font="600 26px sans-serif";
+  ctx.fillText("Constancia diaria · Sin excusas",450,975);
+
+  const shareTxt=`🔥 Llevo ${st} días en racha en Guía 30 Días · Cambio Real (${rk.cur.ico} Rango ${rk.cur.name} · ${rk.xp.toLocaleString()} XP).`;
+  c.toBlob(async blob=>{
+    if(!blob) return;
+    const file=new File([blob],"mi-logro-guia30.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{
+        await navigator.share({files:[file],title:"Mi logro en Guía 30 Días",text:shareTxt});
+        return;
+      }catch(e){}
+    }
+    const url=URL.createObjectURL(blob);
+    const m=document.createElement("div"); m.className="rankup-modal";
+    m.innerHTML=`<div class="legal-box" style="text-align:center">
+      <h3>📤 Tu tarjeta de logro</h3>
+      <img src="${url}" alt="Mi logro" style="width:100%;max-width:290px;border-radius:18px;margin:8px auto 14px;display:block;box-shadow:0 10px 25px rgba(0,0,0,.25)">
+      <button class="wiz-btn" id="dlShareCard">⬇️ Descargar imagen</button>
+      <button class="wiz-btn ghost" id="cpShareTxt">📋 Copiar texto</button>
+      <button class="wiz-btn ghost" id="closeShareMod">Cerrar</button>
+    </div>`;
+    document.body.appendChild(m);
+    document.getElementById("dlShareCard").addEventListener("click",()=>{
+      const a=document.createElement("a"); a.href=url; a.download="mi-logro-guia30.png"; a.click();
+    });
+    document.getElementById("cpShareTxt").addEventListener("click",()=>{
+      navigator.clipboard?.writeText(shareTxt).then(()=>showToast("📋 Texto copiado")).catch(()=>{});
+    });
+    document.getElementById("closeShareMod").addEventListener("click",()=>{ URL.revokeObjectURL(url); m.remove(); });
+  },"image/png");
+}
+
+function openSupportModal(){
+  const wa=SUPPORT_CONFIG.whatsapp?`<a class="wiz-btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px" href="https://wa.me/${SUPPORT_CONFIG.whatsapp}?text=${encodeURIComponent("Hola, necesito ayuda con la app Guía 30 Días")}" target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>`:"";
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="legal-box">
+    <h3>🛟 Centro de Soporte</h3>
+    <p><b>¿Problemas con tu clave de acceso?</b><br>Cada clave es de un solo uso para activar tu dispositivo. Si ya la usaste, asegúrate de no borrar los datos del navegador o inicia sesión con tu cuenta en <b>Hoy</b> para respaldar tu progreso.</p>
+    <p><b>¿No carga el Ranking?</b><br>Debes iniciar sesión con Google o correo electrónico y tener conexión a internet.</p>
+    ${wa}
+    <a class="wiz-btn" style="display:block;text-align:center;text-decoration:none" href="mailto:${SUPPORT_CONFIG.email}?subject=${encodeURIComponent("Soporte Guía 30 Días")}">✉️ Enviar correo a ${SUPPORT_CONFIG.email}</a>
+    <button class="wiz-btn ghost" id="closeSupMod">Cerrar</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closeSupMod").addEventListener("click",()=>m.remove());
+}
+
+function openPrivacyModal(){
+  const m=document.createElement("div"); m.className="rankup-modal";
+  m.innerHTML=`<div class="legal-box">
+    <h3>📜 Privacidad y Términos de Uso</h3>
+    <p><b>1. Tus datos y fotos privadas:</b></p>
+    <ul>
+      <li>Las fotos del comparador <b>Antes / Después</b> se guardan exclusivamente en la memoria local de tu dispositivo (IndexedDB) y nunca se suben a servidores externos.</li>
+      <li>Si inicias sesión con correo o Google, tu progreso (tareas, racha, XP y nombre en el Ranking) se sincroniza de forma segura en Firebase.</li>
+      <li>Puedes eliminar tu cuenta y todos tus datos en la nube en cualquier momento desde la pestaña <b>Ranking → 🗑️ Borrar cuenta</b>.</li>
+    </ul>
+    <p><b>2. Licencias de acceso:</b></p>
+    <ul>
+      <li>Cada clave de activación es personal y de un solo uso.</li>
+    </ul>
+    <p><b>3. Descargo médico y dermatológico:</b></p>
+    <ul>
+      <li>Esta aplicación tiene fines informativos y educativos basados en fuentes científicas públicas. No sustituye asesoría médica, nutricional ni dermatológica profesional.</li>
+      <li>Si decides usar productos externos no recomendados en esta guía, debes consultar primero con un dermatólogo; la app y su creador no asumen responsabilidad por reacciones derivadas de decisiones ajenas a esta guía.</li>
+    </ul>
+    <button class="wiz-btn" id="closePrvMod">Entendido</button>
+  </div>`;
+  document.body.appendChild(m);
+  document.getElementById("closePrvMod").addEventListener("click",()=>m.remove());
+}
 
 function confetti(){
   const e=["🔥","✨","💧","💪","🌟","🎉","✅"];
