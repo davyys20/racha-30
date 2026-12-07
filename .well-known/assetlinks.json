@@ -1,8 +1,8 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.vercel.racha_30.twa",
-        "sha256_cert_fingerprints": ["FE:EB:DD:AC:1C:85:7C:A6:CD:29:10:4A:46:F0:E3:55:C0:58:B4:9F:AE:DC:6F:00:9C:81:82:6A:26:B9:F2:D0"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.racha_30.twa",
+    "sha256_cert_fingerprints": ["FE:EB:DD:AC:1C:85:7C:A6:CD:29:10:4A:46:F0:E3:55:C0:58:B4:9F:AE:DC:6F:00:9C:81:82:6A:26:B9:F2:D0"]
+  }
+}]
