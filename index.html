@@ -1199,6 +1199,169 @@ nav.bottom button .e{font-size:20px}
   box-shadow:0 10px 22px rgba(225,29,72,.3);transition:.2s;
 }
 .del-confirm-btn:disabled{background:#cbd5e1;color:#64748b;box-shadow:none;cursor:not-allowed}
+
+/* ================= GUÍA DE ALIMENTOS EN HÁBITOS ================= */
+.food-guide{display:grid;gap:14px;margin-top:6px}
+@media(min-width:680px){.food-guide{grid-template-columns:1fr 1fr}}
+.food-box{border-radius:22px;padding:18px;border:1.5px solid var(--line);box-shadow:0 8px 22px rgba(124,58,237,.07)}
+.food-box.good{background:linear-gradient(155deg,#ecfdf5,#f0fdf9);border-color:#86efac}
+.food-box.bad{background:linear-gradient(155deg,#fff1f2,#ffe4e6);border-color:#fda4af}
+.food-box h3{font-family:'Sora';font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.food-box.good h3{color:#065f46}
+.food-box.bad h3{color:#9f1239}
+.food-list{list-style:none;display:grid;gap:8px}
+.food-list li{
+  font-family:'Nunito';font-size:13.8px;font-weight:600;line-height:1.5;
+  padding:9px 12px;border-radius:13px;background:rgba(255,255,255,.78);
+}
+.food-box.good .food-list li{color:#14532d;border-left:3px solid #10b981}
+.food-box.bad .food-list li{color:#881337;border-left:3px solid #f43f5e}
+
+/* ================= REDISEÑO TANQUE Y PLAN DE HOY ================= */
+.tank-card{
+  background:linear-gradient(155deg,#ffffff,#f7f3ff);
+  border:1.5px solid #e4d9fb;
+}
+.tank{
+  height:136px;border-radius:22px;
+  background:linear-gradient(180deg,#f5f0ff,#ede4fd);
+  border:1.5px solid #dfd2fa;
+  box-shadow:inset 0 4px 12px rgba(109,40,217,.08);
+}
+.liquid{min-height:22px;background:linear-gradient(180deg,#a78bfa,#7c3aed)}
+.tank-label{z-index:2}
+.tank-glass{
+  background:rgba(255,255,255,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1.5px solid rgba(255,255,255,.9);border-radius:20px;padding:10px 24px;
+  box-shadow:0 8px 22px rgba(109,40,217,.12);text-align:center;
+}
+.tank-glass b{display:block;font-family:'Sora';font-size:26px;color:#4c1d95;line-height:1.1}
+.tank-glass span{font-size:11px;color:#6d28d9;font-weight:700}
+.tank-msg{
+  background:#f3ecff;border:1px solid #e4d5fb;border-radius:14px;
+  padding:10px 13px;margin-top:12px;color:#5b21b6;font-weight:600;
+}
+.agenda{
+  background:linear-gradient(155deg,#ffffff,#faf7ff);
+  border:1.5px solid #e4d9fb;
+}
+.agenda h3{margin-bottom:12px}
+.agenda-list{display:grid;gap:8px}
+.a-row{
+  display:flex;gap:12px;align-items:center;padding:10px 12px;
+  background:#f8f5ff;border:1px solid #ebe2fc;border-radius:16px;
+  border-bottom:1px solid #ebe2fc;
+}
+.a-row.done-row{background:#f0fdf6;border-color:#bbf7d0}
+.a-ico-tile{
+  width:36px;height:36px;border-radius:12px;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.a-ico-am{background:#fef3c7}.a-ico-po{background:#e0e7ff}.a-ico-tr{background:#ffe4e6}
+.a-ico-fd{background:#dcfce7}.a-ico-wa{background:#e0f2fe}.a-ico-pm{background:#ede9fe}
+.a-mid{flex:1;min-width:0}
+.a-mid .t{display:block;font-size:13.5px;color:var(--ink);font-weight:700}
+.a-mini{height:4px;border-radius:999px;background:rgba(139,92,246,.14);margin-top:5px;overflow:hidden}
+.a-mini i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width .5s ease}
+.a-row.done-row .a-mini i{background:linear-gradient(90deg,#10b981,#34d399)}
+.a-pill{
+  font-family:'Sora';font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;
+  background:#ede9fe;color:#6d28d9;white-space:nowrap;
+}
+.a-row.done-row .a-pill{background:#dcfce7;color:#15803d}
+
+/* ================= SWAP COLORES TAREAS (VERDE) Y AGUA (AZUL) + TOAST PRO ================= */
+.stat.tasks{
+  background:linear-gradient(155deg,#ecfdf5,#d1fae5 68%,#dcfce7);
+  border:1.5px solid #6ee7b7;box-shadow:0 10px 24px rgba(16,185,129,.14);
+}
+.stat.tasks::before{background:radial-gradient(circle,#10b981,transparent 70%)}
+.stat.tasks .tile{background:linear-gradient(135deg,#34d399,#059669);color:#fff}
+.stat.tasks .num{color:#047857}
+.stat.tasks .stat-mini-bar i{background:linear-gradient(90deg,#10b981,#34d399)}
+
+.stat.goal{
+  background:linear-gradient(155deg,#eff6ff,#dbeafe 68%,#e0f2fe);
+  border:1.5px solid #93c5fd;box-shadow:0 10px 24px rgba(37,99,235,.13);
+}
+.stat.goal::before{background:radial-gradient(circle,#38bdf8,transparent 70%)}
+.stat.goal .tile{background:linear-gradient(135deg,#60a5fa,#0284c7);color:#fff}
+.stat.goal .num{color:#0369a1}
+.stat.goal .stat-mini-bar i{background:linear-gradient(90deg,#38bdf8,#2563eb)}
+
+.g30-toast{
+  background:linear-gradient(135deg,#1e1b4b,#4c1d95 52%,#7c3aed);
+  border:1.5px solid rgba(255,255,255,.32);
+  box-shadow:0 18px 42px rgba(30,27,75,.42), inset 0 1px 0 rgba(255,255,255,.22);
+  border-radius:18px;padding:10px 16px 10px 11px;
+}
+.toast-ico{
+  width:36px;height:36px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.28);box-shadow:none;
+}
+.toast-ico img{width:100%;height:100%;object-fit:contain;padding:2px}
+
+/* ================= BOTÓN SUBIR ARRIBA SUTIL (IZQUIERDA) ================= */
+.scroll-top-btn{
+  position:fixed;top:14px;left:14px;z-index:1200;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 13px;border-radius:999px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1.5px solid rgba(139,92,246,.28);color:#5b21b6;
+  font-family:'Sora';font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 10px 26px rgba(109,40,217,.18);
+  opacity:0;transform:translateY(-14px) scale(.9);pointer-events:none;
+  transition:opacity .28s ease, transform .32s cubic-bezier(.2,1.35,.4,1), box-shadow .2s;
+}
+.scroll-top-btn.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.scroll-top-btn:hover{box-shadow:0 12px 30px rgba(109,40,217,.28)}
+.scroll-top-btn:active{transform:scale(.92)}
+.scroll-top-btn .arr{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;font-size:11px;
+  animation:upBounce 1.8s ease-in-out infinite;
+}
+@keyframes upBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* ================= LOGOS DE PERSONAJES EN RANGOS ================= */
+.rank-badge-ico{overflow:hidden;padding:3px}
+.rank-logo-img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.rk-mini-logo{width:20px;height:20px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:4px;border:1px solid rgba(255,255,255,.45)}
+.rankup-logo{width:96px;height:96px;border-radius:26px;object-fit:cover;margin:0 auto 12px;display:block;border:2.5px solid rgba(255,255,255,.55);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+
+/* ================= TÍTULO RAINBOW ÉPICO + TARJETA RANGO MEJORADA ================= */
+.rank-card{
+  border:1.5px solid rgba(255,255,255,.28);
+  box-shadow:0 18px 42px rgba(30,27,75,.28), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.rank-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+.rank-lvl-tag{
+  font-size:9.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;
+  color:rgba(255,255,255,.88);background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.22);padding:2px 8px;border-radius:999px;
+}
+.rank-title-rainbow{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'Sora';font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  padding:3px 11px;border-radius:999px;
+  background:rgba(15,10,36,.42);border:1.5px solid rgba(255,255,255,.38);
+  box-shadow:0 4px 14px rgba(0,0,0,.22), 0 0 14px rgba(236,72,153,.35);
+}
+.rank-title-rainbow span{
+  background:linear-gradient(90deg,#fde047,#fb7185,#e879f9,#38bdf8,#4ade80,#fde047);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:rainbowFlow 3.2s linear infinite;
+}
+@keyframes rainbowFlow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+.rank-frame-row{
+  display:inline-flex;align-items:center;gap:6px;margin-top:4px;
+  font-size:11.5px;font-weight:700;color:rgba(255,255,255,.94);
+  background:rgba(255,255,255,.14);padding:3px 10px 3px 5px;border-radius:999px;
+}
+.rank-frame-row img{width:18px;height:18px;object-fit:contain;border-radius:50%}
 </style>
 </head>
 <body>
@@ -1496,14 +1659,15 @@ function spawnToastSparks(emojiList){
     setTimeout(()=>s.remove(),980);
   }
 }
-function showToast(msg, xpPts=0, ico="✨"){
+function showToast(msg, xpPts=0, ico="✨", imgUrl=""){
   let el=document.getElementById("g30Toast");
   if(!el){ el=document.createElement("div"); el.id="g30Toast"; el.className="g30-toast"; document.body.appendChild(el); }
+  const icoHtml = imgUrl ? `<img src="${imgUrl}" alt="" referrerpolicy="no-referrer">` : ico;
   if(xpPts>0){
-    el.innerHTML=`<span class="toast-ico">${ico}</span><span class="toast-txt"><span class="toast-xp">+${xpPts} XP ganados</span><span class="toast-sub">${msg}</span></span>`;
+    el.innerHTML=`<span class="toast-ico">${icoHtml}</span><span class="toast-txt"><span class="toast-xp">+${xpPts} XP ganados</span><span class="toast-sub">${msg}</span></span>`;
     spawnToastSparks(["✨","🎉","⭐","💫","🌟","💧"]);
   }else{
-    el.innerHTML=`<span class="toast-ico">${ico}</span><span class="toast-txt"><span class="toast-sub">${msg}</span></span>`;
+    el.innerHTML=`<span class="toast-ico">${icoHtml}</span><span class="toast-txt"><span class="toast-sub">${msg}</span></span>`;
   }
   el.classList.remove("show");
   void el.offsetWidth;
@@ -1513,28 +1677,28 @@ function showToast(msg, xpPts=0, ico="✨"){
 
 /* ================= RANGOS Y EXPERIENCIA (XP) ================= */
 const RANKS=[
-  {name:"Madera",ico:"🌳",min:0,tier:"Nivel Inicial · Aprendiz del Bosque",frame:"Marco Tanjiro",frameImg:"https://i.postimg.cc/zvvhgfHN/Tanjiro-Kamado-(Demon-Slayer.png"},
-  {name:"Piedra",ico:"⛰️",min:220,tier:"Nivel Inicial · Voluntad de Roca",frame:"Marco Rock Lee",frameImg:"https://i.postimg.cc/sfH7R5b2/Rock-Lee-(Naruto-inicio.png"},
-  {name:"Tierra",ico:"🏜️",min:450,tier:"Nivel Inicial · Maestro Tierra",frame:"Marco Toph",frameImg:"https://i.postimg.cc/RV3fCNzp/Toph-(Avatar.png"},
-  {name:"Cobre",ico:"🔸",min:720,tier:"Nivel Inicial · Chispa de Combate",frame:"Marco Deku",frameImg:"https://i.postimg.cc/DwLXsH0V/Deku-(My-Hero-Academi.png"},
-  {name:"Hierro",ico:"⚔️",min:1050,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Erza",frameImg:"https://i.postimg.cc/9QZ7TK0Q/Erza-Scarlet-(Fairy-Tail.png"},
-  {name:"Bronce",ico:"🥉",min:1450,tier:"Nivel Intermedio · Cazador Novato",frame:"Marco Gon",frameImg:"https://i.postimg.cc/K8BMLwjn/Gon-Freecss-(Hunter-x-Hunte.png"},
-  {name:"Plata",ico:"🥈",min:1950,tier:"Nivel Intermedio · Filo de Luna",frame:"Marco Mikasa",frameImg:"https://i.postimg.cc/1zKV7FpP/Mikasa-Ackerman-(Attack-on-Titan.png"},
-  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Edward",frameImg:"https://i.postimg.cc/Jn6DMW6N/Edward-Elric-(Fullmetal-Alchemist.png"},
-  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Saber",frameImg:"https://i.postimg.cc/7PRGRwTr/Saber-Artoria-(Fate.png"},
-  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Tatsumaki",frameImg:"https://i.postimg.cc/8PrJQ9hB/Tatsumaki-(One-Punch-Man.png"},
-  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Ojo del Infinito",frame:"Marco Gojo",frameImg:"https://i.postimg.cc/L8tJhPQZ/Satoru-Gojo-(Jujutsu-Kaisen.png"},
-  {name:"Rubí",ico:"🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rengoku",frameImg:"https://i.postimg.cc/pdPpjd3g/Rengoku-(Demon-Slayer.png"},
-  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Killua",frameImg:"https://i.postimg.cc/hjjvC5DX/Killua-Zoldyck-(Hunter-x-Hunter).png"},
-  {name:"Obsidiana",ico:"🔮",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Sung Jin-Woo",frameImg:"https://i.postimg.cc/9z3fQXGd/Sung-Jin-Woo-(Solo-Leveling.png"},
-  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Espada Suprema",frame:"Marco Zoro",frameImg:"https://i.postimg.cc/8zShyNqr/Roronoa-Zoro-(One-Piece.png"},
-  {name:"Gran Maestro",ico:"⚡",min:20500,tier:"Nivel Experto · Destello Relámpago",frame:"Marco Yoruichi",frameImg:"https://i.postimg.cc/hG4VBM4X/Yoruichi-(Bleach.png"},
-  {name:"Sannin",ico:"⚜️",min:24000,tier:"Nivel Experto · Fuerza Legendaria",frame:"Marco Tsunade",frameImg:"https://i.postimg.cc/NM5TyMr4/Tsunade-(Naruto.png"},
-  {name:"Élite",ico:"🌟",min:28000,tier:"Nivel Experto · Vanguardia Estelar",frame:"Marco Ichigo",frameImg:"https://i.postimg.cc/26MWnDQk/Ichigo-Kurosaki-(Bleach.png"},
-  {name:"Campeón",ico:"🏆",min:32500,tier:"Nivel Supremo · Orgullo Sayajin",frame:"Marco Vegeta",frameImg:"https://i.postimg.cc/NFXH4zDH/Vegeta-(Dragon-Ball-Super.png"},
-  {name:"Leyenda",ico:"🔱",min:37500,tier:"Nivel Supremo · Héroe de la Aldea",frame:"Marco Naruto",frameImg:"https://i.postimg.cc/3NGvBc9M/Naruto-Uzumaki-(Modo-Sabio-Kurama.png"},
-  {name:"Inmortal",ico:"🐲",min:43500,tier:"Nivel Supremo · Guerrero Sin Límites",frame:"Marco Goku UI",frameImg:"https://i.postimg.cc/L6dfXm4w/Son-Goku-(Ultra-Instinto-Divino-Arcoiris.png"},
-  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Guerrero de la Libertad",frame:"Marco Luffy Gear 5",frameImg:"https://i.postimg.cc/yYFR32kB/Monkey-D-Luffy-(Gear-5-Divino-Arcoiris.png"}
+{name:"Madera",ico:"🌳",min:0,tier:"Nivel Inicial · Aprendiz del Bosque",frame:"Marco Tanjiro",frameImg:"https://i.ibb.co/v4qYYnXw/Tanjiro-Kamado-Demon-Slayer.png",logoImg:"https://i.ibb.co/jvwztk7y/tanjiro-kumada.png"},
+  {name:"Piedra",ico:"⛰️",min:220,tier:"Nivel Inicial · Voluntad de Roca",frame:"Marco Rock Lee",frameImg:"https://i.ibb.co/PsNyDg5W/Rock-Lee-Naruto-inicio.png",logoImg:"https://i.ibb.co/CpSkYX86/Rock-Lee-Naruto-inicios.png"},
+  {name:"Tierra",ico:"🏜️",min:450,tier:"Nivel Inicial · Maestro Tierra",frame:"Marco Toph",frameImg:"https://i.ibb.co/YT4bG5QP/Toph-Avatar.png",logoImg:"https://i.ibb.co/0pCdtXrx/Toph-Avatar.png"},
+  {name:"Cobre",ico:"🔸",min:720,tier:"Nivel Inicial · Chispa de Combate",frame:"Marco Deku",frameImg:"https://i.ibb.co/FqWsVwPK/Deku-My-Hero-Academi.png",logoImg:"https://i.ibb.co/JWx99zKW/Deku-My-Hero-Academia.png"},
+  {name:"Hierro",ico:"⚔️",min:1050,tier:"Nivel Inicial · Temple de Acero",frame:"Marco Erza",frameImg:"https://i.ibb.co/hxRqpM4h/Erza-Scarlet-Fairy-Tail.png",logoImg:"https://i.ibb.co/tTvdvtfP/Erza-Scarlet-Fairy-Tail.png"},
+  {name:"Bronce",ico:"🥉",min:1450,tier:"Nivel Intermedio · Cazador Novato",frame:"Marco Gon",frameImg:"https://i.ibb.co/qMYGjvyB/Gon-Freecss-Hunter-x-Hunte.png",logoImg:"https://i.ibb.co/1fNpwqZJ/Gon-Freecss-Hunter-x-Hunter.png"},
+  {name:"Plata",ico:"🥈",min:1950,tier:"Nivel Intermedio · Filo de Luna",frame:"Marco Mikasa",frameImg:"https://i.ibb.co/G3Pv0RTz/Mikasa-Ackerman-Attack-on-Titan.png",logoImg:"https://i.ibb.co/p6dGPMyH/Mikasa-Ackerman-Attack-on-Titan.png"},
+  {name:"Oro",ico:"🥇",min:2600,tier:"Nivel Intermedio · Corazón Dorado",frame:"Marco Edward",frameImg:"https://i.ibb.co/BmrZsfP/Edward-Elric-Fullmetal-Alchemist.png",logoImg:"https://i.ibb.co/hJHN3Fp8/Edward-Elric-Fullmetal-Alchemist.png"},
+  {name:"Platino",ico:"🛡️",min:3500,tier:"Nivel Intermedio · Guardia Invicta",frame:"Marco Saber",frameImg:"https://i.ibb.co/bRG8cMBs/Saber-Artoria-Fate.png",logoImg:"https://i.ibb.co/rKpWmsZd/Saber-Artoria-Fate.png"},
+  {name:"Esmeralda",ico:"💚",min:4700,tier:"Nivel Avanzado · Espíritu Despierto",frame:"Marco Tatsumaki",frameImg:"https://i.ibb.co/tp1WQwZv/Tatsumaki-One-Punch-Man.png",logoImg:"https://i.ibb.co/fJ0fsxC/Tatsumaki-One-Punch-Man.png"},
+  {name:"Zafiro",ico:"💙",min:6200,tier:"Nivel Avanzado · Ojo del Infinito",frame:"Marco Gojo",frameImg:"https://i.ibb.co/23tsjCLG/Satoru-Gojo-Jujutsu-Kaisen.png",logoImg:"https://i.ibb.co/BKPrbK7T/Satoru-Gojo-Jujutsu-Kaisen.png"},
+  {name:"Rubí",ico:"🔥",min:8000,tier:"Nivel Avanzado · Llama Indomable",frame:"Marco Rengoku",frameImg:"https://i.ibb.co/9kLVwLd7/Rengoku-Demon-Slayer.png",logoImg:"https://i.ibb.co/B2J60JGN/Rengoku-Demon-Slaye.png"},
+  {name:"Diamante",ico:"💎",min:10500,tier:"Nivel Avanzado · Presión Perfecta",frame:"Marco Killua",frameImg:"https://i.ibb.co/svgFypTL/Killua-Zoldyck-Hunter-x-Hunter.png",logoImg:"https://i.ibb.co/nMTdvR27/Killua-Zoldyck-Hunter-x-Hunter.png"},
+  {name:"Obsidiana",ico:"🔮",min:13500,tier:"Nivel Experto · Sombra Imparable",frame:"Marco Sung Jin-Woo",frameImg:"https://i.ibb.co/yF7v88G1/Sung-Jin-Woo-Solo-Leveling.png",logoImg:"https://i.ibb.co/zTsZZbMr/Sung-Jin-Woo-Solo-Leveling.png"},
+  {name:"Maestro",ico:"🥋",min:17000,tier:"Nivel Experto · Espada Suprema",frame:"Marco Zoro",frameImg:"https://i.ibb.co/84x4VM18/Roronoa-Zoro-One-Piece.png",logoImg:"https://i.ibb.co/4RBxQs7D/roronoa-zoro.png"},
+  {name:"Gran Maestro",ico:"⚡",min:20500,tier:"Nivel Experto · Destello Relámpago",frame:"Marco Yoruichi",frameImg:"https://i.ibb.co/7x4Ftj5K/Yoruichi-Bleach.png",logoImg:"https://i.ibb.co/Cpw9T0sZ/Yoruichi-Bleach.png"},
+  {name:"Sannin",ico:"⚜️",min:24000,tier:"Nivel Experto · Fuerza Legendaria",frame:"Marco Tsunade",frameImg:"https://i.ibb.co/bRszhdfC/Tsunade-Naruto.png",logoImg:"https://i.ibb.co/8gBWdx1f/Tsunade-Naruto.png"},
+  {name:"Élite",ico:"🌟",min:28000,tier:"Nivel Experto · Vanguardia Estelar",frame:"Marco Ichigo",frameImg:"https://i.ibb.co/tpxKNnQq/Ichigo-Kurosaki-Bleach.png",logoImg:"https://i.ibb.co/ZRGNs5mH/Ichigo-Kurosaki-Bleach.png"},
+  {name:"Campeón",ico:"🏆",min:32500,tier:"Nivel Supremo · Orgullo Sayajin",frame:"Marco Vegeta",frameImg:"https://i.ibb.co/x88PJC5K/Vegeta-Dragon-Ball-Super.png",logoImg:"https://i.ibb.co/Wvnp8N50/Vegeta-Dragon-Ball-Super.png"},
+  {name:"Leyenda",ico:"🔱",min:37500,tier:"Nivel Supremo · Héroe de la Aldea",frame:"Marco Naruto",frameImg:"https://i.ibb.co/4nT9gNwZ/Naruto-Uzumaki-Modo-Sabio-Kurama.png",logoImg:"https://i.ibb.co/HLrWjftg/Naruto-Uzumaki-Modo-Sa.png"},
+  {name:"Inmortal",ico:"🐲",min:43500,tier:"Nivel Supremo · Guerrero Sin Límites",frame:"Marco Goku UI",frameImg:"https://i.ibb.co/Pvch05J5/Son-Goku-Ultra-Instinto-Divino-Arco-ris.png",logoImg:"https://i.ibb.co/d3KRP0x/Son-Goku-Ultra-Instinto.png"},
+  {name:"Radiante Celestial",ico:"✨",min:50000,tier:"Nivel Supremo · Guerrero de la Libertad",frame:"Marco Luffy Gear 5",frameImg:"https://i.ibb.co/99J77n9Z/Monkey-D-Luffy-Gear-5-Divino-Arco-ris.png",logoImg:"https://i.ibb.co/bgTb09nW/Monkey-D-Luffy-Gear-5-One-Piece.png"}
 ];
 function getEquippedFrame(){
   const maxIdx=getRank().idx;
@@ -1576,7 +1740,7 @@ function showRankUpModal(rankIdx){
   SFX.rankUp(); confetti(); fireBurst();
   const m=document.createElement("div"); m.className="rankup-modal";
   m.innerHTML=`<div class="rankup-box rk-${rankIdx}">
-    <span class="big-ico">${r.ico}</span>
+    <img class="rankup-logo" src="${r.logoImg}" alt="${r.name}" referrerpolicy="no-referrer">
     <div class="rank-tier-pill" style="margin-bottom:8px">${r.tier}</div>
     <h2>¡Subiste a ${r.name}!</h2>
     <p>Desbloqueaste el <b>${r.frame}</b> en tu inventario de perfil.</p>
@@ -2209,6 +2373,29 @@ async function setupLocalNotifications(forceAsk=false){
   }catch(e){ return false; }
 }
 
+
+/* ================= BOTÓN FLOTANTE SUBIR ARRIBA (SOLO EN HOY) ================= */
+function ensureScrollTopBtn(){
+  let b=document.getElementById("scrollTopBtn");
+  if(!b){
+    b=document.createElement("button");
+    b.id="scrollTopBtn"; b.className="scroll-top-btn";
+    b.innerHTML=`<span class="arr">↑</span><span>Subir</span>`;
+    document.body.appendChild(b);
+    b.addEventListener("click",()=>{
+      SFX.drop();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  }
+  return b;
+}
+function updateScrollTopBtn(){
+  const b=ensureScrollTopBtn();
+  const notWiz=!document.body.classList.contains("wizard-on");
+  b.classList.toggle("show", notWiz && window.scrollY>320);
+}
+window.addEventListener("scroll",updateScrollTopBtn,{passive:true});
+
 function render(silent=false){
   if(!profile()){ renderWizard(); return; }
   document.body.classList.remove("wizard-on");
@@ -2217,6 +2404,7 @@ function render(silent=false){
   if(view==="fuentes"){ view="mas"; }
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   app.classList.toggle("no-anim",!!silent);
+  setTimeout(updateScrollTopBtn,40);
   if(view==="hoy") viewHoy();
   else if(view==="rutinas") viewRutinas();
   else if(view==="habitos") viewHabitos();
@@ -2263,7 +2451,7 @@ function viewHoy(){
       <div class="stat-mini-bar"><i style="width:${Math.min(100,Math.round(doneCount/5*100))}%"></i></div>
     </div>
     <div class="stat tasks">
-      <div class="tile">✅</div>
+      <div class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
       <div class="num">${doneCount}/${items.length}</div>
       <div class="lbl">Tareas hoy</div>
       <div class="stat-mini-bar"><i style="width:${Math.round(doneCount/items.length*100)}%"></i></div>
@@ -2282,11 +2470,15 @@ function viewHoy(){
     let out="";
     out+=`<div class="rank-card rk-${rk.idx}">
       <div class="rank-top">
-        <div class="rank-badge-ico">${rk.cur.ico}</div>
+        <div class="rank-badge-ico"><img class="rank-logo-img" src="${rk.cur.logoImg}" alt="${rk.cur.name}" referrerpolicy="no-referrer"></div>
         <div class="rank-info">
-          <div class="rank-tier-pill">${rk.cur.tier}</div>
-          <div class="rank-name">${rk.cur.name}</div>
-          <div class="rank-sub">🖼️ Marco desbloqueado: ${rk.cur.frame}</div>
+          ${(()=>{
+            const parts=rk.cur.tier.split("·");
+            const lvl=(parts[0]||"").trim(), tit=(parts[1]||rk.cur.tier).trim();
+            return `<div class="rank-meta-row"><span class="rank-lvl-tag">${lvl}</span><span class="rank-title-rainbow"><span>✦ ${tit}</span></span></div>`;
+          })()}
+          <div class="rank-name">${rk.cur.ico} ${rk.cur.name}</div>
+          <div class="rank-frame-row"><img src="${rk.cur.frameImg}" alt="" referrerpolicy="no-referrer"><span>${rk.cur.frame}</span></div>
         </div>
         <div class="rank-xp-pill"><b>${rk.xp.toLocaleString()} XP</b><span>${rk.next?`Meta: ${rk.next.min.toLocaleString()}`:"Rango Máximo"}</span></div>
       </div>
@@ -2381,20 +2573,32 @@ function viewHoy(){
         <span class="bubble" style="left:66%;animation-delay:2s"></span>
         <span class="bubble" style="left:84%;animation-delay:.7s"></span>
       </div>
-      <div class="tank-label"><b>${pct}%</b><span>primera meta</span></div>
+      <div class="tank-label"><div class="tank-glass"><b>${pct}%</b><span>primera meta</span></div></div>
     </div>
     <div class="tank-msg">${motivacion(pct)}</div>
-    <div class="tank-sub">El agua sube cada día que completas tu rutina · cara e hinchazón se notan mejor entre la semana 2 y 4</div>
+    <div class="tank-sub">El tanque sube cada día que activas tu racha · cara e hinchazón mejoran entre la semana 2 y 4</div>
   </div>
 
   <div class="card agenda">
     <h3>🗓️ ${DOW[dow]} · Tu plan de hoy</h3>
-    <div class="a-row"><span class="ic">🌅</span><span class="t">Rutina de mañana</span><span class="v">${gc("am")}/${groups.am.length}</span></div>
-    <div class="a-row"><span class="ic">🧍</span><span class="t">Postura y movilidad</span><span class="v">${gc("post")}/${groups.post.length}</span></div>
-    <div class="a-row"><span class="ic">🏋️</span><span class="t">${finSemana?"Descanso activo":"Entreno de fuerza"}</span><span class="v">${finSemana?entrenoTxt:(gc("train")?"✅ hecho":"⏳ pendiente")}</span></div>
-    <div class="a-row"><span class="ic">🥗</span><span class="t">Tres comidas completas</span><span class="v">${gc("food")}/3</span></div>
-    <div class="a-row"><span class="ic">💧</span><span class="t">Hidratación · ~${pl?pl.ml:2250} ml</span><span class="v">${vasos}/${wGoal} vasos</span></div>
-    <div class="a-row"><span class="ic">🌙</span><span class="t">Rutina de noche</span><span class="v">${gc("pm")}/${groups.pm.length}</span></div>
+    <div class="agenda-list">
+      ${[
+        ["am","🌅","Rutina de mañana",gc("am"),groups.am.length,`${gc("am")}/${groups.am.length}`],
+        ["po","🧍","Postura y movilidad",gc("post"),groups.post.length,`${gc("post")}/${groups.post.length}`],
+        ["tr","🏋️",finSemana?"Descanso activo":"Entreno de fuerza",gc("train"),1,gc("train")?"✅ Hecho":(finSemana?"Opcional":"⏳ Pendiente")],
+        ["fd","🥗","Tres comidas completas",gc("food"),3,`${gc("food")}/3`],
+        ["wa","💧",`Hidratación · ~${pl?pl.ml:2250} ml`,vasos,wGoal,`${vasos}/${wGoal} vasos`],
+        ["pm","🌙","Rutina de noche",gc("pm"),groups.pm.length,`${gc("pm")}/${groups.pm.length}`]
+      ].map(([cls,ic,tit,curN,totN,pill])=>{
+        const ok=curN>=totN && totN>0;
+        const pBar=totN?Math.min(100,Math.round(curN/totN*100)):0;
+        return `<div class="a-row ${ok?"done-row":""}">
+          <span class="a-ico-tile a-ico-${cls}">${ic}</span>
+          <div class="a-mid"><span class="t">${tit}</span><div class="a-mini"><i style="width:${pBar}%"></i></div></div>
+          <span class="a-pill">${pill}</span>
+        </div>`;
+      }).join("")}
+    </div>
   </div>
 
   <div class="card year-card">
@@ -2731,7 +2935,7 @@ function viewFuerza(embedded=false){
 }
 
 function viewHabitos(){
-  let html=`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos para el cambio en 30 días</p></div><div class="hab-grid">`;
+  let html=`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos y guía diaria de alimentación</p></div><div class="hab-grid">`;
   getHabitos().forEach(h=>{
     html+=`<div class="card hab">
       <div class="head"><div class="tile">${h.icon}</div><h3 style="margin:0">${h.pilar}</h3></div>
@@ -2741,7 +2945,30 @@ function viewHabitos(){
       <div class="row impact"><b>📈 Impacto en 30 días:</b> ${h.impacto}</div>
     </div>`;
   });
-  html+=`</div>`;
+  html+=`</div>
+  <div class="section-title"><span class="emo-tile">🍽️</span> Guía de Alimentos Diarios <span class="bar"></span></div>
+  <div class="food-guide">
+    <div class="food-box good">
+      <h3>✅ Lo que SÍ debes consumir</h3>
+      <ul class="food-list">
+        <li><b>Proteínas limpias:</b> Huevos enteros, pechuga de pollo, atún, pescado, carne magra, yogur griego y lentejas.</li>
+        <li><b>Carbohidratos de calidad:</b> Arroz, avena, papa, camote, quinua, guineo y pan integral.</li>
+        <li><b>Grasas saludables:</b> Aguacate, maní o nueces naturales, aceite de oliva y semillas (chía/linaza).</li>
+        <li><b>Frutas y verduras:</b> Pepino, tomate, espinaca, brócoli, manzana, sandía y cítricos (hidratan y limpian la piel).</li>
+        <li><b>Bebidas aliadas:</b> Agua natural todo el día, té verde o infusiones sin azúcar.</li>
+      </ul>
+    </div>
+    <div class="food-box bad">
+      <h3>🚫 Lo que debes evitar</h3>
+      <ul class="food-list">
+        <li><b>Azúcar líquida:</b> Gaseosas, jugos en caja, energizantes y cafés cargados de azúcar (inflaman y dañan la piel).</li>
+        <li><b>Frituras y comida rápida:</b> Papas fritas, empanizados, hamburguesas grasosas y snacks de funda.</li>
+        <li><b>Exceso de sal en la noche:</b> Embutidos, sopas instantáneas y salsas saladas (causan ojeras e hinchazón facial al despertar).</li>
+        <li><b>Ultraprocesados y dulces:</b> Galletas rellenas, bollería, caramelos y cereales azucarados.</li>
+        <li><b>Cafeína tarde y alcohol:</b> Cortan el sueño profundo y deshidratan la piel durante la noche.</li>
+      </ul>
+    </div>
+  </div>`;
   app.innerHTML=html;
 }
 
@@ -2993,7 +3220,7 @@ function showPlayerModal(p){
   const m=document.createElement("div"); m.className="rankup-modal";
   m.innerHTML=`<div class="rankup-box rk-${p.rankIdx||0}">
     <div style="margin-bottom:10px">${lbAvatar(p,"pod-av")}</div>
-    <div class="rank-tier-pill" style="margin-bottom:6px">${rk.tier}</div>
+    ${(()=>{ const p=rk.tier.split("·"); return `<div class="rank-meta-row" style="justify-content:center;margin-bottom:6px"><span class="rank-lvl-tag">${(p[0]||"").trim()}</span><span class="rank-title-rainbow"><span>✦ ${(p[1]||rk.tier).trim()}</span></span></div>`; })()}
     <h2 style="font-size:22px">${p.name||"Usuario"}</h2>
     <p style="margin-bottom:14px;font-size:17px">${rk.ico} <b>${rk.name}</b></p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px">
@@ -3023,7 +3250,7 @@ function viewInventarioMarcos(){
   const eqImg = (eq>=0&&RANKS[eq]) ? `<img class="frame-png" referrerpolicy="no-referrer" onerror="this.style.display='none'" src="${RANKS[eq].frameImg}" alt="">` : "";
   html+=`<div class="inv-preview">
     <div style="margin-bottom:14px;padding-top:6px"><span class="av-frame">${avInner}${eqImg}</span></div>
-    <div class="rank-tier-pill">${myRk.cur.tier}</div>
+    ${(()=>{ const p=myRk.cur.tier.split("·"); return `<div class="rank-meta-row" style="justify-content:center;margin-top:4px"><span class="rank-lvl-tag">${(p[0]||"").trim()}</span><span class="rank-title-rainbow"><span>✦ ${(p[1]||myRk.cur.tier).trim()}</span></span></div>`; })()}
     <div style="font-family:'Sora';font-size:20px;font-weight:800;margin:4px 0">${u.name||"Usuario"}</div>
     <div style="font-size:14px;opacity:.95">${myRk.cur.ico} <b>${myRk.cur.name}</b> · ${eq>=0?`Equipado: <b>${RANKS[eq].frame}</b>`:"Sin marco equipado"}</div>
   </div>`;
@@ -3051,7 +3278,8 @@ function viewInventarioMarcos(){
       showToast("Marco desequipado");
     }else{
       setEquippedFrame(idx);
-      showToast(`🖼️ ¡Equipaste el ${RANKS[idx].frame}!`);
+      showToast(`${RANKS[idx].frame} equipado`, 0, RANKS[idx].ico, RANKS[idx].frameImg);
+      spawnToastSparks(["✨","🌟","💫","🔥"]);
     }
     viewInventarioMarcos();
   }));
@@ -3091,7 +3319,7 @@ async function viewRanking(){
     const myUid=FB.auth.currentUser.uid;
     const myPos=list.findIndex(x=>x.uid===myUid);
     html+=`<div class="my-rank-banner">
-      <div><b>${myRk.cur.ico} ${myRk.cur.name}</b><span>${myRk.cur.tier} · ${myRk.xp.toLocaleString()} XP</span></div>
+      <div><b><img class="rk-mini-logo" src="${myRk.cur.logoImg}" alt="" referrerpolicy="no-referrer">${myRk.cur.name}</b><span>${myRk.cur.tier} · ${myRk.xp.toLocaleString()} XP</span></div>
       <div class="my-rank-pos">${myPos>=0?"#"+(myPos+1):"Top 30+"}</div>
     </div>`;
     const p1=list[0], p2=list[1], p3=list[2];
@@ -3111,7 +3339,7 @@ async function viewRanking(){
         <div class="pod-xp">${(p.xp||0).toLocaleString()} XP</div>
         <div class="pod-step">
           <span class="pod-step-num">${med}</span>
-          <span class="pod-step-rk" style="font-size:12px">${rk.ico} ${rk.name}</span>
+          <span class="pod-step-rk" style="font-size:11.5px"><img class="rk-mini-logo" src="${rk.logoImg}" alt="" referrerpolicy="no-referrer">${rk.name}</span>
           <span class="pod-step-st">🔥 ${p.streak||0}d</span>
         </div>
       </div>`;
@@ -3138,7 +3366,7 @@ async function viewRanking(){
       html+=`<div class="lb-row ${p.uid===myUid?"me":""}" data-lbidx="${pos-1}">
         <div class="lb-pos">#${pos}</div>
         ${lbAvatar(p,"lb-av")}
-        <div class="lb-info"><b>${p.name||"Usuario"} ${p.uid===myUid?"(Tú)":""}</b><span>${rk.ico} <b>${rk.name}</b> · ${rk.tier.split("·")[0].trim()}</span></div>
+        <div class="lb-info"><b>${p.name||"Usuario"} ${p.uid===myUid?"(Tú)":""}</b><span><img class="rk-mini-logo" src="${rk.logoImg}" alt="" referrerpolicy="no-referrer"><b>${rk.name}</b> · ${rk.tier.split("·")[0].trim()}</span></div>
         <div class="lb-pts">${(p.xp||0).toLocaleString()} XP</div>
       </div>`;
     });
