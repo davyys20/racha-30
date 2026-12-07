@@ -980,6 +980,47 @@ nav.bottom button .e{font-size:20px}
   background:linear-gradient(135deg,#7c3aed,#ec4899);padding:7px 14px;border-radius:14px;
   box-shadow:0 6px 14px rgba(124,58,237,.28);
 }
+
+/* ================= PODIO DECORADO V2 ================= */
+.podium-wrap{
+  position:relative;border-radius:26px;padding:16px 12px 0;margin:14px 0 18px;
+  background:radial-gradient(circle at 50% 0%,rgba(236,72,153,.28),transparent 55%),
+             linear-gradient(160deg,#1e1b4b 0%,#4c1d95 52%,#6d28d9 100%);
+  border:1.5px solid rgba(253,230,138,.28);
+  box-shadow:0 22px 48px rgba(46,16,101,.34), inset 0 1px 0 rgba(255,255,255,.22);
+  overflow:hidden;
+}
+.podium-title{
+  text-align:center;font-family:'Sora';font-size:11px;font-weight:800;letter-spacing:1.6px;
+  text-transform:uppercase;color:#fde68a;margin-bottom:18px;position:relative;z-index:2;
+}
+.podium-grid{
+  display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:8px;align-items:end;position:relative;z-index:2;
+}
+.pod-col{text-align:center;color:#fff;cursor:pointer;transition:.2s}
+.pod-col:active{transform:scale(.97)}
+.pod-col.empty{cursor:default;opacity:.55}
+.pod-col.empty:active{transform:none}
+.pod-av-empty{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 6px;
+  border:2px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(255,255,255,.65);
+}
+.pod-step{
+  border-radius:16px 16px 0 0;padding:10px 6px 10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35);
+}
+.pod-step-num{font-family:'Sora';font-size:17px;font-weight:800;line-height:1}
+.pod-step-rk{font-size:10.5px;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px}
+.pod-step-st{font-size:10px;font-weight:700;background:rgba(0,0,0,.18);padding:2px 8px;border-radius:999px;margin-top:2px}
+.pod-col.p1 .pod-step{height:102px;background:linear-gradient(180deg,#fbbf24,#d97706)}
+.pod-col.p2 .pod-step{height:82px;background:linear-gradient(180deg,#cbd5e1,#64748b)}
+.pod-col.p3 .pod-step{height:70px;background:linear-gradient(180deg,#fb923c,#9a3412)}
+.pod-spark{
+  position:absolute;color:#fde68a;font-size:13px;opacity:.75;pointer-events:none;
+  animation:pulse 2.2s ease-in-out infinite;
+}
 </style>
 </head>
 <body>
@@ -1962,8 +2003,7 @@ async function setupLocalNotifications(forceAsk=false){
 }
 
 function render(){
-  const loggedIn=FB&&FB.ready&&FB.auth.currentUser;
-  if(!profile()&&!loggedIn){ renderWizard(); return; }
+  if(!profile()){ renderWizard(); return; }
   document.body.classList.remove("wizard-on");
   let view=(location.hash||"#/hoy").replace("#/","")||"hoy";
   if(view==="facial"||view==="postura"||view==="fuerza"){ RUTINA_SUB=view; view="rutinas"; }
@@ -2259,7 +2299,7 @@ function viewHoy(){
 
   const logoutBtn=document.getElementById("logoutBtn");
   if(logoutBtn) logoutBtn.addEventListener("click",async()=>{
-    try{ if(FB&&FB.ready&&FB.auth){ await FB.signOut(); } }catch(e){}
+    try{ if(FB&&FB.ready&&FB.auth){ await FB.signOut(FB.auth); } }catch(e){}
     localStorage.removeItem("g30_user");
     render();
   });
@@ -2687,20 +2727,42 @@ async function viewRanking(){
     </div>`;
     const p1=list[0], p2=list[1], p3=list[2];
     const podCol=(p,pos,cls,med)=>{
-      if(!p) return `<div></div>`;
+      if(!p){
+        return `<div class="pod-col ${cls} empty">
+          <div class="pod-av-empty">?</div>
+          <div class="pod-name">Disponible</div>
+          <div class="pod-xp">0 XP</div>
+          <div class="pod-step"><span class="pod-step-num">${med}</span><span class="pod-step-rk">Puesto libre</span></div>
+        </div>`;
+      }
       const rk=RANKS[p.rankIdx||0]||RANKS[0];
       return `<div class="pod-col ${cls}" data-lbidx="${pos-1}">
         <div class="pod-avatar-wrap">${pos===1?'<span class="pod-crown">👑</span>':""}${lbAvatar(p,"pod-av")}</div>
         <div class="pod-name">${p.name||"Usuario"}</div>
-        <div class="pod-xp">${rk.ico} ${(p.xp||0).toLocaleString()} XP</div>
-        <div class="pod-step">${med}</div>
+        <div class="pod-xp">${(p.xp||0).toLocaleString()} XP</div>
+        <div class="pod-step">
+          <span class="pod-step-num">${med}</span>
+          <span class="pod-step-rk">${rk.ico} ${rk.name}</span>
+          <span class="pod-step-st">🔥 ${p.streak||0}d</span>
+        </div>
       </div>`;
     };
-    html+=`<div class="podium">
-      ${podCol(p2,2,"p2","🥈 2°")}
-      ${podCol(p1,1,"p1","🥇 1°")}
-      ${podCol(p3,3,"p3","🥉 3°")}
+    html+=`<div class="podium-wrap">
+      <span class="pod-spark" style="top:16px;left:18px">✦</span>
+      <span class="pod-spark" style="top:22px;right:20px;animation-delay:.7s">✧</span>
+      <span class="pod-spark" style="top:64px;left:28%;animation-delay:1.2s">✨</span>
+      <div class="podium-title">🏆 Podio de Campeones</div>
+      <div class="podium-grid">
+        ${podCol(p2,2,"p2","🥈 2°")}
+        ${podCol(p1,1,"p1","🥇 1°")}
+        ${podCol(p3,3,"p3","🥉 3°")}
+      </div>
     </div>`;
+    if(list.length>3){
+      html+=`<div class="section-title"><span class="emo-tile">📋</span> Clasificación (#4 en adelante) <span class="bar"></span></div>`;
+    }else{
+      html+=`<div class="card" style="text-align:center;font-size:12.5px;color:var(--muted)">Los puestos <b>#4, #5</b> y siguientes aparecerán aquí en fila conforme se unan más personas.</div>`;
+    }
     list.slice(3).forEach((p,i)=>{
       const rk=RANKS[p.rankIdx||0]||RANKS[0];
       const pos=i+4;
@@ -2783,9 +2845,7 @@ function wizWelcome(){ return `
   <h1>Hola, <span class="g">tu cambio empieza hoy</span></h1>
   <p>En unas preguntas rápidas armo tu plan con tu agua ideal, tu intensidad de entreno y tus hábitos del día. Sin vueltas.</p>
   <button class="wiz-btn" data-act="start">🚀 Empezar mi plan</button>
-  <div class="tiny-note" style="margin-top:18px">¿Ya tienes cuenta?</div>
-  <button class="wiz-btn ghost" data-act="go-login" style="margin-top:8px;background:#fff;border:1px solid var(--line)">🔑 Iniciar sesión</button>
-  <div class="tiny-note">🔒 Tus datos se guardan en tu dispositivo o en tu cuenta.</div>
+  <div class="tiny-note">🔒 Personaliza tu plan primero; luego podrás iniciar sesión para guardar en la nube y entrar al Ranking.</div>
  </div>`; }
 function wizLogin(){
   const panel = (!IS_FILE && FB && FB.ready) ? fbAuthPanel() : localPanel();
