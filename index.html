@@ -1362,6 +1362,42 @@ nav.bottom button .e{font-size:20px}
   background:rgba(255,255,255,.14);padding:3px 10px 3px 5px;border-radius:999px;
 }
 .rank-frame-row img{width:18px;height:18px;object-fit:contain;border-radius:50%}
+
+/* ================= PANTALLA DE CANDADO / LICENCIA ================= */
+.lock-screen{
+  min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 8px;animation:fadeUp .45s ease both;
+}
+.lock-card{
+  width:100%;max-width:420px;border-radius:28px;padding:30px 22px;text-align:center;
+  background:linear-gradient(155deg,#1e1b4b,#3b0764 55%,#4c1d95);color:#fff;
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 24px 60px rgba(30,27,75,.38);
+}
+.lock-ico-ring{
+  width:88px;height:88px;margin:0 auto 18px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(253,230,138,.22),rgba(236,72,153,.22));
+  border:2px solid rgba(253,230,138,.55);display:flex;align-items:center;justify-content:center;
+  font-size:40px;box-shadow:0 0 28px rgba(250,204,21,.28);animation:floatRank 3s ease-in-out infinite;
+}
+.lock-card h2{font-family:'Sora';font-size:22px;font-weight:800;margin-bottom:8px}
+.lock-card p{font-size:13px;opacity:.88;line-height:1.55;margin-bottom:20px}
+.lock-input{
+  width:100%;padding:15px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);color:#fff;font-family:'Sora';font-size:16px;font-weight:800;
+  text-align:center;letter-spacing:1.8px;text-transform:uppercase;outline:none;transition:.2s;
+}
+.lock-input::placeholder{color:rgba(255,255,255,.45);letter-spacing:1px;font-weight:600}
+.lock-input:focus{border-color:#fde047;background:rgba(255,255,255,.18)}
+.lock-msg{min-height:20px;font-size:12.5px;font-weight:700;color:#fda4af;margin:10px 0 4px}
+.lock-btn{
+  width:100%;margin-top:8px;padding:15px;border:none;border-radius:16px;
+  background:linear-gradient(135deg,#fde047,#f59e0b);color:#78350f;
+  font-family:'Sora';font-size:15px;font-weight:800;cursor:pointer;
+  box-shadow:0 12px 26px rgba(245,158,11,.35);transition:.2s;
+}
+.lock-btn:disabled{opacity:.6;cursor:wait}
+.lock-btn:active{transform:scale(.98)}
 </style>
 </head>
 <body>
@@ -2396,7 +2432,65 @@ function updateScrollTopBtn(){
 }
 window.addEventListener("scroll",updateScrollTopBtn,{passive:true});
 
+
+/* ================= SISTEMA DE 20 CLAVES DE UN SOLO USO ================= */
+const VALID_KEYS = ["G30-ETWY-2RB7", "G30-VD79-WK3V", "G30-3PPL-ETJ2", "G30-YA8B-QMTN", "G30-UEN8-EFH5", "G30-GV83-62MB", "G30-BKBD-TNH8", "G30-W7GY-HDKD", "G30-GJA6-6QK4", "G30-R2X9-HM9R", "G30-ZNAP-7255", "G30-RJHD-P2AC", "G30-3A76-2ZAW", "G30-ZXVX-Y868", "G30-HK5D-84PH", "G30-FEZE-HURJ", "G30-LTLN-WDJG", "G30-W9N9-7HUR", "G30-7BAL-9DLY", "G30-SUKE-TWYH"];
+function isAppUnlocked(){ return store.get("g30_licensed", false) === true; }
+function renderLockScreen(){
+  document.body.classList.add("wizard-on");
+  app.innerHTML=`<div class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-ico-ring">🔒</div>
+      <h2>Acceso Privado</h2>
+      <p>Ingresa tu clave personal de activación (un solo uso) para desbloquear la aplicación.</p>
+      <input class="lock-input" id="licenseInput" maxlength="16" placeholder="G30-XXXX-XXXX" autocomplete="off">
+      <div class="lock-msg" id="licenseMsg"></div>
+      <button class="lock-btn" id="licenseBtn">🔓 Desbloquear App</button>
+    </div>
+  </div>`;
+  const inp=document.getElementById("licenseInput");
+  const msg=document.getElementById("licenseMsg");
+  const btn=document.getElementById("licenseBtn");
+  btn.addEventListener("click",async()=>{
+    const code=(inp.value||"").trim().toUpperCase();
+    if(!code){ msg.textContent="Escribe tu clave de activación."; SFX.blocked(); return; }
+    if(!VALID_KEYS.includes(code)){ msg.textContent="❌ Clave incorrecta o no válida."; SFX.blocked(); return; }
+    btn.disabled=true; btn.textContent="Verificando clave…"; msg.textContent="";
+    try{
+      if(IS_FILE){
+        msg.textContent="🌐 Abre la app desde la APK o enlace con internet para validar tu clave.";
+        btn.disabled=false; btn.textContent="🔓 Desbloquear App"; return;
+      }
+      if(!FB || !FB.ready){
+        await fbInit();
+      }
+      if(!FB || !FB.ready){
+        msg.textContent="🌐 Se necesita conexión a internet para validar la clave por primera vez.";
+        btn.disabled=false; btn.textContent="🔓 Desbloquear App"; return;
+      }
+      const ref=FB.doc(FB.db,"licenses",code);
+      const snap=await FB.getDoc(ref);
+      if(snap.exists()){
+        msg.textContent="🚫 Esta clave ya fue utilizada en otro dispositivo.";
+        SFX.blocked();
+        btn.disabled=false; btn.textContent="🔓 Desbloquear App";
+        return;
+      }
+      await FB.setDoc(ref,{ used:true, usedAt:Date.now() });
+      store.set("g30_licensed", true);
+      store.set("g30_license_key", code);
+      SFX.rankUp(); confetti();
+      render();
+    }catch(e){
+      msg.textContent="⚠️ No se pudo verificar la clave. Revisa tu conexión a internet.";
+      SFX.blocked();
+      btn.disabled=false; btn.textContent="🔓 Desbloquear App";
+    }
+  });
+}
+
 function render(silent=false){
+  if(!isAppUnlocked()){ renderLockScreen(); return; }
   if(!profile()){ renderWizard(); return; }
   document.body.classList.remove("wizard-on");
   let view=(location.hash||"#/hoy").replace("#/","")||"hoy";
