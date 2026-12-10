@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="./icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ================= BASE · Tema lila pastel moderno ================= */
@@ -1741,6 +1742,225 @@ body.dark .bonus-txt span{color:#d6ccf2}
   50%{box-shadow:0 12px 30px rgba(37,211,102,.52), 0 0 0 8px rgba(37,211,102,0)}
 }
 
+
+/* ================= ANALÍTICA Y GYM EN CASA (DISEÑO COMPACTO PRO) ================= */
+.sub-pills{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:16px;margin-bottom:13px;border:1px solid var(--line)}
+.sub-pills button{flex:1;border:none;background:transparent;color:var(--muted);font-family:'Sora';font-size:12.5px;font-weight:700;padding:9px 8px;border-radius:12px;cursor:pointer;transition:.2s}
+.sub-pills button.active{background:var(--card);color:var(--violet);box-shadow:0 4px 12px rgba(91,33,182,.10)}
+body.dark .sub-pills{background:#1b1433;border-color:#35295e}
+body.dark .sub-pills button.active{background:#2d2152;color:#e9d5ff}
+
+.an-mini-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,var(--soft2),var(--card));
+  border:1.5px solid var(--line);border-radius:16px;padding:10px 13px;margin-bottom:12px;
+  cursor:pointer;transition:.2s;
+}
+.an-mini-strip:active{transform:scale(.98)}
+.an-mini-strip .left{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink2)}
+.an-mini-strip .left b{color:var(--ink);font-family:'Sora';font-size:12.5px}
+.an-mini-strip .go{font-family:'Sora';font-size:11.5px;font-weight:800;color:var(--violet);white-space:nowrap}
+
+.an-hero-card{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);margin-bottom:12px;box-shadow:0 8px 22px rgba(91,33,182,.07)}
+.an-ring{position:relative;width:88px;height:88px;flex:0 0 88px}
+.an-ring svg{transform:rotate(-90deg);width:88px;height:88px}
+.an-ring .pct-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Sora';font-weight:800;font-size:19px;color:var(--ink);line-height:1}
+.an-ring .pct-txt small{font-size:9.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.an-kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.an-kpi{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:11px 12px}
+.an-kpi .k-lbl{font-size:11px;color:var(--muted);font-weight:700}
+.an-kpi .k-val{font-family:'Sora';font-size:18px;font-weight:800;color:var(--ink);margin-top:2px}
+.an-kpi .k-sub{font-size:11px;color:var(--ink2);margin-top:2px}
+
+.an-bars-7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:132px;padding:12px 6px 4px;background:var(--soft2);border-radius:16px;border:1px solid var(--line);margin-top:10px}
+.an-bar-col{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.an-bar-track{width:100%;max-width:26px;height:78px;background:var(--soft);border-radius:999px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line)}
+.an-bar-fill{width:100%;border-radius:999px;background:linear-gradient(180deg,#a78bfa,#7c3aed);transition:height .4s ease}
+.an-bar-fill.full{background:linear-gradient(180deg,#34d399,#059669)}
+.an-bar-fill.low{background:linear-gradient(180deg,#cbd5e1,#94a3b8)}
+.an-bar-pct{font-family:'Sora';font-size:10px;font-weight:800;color:var(--ink2)}
+.an-bar-day{font-size:10.5px;font-weight:700;color:var(--muted)}
+
+.an-heat-30{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.an-heat-cell{border-radius:10px;padding:7px 4px;text-align:center;font-family:'Sora';font-size:10.5px;font-weight:700;background:var(--soft2);color:var(--muted);border:1px solid var(--line)}
+.an-heat-cell.lvl-1{background:#ede9fe;color:#6d28d9;border-color:#ddd6fe}
+.an-heat-cell.lvl-2{background:#c4b5fd;color:#3b0764;border-color:#a78bfa}
+.an-heat-cell.lvl-3{background:linear-gradient(135deg,#34d399,#10b981);color:#fff;border-color:#059669}
+.an-heat-cell.today{box-shadow:0 0 0 2px var(--violet)}
+body.dark .an-heat-cell.lvl-1{background:#2b1f4d;color:#ddd6fe;border-color:#4c3985}
+body.dark .an-heat-cell.lvl-2{background:#4c1d95;color:#f3e8ff;border-color:#7c3aed}
+
+.an-prog-list{display:grid;gap:9px;margin-top:8px}
+.an-prog-row{display:grid;gap:4px}
+.an-prog-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink)}
+.an-prog-track{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.an-prog-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+
+/* ================= GYM EN CASA ================= */
+.gym-focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
+@media(max-width:420px){.gym-focus-grid{grid-template-columns:1fr}}
+.gym-focus-btn{
+  display:flex;align-items:center;gap:11px;text-align:left;
+  padding:12px 13px;border-radius:16px;border:1.5px solid var(--line);
+  background:var(--soft2);color:var(--ink);cursor:pointer;transition:.2s;font-family:'Outfit'
+}
+.gym-focus-btn .emo{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--card);box-shadow:0 4px 10px rgba(91,33,182,.08);flex:0 0 38px}
+.gym-focus-btn b{display:block;font-family:'Sora';font-size:13.5px}
+.gym-focus-btn small{display:block;font-size:11.5px;color:var(--muted)}
+.gym-focus-btn.sel{border-color:var(--violet);background:linear-gradient(135deg,#f5f3ff,#ede9fe);box-shadow:0 8px 18px rgba(124,58,237,.16)}
+body.dark .gym-focus-btn.sel{background:linear-gradient(135deg,#2a1f4d,#3b2a6e);border-color:#a78bfa}
+
+.gym-rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
+.gym-rep-box{background:var(--soft2);border:1px solid var(--line);border-radius:14px;padding:10px 11px}
+.gym-rep-box label{display:block;font-size:11.5px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.gym-rep-box input{width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:'Sora';font-size:15px;font-weight:800}
+
+.gym-equip-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}
+.gym-eq-btn{flex:1;min-width:105px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft2);color:var(--ink2);font-family:'Sora';font-size:11.5px;font-weight:700;cursor:pointer;text-align:center}
+.gym-eq-btn.sel{border-color:var(--violet);background:var(--soft);color:var(--violet)}
+body.dark .gym-eq-btn.sel{background:#2e2157;color:#e9d5ff;border-color:#a78bfa}
+
+.gym-summary-bar{
+  background:linear-gradient(135deg,#4c1d95,#7c3aed);color:#fff;border-radius:20px;
+  padding:15px 16px;margin-bottom:13px;box-shadow:0 12px 28px rgba(124,58,237,.24)
+}
+.gym-summary-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gym-summary-top h3{font-family:'Sora';font-size:17px;margin:0;color:#fff}
+.gym-summary-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.gym-pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.gym-edit-btn{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:11px;padding:6px 10px;font-family:'Sora';font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+.gym-chrono-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px
+}
+.gym-chrono-left b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.gym-chrono-time{font-family:'Sora';font-size:24px;font-weight:800;color:var(--ink)}
+.gym-chrono-btns{display:flex;gap:6px;flex-wrap:wrap}
+.gym-chrono-btns button{border:1px solid var(--line);background:var(--soft2);color:var(--ink);font-family:'Sora';font-size:11.5px;font-weight:700;padding:7px 11px;border-radius:11px;cursor:pointer}
+.gym-chrono-btns button.primary{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;border-color:transparent}
+
+.gym-ex-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;
+  padding:15px 15px;margin-bottom:13px;box-shadow:0 8px 22px rgba(91,33,182,.07)
+}
+.gym-ex-card.all-done{border-color:#34d399;background:linear-gradient(155deg,var(--card),#ecfdf5)}
+body.dark .gym-ex-card.all-done{background:linear-gradient(155deg,#132b22,#18352a);border-color:#059669}
+.gym-ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.gym-ex-head h3{font-family:'Sora';font-size:16px;margin:0;color:var(--ink)}
+.gym-muscle-tag{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--violet);white-space:nowrap}
+.gym-sets-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 8px}
+.gym-set-btn{
+  flex:1;min-width:68px;padding:9px 6px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--soft2);color:var(--ink2);font-family:'Sora';font-size:12px;font-weight:700;cursor:pointer;transition:.18s;text-align:center
+}
+.gym-set-btn.done{background:linear-gradient(135deg,#10b981,#34d399);color:#fff;border-color:#059669;box-shadow:0 4px 12px rgba(16,185,129,.28)}
+.gym-rep-logger{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--soft2);border:1px solid var(--line);border-radius:13px;padding:8px 11px;margin-top:8px;font-size:12.5px
+}
+.gym-rep-step{display:flex;align-items:center;gap:7px}
+.gym-rep-step button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer}
+.gym-rep-step b{font-family:'Sora';font-size:14px;min-width:26px;text-align:center;color:var(--ink)}
+
+
+/* ================= MISIÓN ARCOÍRIS Y PLAN SEMANAL ================= */
+.check-item.rainbow-mission{
+  position:relative;
+  background:linear-gradient(135deg,#fff,#faf5ff);
+  border:2px solid transparent;
+  background-clip:padding-box;
+  box-shadow:0 8px 22px rgba(139,92,246,.14);
+}
+.check-item.rainbow-mission::before{
+  content:"";position:absolute;inset:-2px;z-index:-1;border-radius:18px;
+  background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981,#38bdf8,#8b5cf6,#ec4899,#f43f5e);
+  background-size:250% 100%;animation:rainbowFlow 4s linear infinite;
+}
+@keyframes rainbowFlow{0%{background-position:0% 50%}100%{background-position:250% 50%}}
+body.dark .check-item.rainbow-mission{background:linear-gradient(135deg,#1d1538,#281c4d)}
+.check-item.rainbow-mission.done{background:linear-gradient(135deg,#ecfdf5,#d1fae5)}
+body.dark .check-item.rainbow-mission.done{background:linear-gradient(135deg,#0f2b22,#13382b)}
+.rb-badge{
+  display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;
+  background:linear-gradient(90deg,#ec4899,#8b5cf6,#38bdf8);color:#fff;margin-right:5px
+}
+.rb-go-btn{
+  margin-top:7px;display:inline-flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:999px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+  font-family:'Sora';font-size:11px;font-weight:700
+}
+.wp-day-row{
+  display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;
+  padding:7px 0;border-bottom:1px dashed var(--line)
+}
+.wp-day-row:last-child{border-bottom:none}
+.wp-day-lbl{font-family:'Sora';font-size:12px;font-weight:800;color:var(--ink)}
+.wp-day-sel{
+  width:100%;padding:8px 10px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--soft2);color:var(--ink);font-family:'Outfit';font-size:13px;font-weight:600
+}
+.wp-summary-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:9px}
+@media(max-width:460px){.wp-summary-grid{grid-template-columns:repeat(4,1fr)}}
+.wp-day-chip{
+  background:var(--soft2);border:1px solid var(--line);border-radius:11px;padding:7px 4px;
+  text-align:center;font-size:10.5px;line-height:1.25
+}
+.wp-day-chip.today{border-color:var(--violet);background:var(--soft);box-shadow:0 4px 10px rgba(139,92,246,.15)}
+.wp-day-chip b{display:block;font-family:'Sora';color:var(--ink);margin-bottom:2px}
+.gym-warmup{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fde68a;
+  border-radius:16px;padding:11px 13px;margin-bottom:12px;font-size:12.5px;color:#92400e;line-height:1.45
+}
+body.dark .gym-warmup{background:linear-gradient(135deg,#2b200d,#36270f);border-color:#92400e;color:#fde68a}
+
+
+/* ================= EFECTOS ESPECIALES, MOVIMIENTO Y DISEÑO COMPACTO 100% ================= */
+.wp-day-chip.rainbow{
+  position:relative;border:1.5px solid transparent;background:var(--card);background-clip:padding-box;
+  box-shadow:0 4px 14px rgba(139,92,246,.16);
+}
+.wp-day-chip.rainbow::before{
+  content:"";position:absolute;inset:-1.5px;z-index:-1;border-radius:12px;
+  background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981,#38bdf8,#8b5cf6,#ec4899,#f43f5e);
+  background-size:240% 100%;animation:rainbowFlow 3.5s linear infinite;
+}
+.wp-day-chip.rainbow.today{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px rgba(124,58,237,.28)}
+body.dark .wp-day-chip.rainbow{background:#211742}
+
+.gym-window-banner{
+  position:relative;overflow:hidden;border-radius:18px;padding:13px 15px;margin-bottom:12px;
+  color:#fff;background:linear-gradient(135deg,#6d28d9,#db2777,#f59e0b);background-size:200% 200%;
+  animation:winGrad 6s ease infinite;box-shadow:0 10px 26px rgba(124,58,237,.26);
+}
+.gym-window-banner.upcoming{background:linear-gradient(135deg,#334155,#475569);animation:none}
+.gym-window-banner.expired{background:linear-gradient(135deg,#475569,#1e293b);opacity:.88;animation:none}
+.gym-window-banner.done{background:linear-gradient(135deg,#059669,#10b981);animation:none}
+@keyframes winGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.gym-win-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gym-win-timer{font-family:'Sora';font-size:13px;font-weight:800;background:rgba(0,0,0,.25);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+.card, .gym-ex-card, .stat, .an-kpi{
+  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s, border-color .22s;
+}
+.card:hover, .gym-ex-card:hover{transform:translateY(-1.5px)}
+.gym-ex-card{animation:cardPop .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes cardPop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.gym-chrono-time{text-shadow:0 2px 10px rgba(139,92,246,.22)}
+.free-session-box{
+  margin-top:14px;border:1.5px dashed var(--violet2);border-radius:20px;padding:14px 15px;
+  background:linear-gradient(145deg,var(--soft2),var(--card))
+}
+
+
+.gym-corner-btn{
+  border:1.5px solid var(--violet2);background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;
+  font-family:'Sora';font-size:11.5px;font-weight:800;padding:7px 12px;border-radius:999px;
+  cursor:pointer;box-shadow:0 6px 16px rgba(124,58,237,.28);transition:.2s;display:inline-flex;align-items:center;gap:5px
+}
+.gym-corner-btn:active{transform:scale(.95)}
+
 </style>
 </head>
 <body>
@@ -1750,10 +1970,10 @@ body.dark .bonus-txt span{color:#d6ccf2}
 <nav class="bottom">
   <div class="inner" id="nav">
     <button data-view="hoy" class="active"><span class="e">🏠</span>Hoy</button>
+    <button data-view="gym"><span class="e">🏋️</span>Gym</button>
     <button data-view="rutinas"><span class="e">⚡</span>Rutinas</button>
-    <button data-view="habitos"><span class="e">🥗</span>Hábitos</button>
-    <button data-view="ranking"><span class="e">🏆</span>Ranking</button>
     <button data-view="consejo"><span class="e">💡</span>Consejo</button>
+    <button data-view="ranking"><span class="e">🏆</span>Ranking</button>
     <button data-view="mas"><span class="e">🔬</span>Más</button>
   </div>
 </nav>
@@ -1828,7 +2048,7 @@ const ERGONOMIA = {
 };
 
 const FUERZA = [
-  { grupo:"ESPALDA", prio:"ALTA", prioTxt:"ALTA · Anchura y V-Taper", icon:"🦅",
+  { grupo:"ESPALDA", prio:"ALTA", prioTxt:"ALTA · Anchura y V-Taper", icon:"🔱",
     ejercicios:[
       {n:"Remo Invertido bajo Mesa (o Dominadas en puerta)", dias:"Lunes y Jueves", series:"4 x 8-12",
        tec:"Acuéstate bajo una mesa firme, agarra el borde con manos algo más anchas que los hombros, cuerpo recto como tabla y sube el pecho hacia la mesa.",
@@ -1970,7 +2190,11 @@ function checklistItems(){
   const dow = new Date().getDay();
   const finSemana = (dow===0 || dow===6);
   const G={1:"Espalda · Antebrazos",2:"Hombros",3:"Abdomen · Piernas",4:"Espalda · Hombros",5:"Antebrazos · Abdomen"};
-  return [
+  const gymD=store.get("g30_gym",null);
+  const wp=gymD && gymD.weeklyPlan;
+  const wpZone=wp && wp.days ? wp.days[String(dow)] : null;
+  const wpNames={brazos:"Brazos",pecho:"Pecho",espalda:"Espalda y Hombros",piernas:"Piernas y Glúteos",core:"Abdomen y Core",completo:"Cuerpo Completo"};
+  const list=[
     { id:"am1", opt:true, tag:"am", tagTxt:"Mañana", txt:"Rostro AM: limpiador suave + Vitamina C (10-20%) + Niacinamida 5% + hidratante ligero + SPF 50+ obligatorio." },
     { id:"am2", opt:true, tag:"am", tagTxt:"Mañana", txt:"Ojos AM: compresa fría 2 min + contorno con cafeína." },
     { id:"am3", tag:"am", tagTxt:"Mañana", txt:"Al despertar: 350 ml de agua + compresa fría en los costados de la nariz." },
@@ -1994,6 +2218,21 @@ function checklistItems(){
     { id:"pm5", tag:"pm", tagTxt:"Noche", txt:"Postura PM: Dead Hang 2 × 30-45 seg (o Estiramiento de Niño con manos estiradas al frente) + Cobra." },
     { id:"pm6", tag:"pm", tagTxt:"Noche", txt:"Descanso nocturno: cena baja en sal, dormir 100% boca arriba con almohada baja (7.5-8.5 h)." }
   ];
+  if(wp && wpZone && wpZone!=="descanso"){
+    const zTxt=wpNames[wpZone]||"Entreno";
+    const hTxt=wp.time||"17:00";
+    const wSt=gymWindowStatus(wp);
+    list.unshift({
+      id:"gym_weekly",
+      rainbow:true,
+      wState:wSt.state,
+      wLeft:wSt.leftTxt||"",
+      tag:"train",
+      tagTxt:`Plan Semanal · ${hTxt} (5h)`,
+      txt:`Misión Gym en Casa (${zTxt} · ${hTxt}): se marca sola al completar tu rutina en 🏋️ Gym.`
+    });
+  }
+  return list;
 }
 function dayData(){ const all=store.get("g30_checks",{}); return all[todayISO()]||{items:{},water:[]}; }
 function saveDayData(d){ const all=store.get("g30_checks",{}); all[todayISO()]=d; store.set("g30_checks",all); fbSync(); }
@@ -2510,6 +2749,7 @@ const FIREBASE_CONFIG={
   measurementId:"G-7GSBL01P50"
 };
 let FB=null;
+let FB_INIT_PROMISE=null;
 function getUser(){ return store.get("g30_user",null); }
 function saveUser(u){ store.set("g30_user",u); if(FB&&FB.ready) fbSync(); }
 
@@ -2520,7 +2760,7 @@ function userBar(){
     <div class="u-txt"><b>¡Hola, ${u.name||"usuario"}!</b><span>${u.email?(u.provider==="firebase"?"☁️ Cuenta sincronizada · ":"")+u.email:"Perfil guardado en este dispositivo"}</span></div>
     <span class="user-spacer"></span><button class="link-btn" id="logoutBtn">Salir</button>
   </div>`; }
-  if(!IS_FILE && FB && FB.ready) return fbAuthPanel();
+  if(!IS_FILE && FIREBASE_CONFIG.apiKey && !(FB && FB.failed)) return fbAuthPanel();
   return localPanel();
 }
 function localPanel(){
@@ -2533,12 +2773,14 @@ function localPanel(){
 }
 function fbAuthPanel(){
   const ready=FB&&FB.ready;
+  const failed=FB&&FB.failed;
+  const statusMsg=ready?(FB.redirectError||""):(failed?"Servicio de cuenta temporalmente no disponible.":"⏳ Conectando servicio de cuenta…");
   return `<div class="card login-card">
     <h3>🔐 Tu cuenta</h3>
     <div class="sub">Crear cuenta con correo y contraseña, o entrar con Google. Tu racha y tus tareas se guardan en la nube.</div>
-    <div class="row"><input class="wiz-input" id="authEmail" type="email" placeholder="correo@gmail.com" autocomplete="email" ${ready?"":"disabled"}></div>
-    <div class="row"><input class="wiz-input" id="authPass" type="password" placeholder="contraseña (mínimo 6 caracteres)" autocomplete="current-password" ${ready?"":"disabled"}></div>
-    <div class="auth-msg" id="authMsg">${ready?(FB.redirectError||""):"Servicio de cuenta temporalmente no disponible."}</div>
+    <div class="row"><input class="wiz-input" id="authEmail" type="email" placeholder="correo@gmail.com" autocomplete="email"></div>
+    <div class="row"><input class="wiz-input" id="authPass" type="password" placeholder="contraseña (mínimo 6 caracteres)" autocomplete="current-password"></div>
+    <div class="auth-msg" id="authMsg">${statusMsg}</div>
     <button class="wiz-btn" id="fbRegister">Crear cuenta con correo</button>
     <button class="wiz-btn ghost" id="fbLogin">Entrar con correo</button>
     <div class="or">o</div>
@@ -2576,30 +2818,56 @@ function authErrorText(e){
   return `${FB_ERR[e.code]||"No se pudo iniciar sesión."} · código: ${e.code||"desconocido"}`;
 }
 const IS_FILE = location.protocol==="file:";
-async function fbInit(){
-  if(IS_FILE || !FIREBASE_CONFIG.apiKey) return;
-  try{
-    const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-    const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-    const {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-    const app=initializeApp(FIREBASE_CONFIG);
-    const auth=getAuth(app); const db=getFirestore(app);
-    FB={ready:false,auth,db,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
-    getRedirectResult(auth).then(result=>{
-      if(result&&result.user) FB.redirectError="";
-    }).catch(e=>{ FB.redirectError=authErrorText(e); });
-    FB.ready=true;
-    FB.onAuthStateChanged(auth,async user=>{
-      if(user){
-        await fbLoad(user.uid);
-        saveUser({name:user.displayName||user.email.split("@")[0],email:user.email,photo:user.photoURL||"",provider:"firebase"});
-        fbSync();
-      }else{
-        localStorage.removeItem("g30_user");
-      }
-      render();
-    });
-  }catch(e){ console.warn("Firebase no cargó",e); }
+function fbInit(){
+  if(IS_FILE || !FIREBASE_CONFIG.apiKey) return Promise.resolve(false);
+  if(FB && FB.ready) return Promise.resolve(true);
+  if(FB_INIT_PROMISE) return FB_INIT_PROMISE;
+  FB_INIT_PROMISE=(async()=>{
+    try{
+      const [appMod, authMod, fsMod]=await Promise.all([
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+        import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+      ]);
+      const {initializeApp}=appMod;
+      const {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile}=authMod;
+      const {getFirestore,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs}=fsMod;
+      const app=initializeApp(FIREBASE_CONFIG);
+      const auth=getAuth(app); const db=getFirestore(app);
+      FB={ready:false,failed:false,auth,db,doc,getDoc,setDoc,deleteDoc,collection,query,orderBy,limit,getDocs,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile,redirectError:""};
+      try{
+        const redirRes=await Promise.race([
+          getRedirectResult(auth),
+          new Promise(res=>setTimeout(()=>res(null),3500))
+        ]);
+        if(redirRes&&redirRes.user) FB.redirectError="";
+      }catch(e){ FB.redirectError=authErrorText(e); }
+      FB.ready=true;
+      FB.onAuthStateChanged(auth,async user=>{
+        const prevLocal=getUser();
+        if(user){
+          const loaded=await fbLoad(user.uid);
+          const nextUser={name:user.displayName||user.email.split("@")[0],email:user.email,photo:user.photoURL||"",provider:"firebase"};
+          store.set("g30_user",nextUser);
+          if(loaded) fbSync();
+          render(true);
+        }else{
+          if(prevLocal && prevLocal.provider==="firebase"){
+            localStorage.removeItem("g30_user");
+          }
+          render(true);
+        }
+      });
+      return true;
+    }catch(e){
+      console.warn("Firebase no cargó",e);
+      FB={ready:false,failed:true};
+      FB_INIT_PROMISE=null;
+      render(true);
+      return false;
+    }
+  })();
+  return FB_INIT_PROMISE;
 }
 let fbTimer=null;
 function fbSync(){
@@ -2619,6 +2887,7 @@ function fbSync(){
         startDate:store.get("g30_startDate",null),
         frameIdx:getEquippedFrame(),
         skipped:getSkipped(),
+        gym:store.get("g30_gym",null),
         updatedAt:Date.now()
       },{merge:true});
       const u=FB.auth.currentUser;
@@ -2638,8 +2907,13 @@ function fbSync(){
 }
 async function fbLoad(uid){
   try{
+    const prevUid=store.get("g30_last_uid",null);
+    if(prevUid && prevUid!==uid){
+      ["g30_checks","g30_done","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_startDate","g30_frame","g30_advice_used","g30_advice_pick","g30_streakMeta","g30_skipped","g30_gym"].forEach(k=>localStorage.removeItem(k));
+    }
+    store.set("g30_last_uid",uid);
     const snap=await FB.getDoc(FB.doc(FB.db,"users",uid));
-    if(!snap.exists()) return;
+    if(!snap.exists()) return true;
     const d=snap.data();
     if(d.checks) store.set("g30_checks",d.checks);
     if(Array.isArray(d.done)){ const cur=store.get("g30_done",[]); store.set("g30_done",[...new Set([...cur,...d.done])]); }
@@ -2651,51 +2925,69 @@ async function fbLoad(uid){
     if(d.startDate) store.set("g30_startDate",d.startDate);
     if(typeof d.frameIdx==="number") store.set("g30_frame",d.frameIdx);
     if(d.skipped && typeof d.skipped==="object") store.set("g30_skipped",d.skipped);
-  }catch(e){}
+    if(d.gym && typeof d.gym==="object") store.set("g30_gym",d.gym);
+    return true;
+  }catch(e){ return false; }
+}
+const GOOGLE_BTN_HTML='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.5 35.1 26.9 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.3 5.6l6.2 5.2C36.9 39.4 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Iniciar sesión con Google';
+async function ensureFBReady(){
+  if(FB && FB.ready) return true;
+  fbMsg("⏳ Conectando con la nube…");
+  const ok=await fbInit();
+  if(!ok || !FB || !FB.ready){
+    fbMsg("No se pudo conectar con la nube. Revisa tu internet e inténtalo de nuevo.");
+    return false;
+  }
+  return true;
 }
 function fbBindAuth(){
-  if(!FB||!FB.ready){
-    ["fbRegister","fbLogin","fbGoogle"].forEach(id=>{
-      const b=document.getElementById(id);
-      if(b) b.addEventListener("click",()=>fbMsg("El inicio de sesión con cuenta no está disponible en este momento."));
-    });
-    return;
-  }
   const reg=document.getElementById("fbRegister");
   if(reg) reg.addEventListener("click",async()=>{
+    if(!(await ensureFBReady())) return;
     const email=document.getElementById("authEmail").value.trim();
     const pass=document.getElementById("authPass").value;
+    reg.disabled=true;
     try{
       const cred=await FB.createUserWithEmailAndPassword(FB.auth,email,pass);
       await FB.updateProfile(cred.user,{displayName:email.split("@")[0]});
       fbMsg("✅ Cuenta creada. Bienvenido.");
     }catch(e){ fbMsg(authErrorText(e)); }
+    finally{ reg.disabled=false; }
   });
   const log=document.getElementById("fbLogin");
   if(log) log.addEventListener("click",async()=>{
+    if(!(await ensureFBReady())) return;
     const email=document.getElementById("authEmail").value.trim();
     const pass=document.getElementById("authPass").value;
+    log.disabled=true;
     try{ await FB.signInWithEmailAndPassword(FB.auth,email,pass); }
     catch(e){ fbMsg(authErrorText(e)); }
+    finally{ log.disabled=false; }
   });
   const g=document.getElementById("fbGoogle");
   if(g) g.addEventListener("click",async()=>{
     g.disabled=true; g.textContent="Abriendo Google…";
-    const provider=new FB.GoogleAuthProvider();
-    provider.setCustomParameters({prompt:"select_account"});
-    const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    const resetBtn=()=>{ g.disabled=false; g.innerHTML=GOOGLE_BTN_HTML; };
+    const safety=setTimeout(()=>{ if(g.disabled){ resetBtn(); fbMsg("Google tardó demasiado en responder; inténtalo de nuevo."); } },45000);
     try{
-      if(mobile){ await FB.signInWithRedirect(FB.auth,provider); }
-      else{
-        try{ await FB.signInWithPopup(FB.auth,provider); }
-        catch(e){
-          if(e.code==="auth/popup-blocked"||e.code==="auth/popup-closed-by-user"){ await FB.signInWithRedirect(FB.auth,provider); }
-          else throw e;
+      if(!(await ensureFBReady())){ clearTimeout(safety); resetBtn(); return; }
+      const provider=new FB.GoogleAuthProvider();
+      provider.setCustomParameters({prompt:"select_account"});
+      try{
+        await FB.signInWithPopup(FB.auth,provider);
+        clearTimeout(safety);
+      }catch(e){
+        if(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"){
+          fbMsg("Redirigiendo a Google…");
+          await FB.signInWithRedirect(FB.auth,provider);
+          return;
         }
+        throw e;
       }
     }catch(e){
+      clearTimeout(safety);
       fbMsg(authErrorText(e));
-      g.disabled=false; g.innerHTML='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.5 35.1 26.9 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.3 5.6l6.2 5.2C36.9 39.4 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg> Iniciar sesión con Google';
+      resetBtn();
     }
   });
 }
@@ -2967,19 +3259,159 @@ function render(silent=false){
   if(!profile()){ renderWizard(); return; }
   document.body.classList.remove("wizard-on");
   let view=(location.hash||"#/hoy").replace("#/","")||"hoy";
-  if(view==="facial"||view==="postura"||view==="fuerza"){ RUTINA_SUB=view; view="rutinas"; }
+  if(view==="facial"||view==="postura"||view==="habitos"){ RUTINA_SUB=view; view="rutinas"; }
+  if(view==="fuerza"){ view="gym"; }
   if(view==="fuentes"){ view="mas"; }
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
   app.classList.toggle("no-anim",!!silent);
   if(!silent){ app.classList.remove("view-enter"); void app.offsetWidth; app.classList.add("view-enter"); }
   setTimeout(updateScrollTopBtn,40);
   if(view==="hoy") viewHoy();
+  else if(view==="gym") viewGym();
   else if(view==="rutinas") viewRutinas();
-  else if(view==="habitos") viewHabitos();
   else if(view==="consejo") viewConsejo();
   else if(view==="mas") viewMas();
   else if(view==="ranking") viewRanking();
   else viewHoy();
+}
+
+let HOY_SUB="dia";
+let ANALITICA_TAB="diaria";
+function dayStatsForISO(iso){
+  const allChecks=store.get("g30_checks",{});
+  const ch=allChecks[iso]||{};
+  const sk=getSkipped();
+  const items=checklistItems().filter(i=>!sk[i.id]);
+  const doneTasks=items.filter(i=>ch.items && ch.items[i.id]).length;
+  const totalTasks=items.length||1;
+  const wGoal=waterGoal();
+  const vasos=(ch.water||[]).filter(Boolean).length;
+  const totalUnits=totalTasks+wGoal;
+  const doneUnits=doneTasks+Math.min(vasos,wGoal);
+  const pct=Math.min(100,Math.round(doneUnits/totalUnits*100));
+  const tags=["am","post","train","food","pm"];
+  const blocks={};
+  tags.forEach(t=>{
+    const sub=items.filter(i=>i.tag===t || (t==="train" && i.tag==="rest"));
+    const d=sub.filter(i=>ch.items && ch.items[i.id]).length;
+    blocks[t]={done:d,total:sub.length||1,pct:sub.length?Math.round(d/sub.length*100):100};
+  });
+  const gym=store.get("g30_gym",null);
+  const gymDone=!!(gym && Array.isArray(gym.history) && gym.history.some(h=>h.date===iso));
+  return {iso,pct,doneTasks,totalTasks,vasos,wGoal,mood:ch.mood||"",sleep:ch.sleep||"",breathDone:!!ch.breathDone,adviceRead:!!ch.adviceRead,dayClosed:!!ch.dayClosed,gymDone,blocks};
+}
+function computePeriodSummary(daysCount){
+  const today=todayISO();
+  const arr=[];
+  for(let i=daysCount-1;i>=0;i--){
+    arr.push(dayStatsForISO(addDaysISO(today,-i)));
+  }
+  const avgPct=Math.round(arr.reduce((s,d)=>s+d.pct,0)/arr.length);
+  const streakDays=arr.filter(d=>d.doneTasks>=5).length;
+  const perfectDays=arr.filter(d=>d.pct>=95).length;
+  const totalLiters=(arr.reduce((s,d)=>s+d.vasos,0)*0.35).toFixed(1);
+  const gymSessions=arr.filter(d=>d.gymDone).length;
+  const blockTotals={am:0,post:0,train:0,food:0,pm:0};
+  arr.forEach(d=>Object.keys(blockTotals).forEach(k=>blockTotals[k]+=d.blocks[k].pct));
+  Object.keys(blockTotals).forEach(k=>blockTotals[k]=Math.round(blockTotals[k]/arr.length));
+  return {days:arr,avgPct,streakDays,perfectDays,totalLiters,gymSessions,blockTotals};
+}
+function renderAnaliticaSection(){
+  const tab=ANALITICA_TAB||"diaria";
+  const today=todayISO();
+  const d0=dayStatsForISO(today);
+  const wSum=computePeriodSummary(7);
+  const mSum=computePeriodSummary(30);
+  let out=`<div class="sub-pills" id="anPeriodTabs">
+    <button data-an="diaria" class="${tab==="diaria"?"active":""}">📅 Diaria</button>
+    <button data-an="semanal" class="${tab==="semanal"?"active":""}">📆 Semanal</button>
+    <button data-an="mensual" class="${tab==="mensual"?"active":""}">🗓️ Mensual</button>
+  </div>`;
+  const blockLabels=[["am","🌅 Mañana"],["post","🧍 Postura"],["train","🏋️ Entreno"],["food","🥗 Comidas"],["pm","🌙 Noche"]];
+
+  if(tab==="diaria"){
+    const r=36, circ=2*Math.PI*r, off=circ*(1-d0.pct/100);
+    const moodTxt={bajo:"😔 Bajo",normal:"😐 Normal",bien:"🙂 Bien",genial:"🔥 Genial"}[d0.mood]||"Sin registrar";
+    out+=`<div class="an-hero-card">
+      <div class="an-ring">
+        <svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--soft)" stroke-width="9"/><circle cx="44" cy="44" r="${r}" fill="none" stroke="${d0.pct>=90?"#10b981":"#8b5cf6"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg>
+        <div class="pct-txt">${d0.pct}%<small>HOY</small></div>
+      </div>
+      <div>
+        <h3 style="font-family:'Sora';font-size:16px;margin:0 0 4px">Rendimiento de Hoy</h3>
+        <div style="font-size:12.5px;color:var(--ink2);line-height:1.45">${d0.doneTasks>=5?"🔥 <b>Racha de hoy asegurada.</b> Sigue sumando hasta el 100%.":`⏳ Te faltan <b>${Math.max(0,5-d0.doneTasks)}</b> tareas para asegurar la racha de hoy.`}</div>
+      </div>
+    </div>
+    <div class="an-kpi-grid">
+      <div class="an-kpi"><div class="k-lbl">✅ Tareas Hoy</div><div class="k-val">${d0.doneTasks}/${d0.totalTasks}</div><div class="k-sub">${Math.round(d0.doneTasks/d0.totalTasks*100)}% completado</div></div>
+      <div class="an-kpi"><div class="k-lbl">💧 Hidratación</div><div class="k-val">${(d0.vasos*0.35).toFixed(2)} L</div><div class="k-sub">${d0.vasos} de ${d0.wGoal} vasos</div></div>
+      <div class="an-kpi"><div class="k-lbl">🏋️ Gym en Casa</div><div class="k-val">${d0.gymDone?"✅ Hecho":"⏳ Pend."}</div><div class="k-sub">${d0.gymDone?"Sesión registrada hoy":"Disponible en pestaña Gym"}</div></div>
+      <div class="an-kpi"><div class="k-lbl">🧠 Ánimo y Sueño</div><div class="k-val" style="font-size:15px">${moodTxt}</div><div class="k-sub">Sueño: ${d0.sleep||"Sin marcar"}</div></div>
+    </div>
+    <div class="card">
+      <h3>📊 Cumplimiento por bloque (Hoy)</h3>
+      <div class="an-prog-list">
+        ${blockLabels.map(([k,lbl])=>`<div class="an-prog-row"><div class="an-prog-top"><span>${lbl}</span><span>${d0.blocks[k].done}/${d0.blocks[k].total} (${d0.blocks[k].pct}%)</span></div><div class="an-prog-track"><i style="width:${d0.blocks[k].pct}%"></i></div></div>`).join("")}
+      </div>
+    </div>`;
+  }else if(tab==="semanal"){
+    const dowShort=["D","L","M","X","J","V","S"];
+    const bestBlock=blockLabels.slice().sort((a,b)=>wSum.blockTotals[b[0]]-wSum.blockTotals[a[0]])[0];
+    const weakBlock=blockLabels.slice().sort((a,b)=>wSum.blockTotals[a[0]]-wSum.blockTotals[b[0]])[0];
+    out+=`<div class="card">
+      <h3>📆 Progreso de los últimos 7 días</h3>
+      <div style="font-size:12.5px;color:var(--muted)">Basado en tus tareas completadas y agua diaria</div>
+      <div class="an-bars-7">
+        ${wSum.days.map(d=>{
+          const dt=new Date(d.iso+"T12:00:00");
+          const cls=d.pct>=90?"full":(d.doneTasks>=5?"":"low");
+          return `<div class="an-bar-col">
+            <span class="an-bar-pct">${d.pct}%</span>
+            <div class="an-bar-track"><div class="an-bar-fill ${cls}" style="height:${Math.max(4,d.pct)}%"></div></div>
+            <span class="an-bar-day">${dowShort[dt.getDay()]}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="an-kpi-grid">
+      <div class="an-kpi"><div class="k-lbl">📈 Promedio 7 días</div><div class="k-val">${wSum.avgPct}%</div><div class="k-sub">${wSum.perfectDays} días al 100%</div></div>
+      <div class="an-kpi"><div class="k-lbl">🔥 Días con racha</div><div class="k-val">${wSum.streakDays}/7</div><div class="k-sub">Mínimo 5 tareas/día</div></div>
+      <div class="an-kpi"><div class="k-lbl">💧 Agua semanal</div><div class="k-val">${wSum.totalLiters} L</div><div class="k-sub">Hidratación acumulada</div></div>
+      <div class="an-kpi"><div class="k-lbl">🏋️ Sesiones Gym</div><div class="k-val">${wSum.gymSessions}</div><div class="k-sub">Entrenos en casa</div></div>
+    </div>
+    <div class="card">
+      <h3>🎯 Diagnóstico semanal</h3>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.55">
+        • Tu punto más fuerte: <b>${bestBlock[1]}</b> (${wSum.blockTotals[bestBlock[0]]}%).<br>
+        • Área con mayor margen de mejora: <b>${weakBlock[1]}</b> (${wSum.blockTotals[weakBlock[0]]}%).
+      </div>
+    </div>`;
+  }else{
+    const bestStreak=streak();
+    out+=`<div class="card">
+      <h3>🗓️ Mapa de constancia (Últimos 30 días)</h3>
+      <div style="font-size:12.5px;color:var(--muted)">Cada cuadro refleja tu cumplimiento real diario</div>
+      <div class="an-heat-30">
+        ${mSum.days.map((d,idx)=>{
+          const lvl=d.pct>=90?"lvl-3":(d.doneTasks>=5?"lvl-2":(d.pct>0?"lvl-1":""));
+          return `<div class="an-heat-cell ${lvl} ${d.iso===today?"today":""}" title="${d.iso}: ${d.pct}%">${idx+1}<br><span style="font-size:9px;opacity:.85">${d.pct}%</span></div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="an-kpi-grid">
+      <div class="an-kpi"><div class="k-lbl">🏆 Constancia 30d</div><div class="k-val">${mSum.avgPct}%</div><div class="k-sub">${mSum.streakDays}/30 días en racha</div></div>
+      <div class="an-kpi"><div class="k-lbl">🔥 Racha / XP</div><div class="k-val">${bestStreak}d</div><div class="k-sub">${getXP().toLocaleString()} XP totales</div></div>
+      <div class="an-kpi"><div class="k-lbl">💧 Agua del mes</div><div class="k-val">${mSum.totalLiters} L</div><div class="k-sub">${mSum.perfectDays} días perfectos</div></div>
+      <div class="an-kpi"><div class="k-lbl">🏋️ Gym mensual</div><div class="k-val">${mSum.gymSessions}</div><div class="k-sub">Sesiones completadas</div></div>
+    </div>
+    <div class="card">
+      <h3>📊 Promedio mensual por bloque</h3>
+      <div class="an-prog-list">
+        ${blockLabels.map(([k,lbl])=>`<div class="an-prog-row"><div class="an-prog-top"><span>${lbl}</span><span>${mSum.blockTotals[k]}%</span></div><div class="an-prog-track"><i style="width:${mSum.blockTotals[k]}%"></i></div></div>`).join("")}
+      </div>
+    </div>`;
+  }
+  return out;
 }
 
 function viewHoy(){
@@ -3015,6 +3447,27 @@ function viewHoy(){
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
   </div>
 
+  <div class="sub-pills" id="hoySubTabs">
+    <button data-hoysub="dia" class="${HOY_SUB==="dia"?"active":""}">✅ Mi Día</button>
+    <button data-hoysub="analitica" class="${HOY_SUB==="analitica"?"active":""}">📊 Analítica</button>
+  </div>`;
+  if(HOY_SUB==="analitica"){
+    html+=renderAnaliticaSection();
+    html+=`<footer>Basado en tu guía: estética facial, postura/columna, gym en casa y hábitos con respaldo científico.</footer>`;
+    app.innerHTML=html;
+    app.querySelectorAll("[data-hoysub]").forEach(b=>b.addEventListener("click",()=>{ HOY_SUB=b.dataset.hoysub; render(true); }));
+    app.querySelectorAll("[data-an]").forEach(b=>b.addEventListener("click",()=>{ ANALITICA_TAB=b.dataset.an; render(true); }));
+    const thBtn=document.getElementById("themeToggle");
+    if(thBtn) thBtn.addEventListener("click",()=>{ toggleTheme(); thBtn.textContent=isDarkMode()?"☀️":"🌙"; SFX.check(); });
+    const snd=document.getElementById("soundToggle");
+    if(snd) snd.addEventListener("click",()=>{ toggleSound(); snd.textContent=soundOn()?"🔊":"🔇"; if(soundOn()) SFX.check(); });
+    return;
+  }
+  html+=`
+  <div class="an-mini-strip" id="goAnaliticaStrip">
+    <div class="left"><span>📊</span><span>Hoy <b>${dayStatsForISO(todayISO()).pct}%</b> · Semana <b>${computePeriodSummary(7).avgPct}%</b> · Mes <b>${computePeriodSummary(30).avgPct}%</b></span></div>
+    <span class="go">Ver analítica →</span>
+  </div>
   <div class="stats">
     <div class="stat flame ${st>0?"lit":""}">
       <div class="tile">🔥</div>
@@ -3157,6 +3610,36 @@ function viewHoy(){
     <div class="tank-sub">El tanque sube cada día que activas tu racha · cara e hinchazón mejoran entre la semana 2 y 4</div>
   </div>
 
+  ${(()=>{
+    const gd=store.get("g30_gym",null);
+    const wp=gd && gd.weeklyPlan;
+    if(!wp || !wp.days) return "";
+    const dNames=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+    const zShort={descanso:"Descanso",brazos:"Brazos",pecho:"Pecho",espalda:"Espalda",piernas:"Piernas",core:"Core",completo:"Completo"};
+    const todayZ=wp.days[String(dow)]||"descanso";
+    const wSt=gymWindowStatus(wp);
+    const doneGym=!!(dd.items && dd.items.gym_weekly);
+    let winLine="";
+    if(todayZ==="descanso") winLine="😴 Hoy toca descanso activo.";
+    else if(doneGym) winLine="✅ ¡Rutina de hoy completada!";
+    else if(wSt.state==="active") winLine=`🌈 <b>¡Habilitada ahora!</b> Quedan <b class="rb-countdown">${wSt.leftTxt}</b> (ventana de 5h)`;
+    else if(wSt.state==="upcoming") winLine=`🔒 Se habilita a las <b>${wSt.time}</b> (faltan <b class="rb-countdown">${wSt.leftTxt}</b>)`;
+    else winLine=`⌛ Ventana de 5h cerrada hoy (era de ${wSt.time} a +5h)`;
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <h3 style="margin:0">📅 Tu Plan Semanal · 🕒 ${wp.time||"17:00"}</h3>
+        <button class="link-btn" onclick="location.hash='#/gym'">Ir a Gym</button>
+      </div>
+      <div style="font-size:12.5px;color:var(--ink2);margin-top:5px">Hoy: <b>${zShort[todayZ]||"Entreno"}</b> · ${winLine}</div>
+      <div class="wp-summary-grid">
+        ${[1,2,3,4,5,6,0].map(d=>{
+          const z=wp.days[String(d)]||"descanso";
+          const isAct=z!=="descanso";
+          return `<div class="wp-day-chip ${isAct?"rainbow":""} ${d===dow?"today":""}"><b>${isAct?"🌈 ":""}${dNames[d]}</b><span>${zShort[z]||"Descanso"}</span></div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  })()}
   <div class="card agenda">
     <h3>🗓️ ${DOW[dow]} · Tu plan de hoy</h3>
     <div class="agenda-list">
@@ -3298,10 +3781,14 @@ function viewHoy(){
   })()}
 
 
-  <footer>Basado en tu guía: estética facial, postura/columna, fuerza en casa y hábitos con respaldo científico.<br>${u&&u.provider==="firebase"?"Tu avance se guarda en este dispositivo y en tu cuenta.":"Marca cada tarea al cumplirla; el avance se guarda en este dispositivo."}</footer>`;
+  <footer>Basado en tu guía: estética facial, postura/columna, gym en casa y hábitos con respaldo científico.<br>${u&&u.provider==="firebase"?"Tu avance se guarda en este dispositivo y en tu cuenta.":"Marca cada tarea al cumplirla; el avance se guarda en este dispositivo."}</footer>`;
 
   app.innerHTML=html;
   const liquid=document.getElementById("liquid"); if(liquid) liquid.style.height=pct+"%";
+  app.querySelectorAll("[data-hoysub]").forEach(b=>b.addEventListener("click",()=>{ HOY_SUB=b.dataset.hoysub; render(true); }));
+  app.querySelectorAll("[data-an]").forEach(b=>b.addEventListener("click",()=>{ ANALITICA_TAB=b.dataset.an; render(true); }));
+  const anStrip=document.getElementById("goAnaliticaStrip");
+  if(anStrip) anStrip.addEventListener("click",()=>{ HOY_SUB="analitica"; render(true); window.scrollTo({top:0,behavior:"smooth"}); });
 
   const editProfBtn=document.getElementById("editProfileBtn");
   if(editProfBtn) editProfBtn.addEventListener("click",()=>{
@@ -3311,9 +3798,15 @@ function viewHoy(){
   });
   const logoutBtn=document.getElementById("logoutBtn");
   if(logoutBtn) logoutBtn.addEventListener("click",async()=>{
+    const curU=getUser();
     try{ if(FB&&FB.ready&&FB.auth){ await FB.signOut(FB.auth); } }catch(e){}
-    ["g30_user","g30_checks","g30_done","g30_profile","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_startDate","g30_frame","g30_advice_used","g30_advice_pick","g30_streakMeta","g30_skipped"].forEach(k=>localStorage.removeItem(k));
-    render();
+    localStorage.removeItem("g30_user");
+    localStorage.removeItem("g30_last_uid");
+    if(curU && curU.provider==="firebase"){
+      ["g30_checks","g30_done","g30_xp","g30_shield","g30_bonus","g30_lastRank","g30_startDate","g30_frame","g30_advice_used","g30_advice_pick","g30_streakMeta","g30_skipped","g30_gym"].forEach(k=>localStorage.removeItem(k));
+    }
+    showToast("Sesión cerrada");
+    render(true);
   });
   const localGo=document.getElementById("localGo");
   if(localGo) localGo.addEventListener("click",()=>{
@@ -3349,6 +3842,11 @@ function viewHoy(){
 
   if(window._bonusInt) clearInterval(window._bonusInt);
   window._bonusInt=setInterval(()=>{
+    const gd=store.get("g30_gym",null);
+    if(gd && gd.weeklyPlan){
+      const wSt=gymWindowStatus(gd.weeklyPlan);
+      document.querySelectorAll(".rb-countdown").forEach(el=>{ el.textContent=wSt.leftTxt||""; });
+    }
     const now=Date.now();
     const b=getDailyBonus();
     const tEl=document.getElementById("bonusTimer");
@@ -3383,8 +3881,16 @@ function viewHoy(){
     fbSync();
     render();
   });
+  app.querySelectorAll("[data-gogym]").forEach(b=>b.addEventListener("click",(e)=>{ e.stopPropagation(); location.hash="#/gym"; }));
   app.querySelectorAll(".check-item").forEach(el=>el.addEventListener("click",()=>{
     if(el.dataset.skipped==="1") return;
+    if(el.dataset.rainbow==="1"){
+      const cur=dayData();
+      if(cur.items[el.dataset.id]) return;
+      SFX.blocked();
+      showToast("🌈 Completa tu rutina en 🏋️ Gym para marcar esta misión automáticamente");
+      return;
+    }
     const cur=dayData();
     if(cur.dayClosed){ SFX.blocked(); showToast("🌙 Ya cerraste tu día de hoy. ¡Descansa hasta mañana!"); return; }
     const id=el.dataset.id;
@@ -3463,11 +3969,15 @@ function checkItemHtml(i,done){
   }
   const win=taskWindowStatus(i);
   const locked=!done && !win.ok;
-  return `<div class="check-item ${done?"done":(locked?"locked":"")}" data-id="${i.id}">
-    <div class="box">${locked?"🔒":"✔"}</div>
+  const rb=!!i.rainbow;
+  const rbMeta=done?"✅ Completada automáticamente":(i.wState==="upcoming"?`🔒 Se habilita en ${i.wLeft}`:(i.wState==="expired"?"⌛ Ventana de 5h cerrada hoy":`⏳ Activa ahora · quedan <b class="rb-countdown">${i.wLeft}</b>`));
+  return `<div class="check-item ${done?"done":(locked?"locked":"")} ${rb?"rainbow-mission":""}" data-id="${i.id}" ${rb?'data-rainbow="1"':""}>
+    <div class="box">${done?"✓":(rb?"🌈":(locked?"🔒":"✔"))}</div>
     <div class="txt">
-      <span class="tag tag-${i.tag}">${i.tagTxt}</span>${locked?`<span class="lock-pill">🕒 ${win.label}</span>`:""}<br>
+      <span class="tag tag-${i.tag}">${i.tagTxt}</span>${rb?'<span class="rb-badge">MISIÓN ARCOÍRIS</span>':""}${locked?`<span class="lock-pill">🕒 ${win.label}</span>`:""}<br>
       <span class="t">${i.txt}</span>
+      ${rb?`<div style="font-size:11.5px;margin-top:4px;color:var(--violet);font-weight:700">${rbMeta}</div>`:""}
+      ${rb&&!done&&i.wState==="active"?`<button class="rb-go-btn" data-gogym="1">🏋️ Empezar Gym ahora →</button>`:""}
       ${(!done && i.opt)?`<div class="opt-row"><button class="skip-opt-btn" data-skip="${i.id}">No uso este producto</button></div>`:""}
     </div>
   </div>`;
@@ -3547,8 +4057,9 @@ function viewFuerza(embedded=false){
   app.innerHTML=html; bindTimer();
 }
 
-function viewHabitos(){
-  let html=`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos y guía diaria de alimentación</p></div><div class="hab-grid">`;
+function viewHabitos(embedded=false){
+  let html=embedded?"":`<div class="hero plain"><span class="badge">Módulo 4 · Base</span><h1>🥗 <span class="g">Hábitos que multiplican</span></h1><p>Los 6 pilares exactos y guía diaria de alimentación</p></div>`;
+  html+=`<div class="hab-grid">`;
   getHabitos().forEach(h=>{
     html+=`<div class="card hab">
       <div class="head"><div class="tile">${h.icon}</div><h3 style="margin:0">${h.pilar}</h3></div>
@@ -3582,6 +4093,7 @@ function viewHabitos(){
       </ul>
     </div>
   </div>`;
+  if(embedded) return html;
   app.innerHTML=html;
 }
 
@@ -3646,22 +4158,660 @@ function viewConsejo(){
 }
 
 
+
+/* ================= GYM EN CASA (MULTI-ZONA + 4X/DÍA + PLAN SEMANAL) ================= */
+const GYM_FOCUS_OPTIONS=[
+  {id:"brazos",emo:"💪",t:"Brazos",d:"Bíceps y tríceps definidos"},
+  {id:"pecho",emo:"💥",t:"Pecho",d:"Pectoral superior y medio"},
+  {id:"espalda",emo:"🔱",t:"Espalda y Hombros",d:"Dorsales, postura y amplitud"},
+  {id:"piernas",emo:"🦵",t:"Piernas y Glúteos",d:"Cuádriceps, femoral y glúteo"},
+  {id:"core",emo:"🔥",t:"Abdomen y Core",d:"Definición y estabilidad lumbar"},
+  {id:"completo",emo:"⚡",t:"Cuerpo Completo",d:"Fuerza integral equilibrada"}
+];
+const GYM_DB={
+  brazos:[
+    {id:"g_diam",n:"Flexiones Diamante / Cerradas",muscle:"Tríceps Braquial",baseKey:"push",ratio:0.55,minR:5,maxR:15,
+      variants:{low:"Flexiones cerradas sobre rodillas o superficie elevada",mid:"Flexiones cerradas al ancho de hombros",high:"Flexiones diamante (pulgares e índices juntos)"},
+      how:["Coloca las manos cerca entre sí bajo el pecho formando un triángulo o al ancho estrecho.","Baja manteniendo los codos pegados a las costillas.","Empuja extendiendo los codos por completo para exprimir el tríceps."],
+      sci:"Investigación EMG (ACE / Cogley et al.) confirmó que el agarre estrecho/diamante genera la mayor activación del tríceps braquial con peso corporal."},
+    {id:"g_dips",n:"Fondos en Silla (Dips)",muscle:"Tríceps y Hombro anterior",baseKey:"row",ratio:0.75,minR:6,maxR:18,
+      variants:{low:"Fondos con rodillas flexionadas a 90°",mid:"Fondos con piernas semi-extendidas",high:"Fondos con piernas rectas y pausa de 1s abajo"},
+      how:["Apoya las palmas al borde de una silla firme, espalda cerca del asiento.","Baja flexionando los codos hacia atrás hasta llegar a 90° (sin encoger los hombros).","Sube empujando con los talones de las manos."],
+      sci:"El trabajo en rango medio-profundo de extensión de codo recluta las 3 cabezas del tríceps; detenerse a 90° protege la cápsula anterior del hombro."},
+    {id:"g_curl",n:"Curl de Bíceps Concentrado",muscle:"Bíceps Braquial",baseKey:"row",ratio:0.85,minR:8,maxR:18,
+      variants:{low:"Curl con botellas de 1–1.5L o toalla isométrica",mid:"Curl con mochila cargada / banda elástica",high:"Curl lento (3s bajada) con mochila pesada o mancuernas"},
+      how:["Sujeta mancuernas, banda o una mochila con libros con agarre supino (palmas arriba).","Pega los codos a los costados y sube sin balancear la espalda.","Baja controlando en 3 segundos para maximizar la tensión mecánica."],
+      sci:"Schoenfeld (2010) demostró que la tensión mecánica y el control excéntrico (bajada lenta de 3s) generan hipertrofia equivalente a cargas altas aunque entrenes en casa."},
+    {id:"g_tri_oh",n:"Extensión de Tríceps sobre Cabeza",muscle:"Cabeza Larga del Tríceps",baseKey:"row",ratio:0.85,minR:8,maxR:18,
+      variants:{low:"A dos manos con botella de 1.5L sentado",mid:"A dos manos con mochila/mancuerna detrás de la nuca",high:"Unilateral lento con control de 3s en bajada"},
+      how:["Lleva el peso detrás de la cabeza manteniendo los codos apuntando arriba.","Extiende los codos sin abrirlos hacia los lados.","Baja sintiendo el estiramiento completo detrás del brazo."],
+      sci:"Maeo et al. (2023) comprobaron que entrenar el tríceps en estiramiento por encima de la cabeza produce hasta ~40% más crecimiento de la cabeza larga."}
+  ],
+  pecho:[
+    {id:"g_push",n:"Flexiones de Pecho Clásicas",muscle:"Pectoral Mayor",baseKey:"push",ratio:0.7,minR:6,maxR:20,
+      variants:{low:"Flexiones inclinadas (manos sobre cama o mesa firme)",mid:"Flexiones estándar con cuerpo en tabla",high:"Flexiones con bajada lenta de 3s y pausa abajo"},
+      how:["Manos apenas más anchas que los hombros, codos a ~45° del torso (no abiertos a 90°).","Baja en 2–3 segundos hasta casi rozar el suelo con el pecho y empuja fuerte.","Exhala al subir y mantén glúteos y abdomen firmes."],
+      sci:"Estudios EMG (Boeckh-Behrens & Buskies) muestran que las flexiones con codos a 45° maximizan el pectoral mayor y protegen el manguito rotador."},
+    {id:"g_dec_push",n:"Flexiones Declinadas / Pecho Alto",muscle:"Pectoral Superior",baseKey:"push",ratio:0.6,minR:5,maxR:16,
+      variants:{low:"Flexiones estándar enfocando empuje diagonal",mid:"Pies elevados en escalón bajo (15–20 cm)",high:"Pies elevados en silla o cama estable"},
+      how:["Coloca los pies sobre una superficie elevada estable y las manos en el suelo.","Baja llevando la parte alta del pecho hacia el piso.","Empuja fuerte manteniendo la cadera alineada."],
+      sci:"Elevar los pies cambia el ángulo de empuje hacia la porción clavicular (superior) del pectoral mayor."},
+    {id:"g_wide_push",n:"Flexiones Abiertas / Apertura",muscle:"Pectoral Medio",baseKey:"push",ratio:0.65,minR:6,maxR:18,
+      variants:{low:"Inclinadas con agarre ligeramente más ancho",mid:"En suelo con manos 1.5x ancho de hombros",high:"En suelo con pausa de 2s en el punto más bajo"},
+      how:["Coloca las manos un poco más abiertas que en la flexión clásica, dedos ligeramente hacia afuera.","Baja sintiendo el estiramiento del pecho sin dejar caer la cadera.","Empuja juntando mentalmente los bíceps hacia el centro."],
+      sci:"Mayor estiramiento bajo carga en el pectoral incrementa la señalización hipertrófica mecánica."}
+  ],
+  espalda:[
+    {id:"g_row",n:"Remo en Casa (Mesa / Mochila)",muscle:"Dorsal Ancho y Romboides",baseKey:"row",ratio:0.8,minR:8,maxR:18,
+      variants:{low:"Remo inclinado a una mano con mochila ligera o banda",mid:"Remo con mochila cargada inclinado a 45°",high:"Remo invertido bajo mesa sólida (cuerpo recto)"},
+      how:["Inclina el torso 45° con espalda recta (o túmbate bajo una mesa firme).","Tira llevando los codos hacia la cadera, juntando los omóplatos al final.","Sostén 1 segundo arriba y baja controlado sin redondear la espalda."],
+      sci:"La tracción horizontal con retracción escapular activa dorsal ancho, trapecio medio y romboides, revirtiendo la postura encorvada."},
+    {id:"g_pike",n:"Flexiones en Pica (Pike Push-Up)",muscle:"Deltoides (Hombros)",baseKey:"push",ratio:0.55,minR:5,maxR:15,
+      variants:{low:"Press de hombros con botellas/banda de pie",mid:"Flexiones en pica con rodillas ligeramente dobladas",high:"Flexiones en pica con pies elevados en silla"},
+      how:["Forma una 'V' invertida con tu cuerpo (cadera arriba).","Baja la coronilla hacia el suelo por delante de tus manos.","Empuja fuerte hacia arriba extendiendo los hombros."],
+      sci:"Simula la biomecánica del press militar vertical, generando alta activación del deltoides anterior y medio sin necesitar barra ni pesas."},
+    {id:"g_ytw",n:"Y-T-W Boca Abajo (Escápulas)",muscle:"Trapecio inferior y Postura",baseKey:"row",ratio:0.9,minR:8,maxR:16,
+      variants:{low:"10 repeticiones suaves sin peso",mid:"12 repeticiones con pausa de 2s arriba",high:"15 repeticiones con botellas de 500 ml"},
+      how:["Acuéstate boca abajo con la frente apoyada en una toalla.","Levanta los brazos formando una 'Y', luego una 'T' y luego una 'W' apretando la espalda alta.","Mantén el cuello largo y los hombros lejos de las orejas."],
+      sci:"Estudios de Ekstrom et al. demuestran que el patrón Y-T-W es de los más efectivos para fortalecer el trapecio inferior y estabilizar la escápula."},
+    {id:"g_lat",n:"Elevaciones Laterales Controladas",muscle:"Deltoides Lateral",baseKey:"row",ratio:0.95,minR:10,maxR:20,
+      variants:{low:"Con botellas de agua de 1L",mid:"Con botellas de 2L o banda elástica",high:"Con mancuernas/mochilas + pausa de 1s arriba"},
+      how:["De pie, sujeta el peso a los lados con codos ligeramente doblados.","Eleva los brazos hasta la altura de los hombros liderando con los codos.","Baja lento en 2–3 segundos sin usar impulso."],
+      sci:"El deltoides lateral responde mejor a series de 12–20 repeticiones controladas con mínima inercia, dando amplitud visual a los hombros."}
+  ],
+  piernas:[
+    {id:"g_sq",n:"Sentadilla Profunda Controlada",muscle:"Cuádriceps y Glúteo",baseKey:"squat",ratio:0.75,minR:8,maxR:25,
+      variants:{low:"Sentadilla a silla (toca y sube con control)",mid:"Sentadilla libre bajando a 90°+",high:"Sentadilla con pausa de 2s abajo o mochila al pecho"},
+      how:["Pies al ancho de hombros, puntas ligeramente hacia afuera.","Empuja la cadera atrás y abajo manteniendo el pecho erguido y talones pegados al suelo.","Sube empujando el piso con toda la planta del pie."],
+      sci:"La sentadilla profunda genera mayor hipertrofia en cuádriceps y glúteo mayor que la media sentadilla (Kubo et al. 2019)."},
+    {id:"g_bulg",n:"Sentadilla Búlgara / Zancada Atrás",muscle:"Glúteo y Cuádriceps Unilateral",baseKey:"squat",ratio:0.45,minR:6,maxR:15,
+      variants:{low:"Zancada estática atrás sujetándose de pared/silla",mid:"Zancada atrás alterna profunda",high:"Sentadilla búlgara (pie trasero apoyado en silla)"},
+      how:["Da un paso largo atrás (o apoya el empeine trasero en una silla).","Baja verticalmente hasta que la rodilla trasera casi toque el suelo.","Sube empujando fuerte con el talón de la pierna delantera."],
+      sci:"El entrenamiento unilateral duplica la carga relativa por pierna sin usar pesas externas y corrige asimetrías musculares (Mausehund et al.)."},
+    {id:"g_bridge",n:"Puente de Glúteo / Hip Thrust",muscle:"Glúteo Mayor e Isquios",baseKey:"squat",ratio:0.85,minR:10,maxR:25,
+      variants:{low:"Puente de glúteo a dos piernas en el suelo",mid:"Puente de glúteo con pausa de 2s arriba",high:"Puente de glúteo a una pierna (unilateral)"},
+      how:["Boca arriba, rodillas dobladas y talones cerca de los glúteos.","Empuja con los talones elevando la cadera hasta alinear hombros, cadera y rodillas.","Aprieta los glúteos arriba 2 segundos sin hiperextender la espalda baja."],
+      sci:"Mediciones EMG (Contreras et al.) muestran que el puente/hip thrust logra la mayor activación pico del glúteo mayor con mínimo estrés lumbar."},
+    {id:"g_calf",n:"Elevación de Talones Unilateral",muscle:"Gemelos y Sóleo",baseKey:"squat",ratio:1.0,minR:12,maxR:25,
+      variants:{low:"A dos piernas en el suelo o escalón",mid:"A una pierna con apoyo ligero en pared",high:"A una pierna en escalón con pausa de 2s abajo"},
+      how:["Apoya la punta del pie en el borde de un escalón o libro grueso.","Baja el talón todo lo que puedas para estirar el gemelo.","Sube explosivo hasta quedar en punta máxima y sostén 1 segundo."],
+      sci:"El estiramiento completo en la parte baja del recorrido potencia la hipertrofia del gastrocnemio (Nunes et al. 2020)."}
+  ],
+  core:[
+    {id:"g_plank",n:"Plancha RKC (Retroversión Pélvica)",muscle:"Core Profundo y Transverso",baseKey:"plank",ratio:0.8,minR:20,maxR:60,unit:"seg",
+      variants:{low:"Plancha inclinada (antebrazos sobre cama/silla)",mid:"Plancha clásica en antebrazos",high:"Plancha RKC apretando glúteos y abdomen al máximo"},
+      how:["Apoya antebrazos bajo los hombros y extiende las piernas.","Mete el ombligo hacia adentro y aprieta los glúteos para evitar que la cintura se hunda.","Respira corto y constante durante los segundos indicados."],
+      sci:"Stuart McGill demostró que la plancha isométrica con tensión abdominal activa protege los discos lumbares mejor que cientos de abdominales repetitivos."},
+    {id:"g_deadbug",n:"Dead Bug (Bicho Muerto)",muscle:"Transverso y Estabilidad",baseKey:"plank",ratio:0.35,minR:8,maxR:18,
+      variants:{low:"Alternando solo piernas (brazos quietos arriba)",mid:"Brazo y pierna contrarios alternados",high:"Movimiento lento de 3s manteniendo lumbar pegada"},
+      how:["Boca arriba, brazos apuntando al techo y rodillas dobladas a 90°.","Pega la espalda baja al suelo (cero hueco lumbar).","Extiende brazo derecho y pierna izquierda sin despegar la lumbar, vuelve y alterna."],
+      sci:"Parte del 'McGill Big 3', entrena la coordinación anti-extensión del core profundo, clave para abdomen plano y espalda sana."},
+    {id:"g_bike",n:"Crunch Bicicleta Controlado",muscle:"Oblicuos y Recto Abdominal",baseKey:"squat",ratio:0.7,minR:10,maxR:24,
+      variants:{low:"Ritmo lento tocando rodilla con mano contraria",mid:"Codo hacia rodilla contraria con pausa",high:"Piernas bajas extendidas + giro completo de torso"},
+      how:["Manos detrás de las orejas (sin jalar el cuello).","Gira el torso llevando el hombro hacia la rodilla contraria mientras extiendes la otra pierna.","Hazlo lento y controlado; la velocidad quita trabajo al abdomen."],
+      sci:"El estudio biomecánico de la Universidad de San Diego (ACE) posicionó al crunch bicicleta como #1 en activación combinada de recto abdominal y oblicuos."},
+    {id:"g_legraise",n:"Elevación de Piernas Controlada",muscle:"Abdomen Inferior",baseKey:"push",ratio:0.75,minR:6,maxR:16,
+      variants:{low:"Rodillas flexionadas al pecho (Reverse Crunch)",mid:"Piernas semi-rectas subiendo a 90°",high:"Piernas rectas bajando hasta 10 cm del suelo sin arquear"},
+      how:["Boca arriba, manos bajo los glúteos para cuidar la zona lumbar.","Sube las piernas juntas exhalando y baja lento sin que la espalda baja se despegue.","Detén la bajada justo antes de perder tensión en el abdomen."],
+      sci:"El control excéntrico al bajar las piernas exige máxima tensión de la porción inferior del recto abdominal."}
+  ],
+  completo:[
+    {id:"g_full_push",n:"Flexiones Adaptadas",muscle:"Empuje · Pecho y Tríceps",baseKey:"push",ratio:0.7,minR:6,maxR:20,
+      variants:{low:"Flexiones inclinadas en mesa/cama",mid:"Flexiones estándar en el suelo",high:"Flexiones con tempo 3s de bajada o declinadas"},
+      how:["Cuerpo en línea recta, codos a 45° del torso.","Baja controlado hasta casi tocar el suelo y empuja firme."],
+      sci:"Patrón horizontal de empuje que activa pectoral, deltoides anterior y tríceps en un solo movimiento compuesto."},
+    {id:"g_full_row",n:"Remo con Mochila / Mesa",muscle:"Tracción · Espalda y Bíceps",baseKey:"row",ratio:0.8,minR:8,maxR:18,
+      variants:{low:"Remo con mochila ligera a una mano",mid:"Remo inclinado con mochila cargada",high:"Remo invertido bajo mesa firme"},
+      how:["Espalda recta, tira de los codos hacia atrás juntando escápulas.","Sostén 1s arriba y baja lento."],
+      sci:"Equilibra los empujes fortaleciendo la cadena posterior y mejorando la postura diaria."},
+    {id:"g_full_sq",n:"Sentadilla / Búlgara",muscle:"Pierna · Cuádriceps y Glúteo",baseKey:"squat",ratio:0.7,minR:8,maxR:22,
+      variants:{low:"Sentadilla a silla controlada",mid:"Sentadilla profunda libre",high:"Sentadilla búlgara unilateral"},
+      how:["Pecho erguido, cadera atrás, talones pegados al suelo.","Baja profundo y sube empujando con fuerza."],
+      sci:"Movimiento rey de tren inferior que eleva el gasto calórico y la fuerza funcional."},
+    {id:"g_full_bridge",n:"Puente de Glúteo",muscle:"Cadera · Glúteo e Isquios",baseKey:"squat",ratio:0.85,minR:10,maxR:22,
+      variants:{low:"Puente a dos piernas",mid:"Puente con pausa de 2s arriba",high:"Puente a una pierna"},
+      how:["Talones cerca del cuerpo, eleva la cadera y aprieta glúteos arriba 2s.","Evita arquear la zona lumbar."],
+      sci:"Activa la cadena posterior sin carga espinal, protegiendo rodillas y espalda baja."},
+    {id:"g_full_plank",n:"Plancha RKC",muscle:"Core · Estabilidad Total",baseKey:"plank",ratio:0.8,minR:20,maxR:55,unit:"seg",
+      variants:{low:"Plancha inclinada en superficie alta",mid:"Plancha estándar en antebrazos",high:"Plancha RKC con máxima tensión"},
+      how:["Antebrazos bajo hombros, abdomen y glúteos apretados al 100%.","Mantén la respiración fluida durante el tiempo marcado."],
+      sci:"Estabiliza toda la columna vertebral y transfiere fuerza entre tren superior e inferior."}
+  ]
+};
+
+let GYM_TAB="entrenar";
+let GYM_CHRONO={sec:0,run:false,iv:null,restLeft:0,restIv:null};
+function getGymData(){
+  const d=store.get("g30_gym",{focuses:["completo"],equip:"body",reps:{push:10,squat:15,plank:30,row:8},calibrated:false,editing:false,sessionChecks:{},history:[],weeklyPlan:null});
+  if(!Array.isArray(d.focuses)||!d.focuses.length){ d.focuses=[d.focus||"completo"]; }
+  return d;
+}
+function saveGymData(g){ store.set("g30_gym",g); fbSync(); }
+
+function buildGymPlan(g){
+  const p=profile()||{weight:65,height:170,age:24,gender:"hombre",goal:"salud"};
+  const w=parseFloat(p.weight)||65, h=parseFloat(p.height)||170;
+  const bmi=w/((h/100)*(h/100));
+  const r=g.reps||{push:10,squat:15,plank:30,row:8};
+  const score=(Number(r.push)||0)+(Number(r.squat)||0)*0.7+(Number(r.row)||0)+(Number(r.plank)||0)*0.3;
+  let lvl="intermedio", lvlLabel="Intermedio";
+  if(score<25 || bmi>=29 || (Number(r.push)||0)<6){ lvl="principiante"; lvlLabel="Principiante (Progresivo)"; }
+  else if(score>=60 && bmi<27){ lvl="avanzado"; lvlLabel="Avanzado"; }
+
+  const goal=p.goal||"salud";
+  const sets = lvl==="principiante" ? 3 : (goal==="volumen"||lvl==="avanzado" ? 4 : 3);
+  const restSec = goal==="define" ? 45 : (goal==="volumen" ? 75 : 60);
+  const zones=(g.focuses&&g.focuses.length)?g.focuses:["completo"];
+  let rawList=[];
+  if(zones.length===1){
+    rawList=[...(GYM_DB[zones[0]]||GYM_DB.completo)];
+  }else{
+    const perZone=zones.length>=3?2:3;
+    zones.forEach(z=>{
+      (GYM_DB[z]||[]).slice(0,perZone).forEach(ex=>rawList.push(ex));
+    });
+    rawList=rawList.slice(0,6);
+  }
+  const exercises=rawList.map(ex=>{
+    const rawMax=Number(r[ex.baseKey])||10;
+    const calc=Math.round(rawMax*ex.ratio);
+    const target=Math.max(ex.minR, Math.min(ex.maxR, calc));
+    const variant=lvl==="principiante"?ex.variants.low:(lvl==="avanzado"?ex.variants.high:ex.variants.mid);
+    return {...ex, sets, target, unit:ex.unit||"reps", restSec, variant};
+  });
+  return {bmi:bmi.toFixed(1), w, lvl, lvlLabel, sets, restSec, goal, zones, exercises};
+}
+
+function renderWeeklyPlanTab(g){
+  const wp=g.weeklyPlan;
+  const p=profile()||{goal:"salud"};
+  const dList=[[1,"Lunes"],[2,"Martes"],[3,"Miércoles"],[4,"Jueves"],[5,"Viernes"],[6,"Sábado"],[0,"Domingo"]];
+  const zOpts=[
+    ["descanso","😴 Descanso activo"],
+    ["brazos","💪 Brazos"],
+    ["pecho","💥 Pecho"],
+    ["espalda","🔱 Espalda y Hombros"],
+    ["piernas","🦵 Piernas y Glúteos"],
+    ["core","🔥 Abdomen y Core"],
+    ["completo","⚡ Cuerpo Completo"]
+  ];
+  const now=Date.now();
+  const locked=!!(wp && wp.lockedUntil && now<wp.lockedUntil);
+  const daysLeft=locked?Math.max(1,Math.ceil((wp.lockedUntil-now)/(24*3600*1000))):0;
+  const draft=(wp && wp.days)?{...wp.days}:{1:"pecho",2:"espalda",3:"piernas",4:"brazos",5:"core",6:"descanso",0:"descanso"};
+  const draftTime=(wp && wp.time)||"17:00";
+
+  let out=`<div class="card">
+    <h3>📅 Tu Plan Semanal de Gym en Casa</h3>
+    <div style="font-size:12.5px;color:var(--ink2);line-height:1.5">Organiza qué entrenas cada día y a qué hora. Los días activos aparecerán en <b>Hoy</b> como una <b>🌈 Misión Arcoíris</b> que se marca sola cuando terminas tu rutina aquí.</div>
+    ${locked?`<div class="note" style="margin-top:10px">🔒 <b>Plan semanal bloqueado por constancia:</b> podrás editarlo de nuevo en <b>${daysLeft} día${daysLeft===1?"":"s"}</b> (se edita 1 vez por semana).</div>`:""}
+    <div style="margin-top:12px">
+      <label style="font-size:12px;font-weight:800;color:var(--ink);display:block;margin-bottom:5px">🕒 Hora preferida para entrenar</label>
+      <input type="time" id="wpTimeInput" class="wiz-input" style="padding:10px 12px" value="${draftTime}" ${locked?"disabled":""}>
+    </div>
+    ${!locked?`<button class="wiz-btn ghost" id="wpAutoBtn" style="margin-top:10px">✨ Auto-armar plan semanal según mi meta</button>`:""}
+    <div style="margin-top:12px">
+      ${dList.map(([dNum,dName])=>`<div class="wp-day-row">
+        <span class="wp-day-lbl">${dName.slice(0,3)}</span>
+        <select class="wp-day-sel" data-wpday="${dNum}" ${locked?"disabled":""}>
+          ${zOpts.map(([zv,zl])=>`<option value="${zv}" ${draft[String(dNum)]===zv?"selected":""}>${zl}</option>`).join("")}
+        </select>
+      </div>`).join("")}
+    </div>
+    ${!locked?`<button class="wiz-btn" id="wpSaveBtn" style="margin-top:14px">💾 Guardar Plan Semanal y activar Misión Arcoíris</button>`:""}
+  </div>`;
+  return {out, locked, p};
+}
+
+
+function gymWindowStatus(wp){
+  if(!wp || !wp.days) return {state:"none"};
+  const dow=new Date().getDay();
+  const z=wp.days[String(dow)];
+  if(!z || z==="descanso") return {state:"rest"};
+  const [hh,mm]=(wp.time||"17:00").split(":").map(Number);
+  const start=new Date();
+  start.setHours(isNaN(hh)?17:hh, isNaN(mm)?0:mm, 0, 0);
+  const startMs=start.getTime();
+  const endMs=startMs + 5*3600*1000;
+  const now=Date.now();
+  const fmtHMS=ms=>{
+    const s=Math.max(0,Math.floor(ms/1000));
+    const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    return `${h}h ${String(m).padStart(2,"0")}m ${String(sec).padStart(2,"0")}s`;
+  };
+  if(now<startMs) return {state:"upcoming",zone:z,time:wp.time||"17:00",leftMs:startMs-now,leftTxt:fmtHMS(startMs-now),startMs,endMs};
+  if(now<=endMs) return {state:"active",zone:z,time:wp.time||"17:00",leftMs:endMs-now,leftTxt:fmtHMS(endMs-now),startMs,endMs};
+  return {state:"expired",zone:z,time:wp.time||"17:00",leftMs:0,leftTxt:"0h 00m 00s",startMs,endMs};
+}
+let _gymNotifiedToday="";
+function checkGymStartupAlert(){
+  const today=todayISO();
+  if(_gymNotifiedToday===today) return;
+  const gd=store.get("g30_gym",null);
+  const wp=gd && gd.weeklyPlan;
+  const w=gymWindowStatus(wp);
+  const dd=dayData();
+  if(w.state==="active" && !(dd.items && dd.items.gym_weekly)){
+    _gymNotifiedToday=today;
+    setTimeout(()=>{
+      SFX.bonus();
+      showToast(`🌈 ¡Ya está habilitada tu rutina de Gym hoy! Tienes ${w.leftTxt} para completarla`, 5200);
+    }, 650);
+  }
+}
+
+function viewGym(){
+  const g=getGymData();
+  const today=todayISO();
+  const dow=new Date().getDay();
+  const todayCount=(Array.isArray(g.history)?g.history.filter(h=>h.date===today).length:0);
+  const maxSessions=4;
+  const limitReached=todayCount>=maxSessions;
+  const wp=g.weeklyPlan;
+  const dNames=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+  const zShort={descanso:"Descanso",brazos:"Brazos",pecho:"Pecho",espalda:"Espalda",piernas:"Piernas",core:"Core",completo:"Completo"};
+
+  const inSetupOrPlan=(!g.calibrated || g.editing || !wp) && !g.forceFree;
+  const cornerIsBackToPlan=!!(g.forceFree || (g.editing && !g.editingPlan && wp));
+  const cornerLabel=cornerIsBackToPlan?"📅 Plan Semanal":"⚡ Entrenar Hoy";
+  let html=`<div class="rank-top-bar" style="margin-bottom:2px"><button class="gym-corner-btn" id="cornerFreeGymBtn">${cornerLabel}</button></div><div class="hero plain" style="padding-top:4px"><span class="badge">Entrenamiento Personalizado</span><h1>🏋️ <span class="g">Gym en Casa</span></h1><p>Tu plan semanal con ventana de 5h, cronómetro y progresión científica</p></div>`;
+
+  // PASO INICIAL: Si nunca ha calibrado repeticiones O nunca ha creado su plan semanal (salvo que toque Entrenar Hoy en la esquina)
+  if(inSetupOrPlan){
+    const wpInfo=renderWeeklyPlanTab(g);
+    html+=`<div class="card">
+      <h3>📊 1. ¿Cuántas repeticiones haces hoy?</h3>
+      <div style="font-size:12.5px;color:var(--muted)">Con esto calculamos tu nivel inicial y te ayudamos a subir progresivamente</div>
+      <div class="gym-rep-grid">
+        <div class="gym-rep-box"><label>Flexiones seguidas</label><input type="number" id="gRepPush" min="0" max="150" value="${g.reps.push??10}"></div>
+        <div class="gym-rep-box"><label>Sentadillas seguidas</label><input type="number" id="gRepSquat" min="0" max="200" value="${g.reps.squat??15}"></div>
+        <div class="gym-rep-box"><label>Plancha (segundos)</label><input type="number" id="gRepPlank" min="5" max="300" value="${g.reps.plank??30}"></div>
+        <div class="gym-rep-box"><label>Fondos / Remos</label><input type="number" id="gRepRow" min="0" max="150" value="${g.reps.row??8}"></div>
+      </div>
+      <h3>🎒 2. Equipo en casa</h3>
+      <div class="gym-equip-row">
+        ${[["body","🤸 Solo cuerpo"],["dumbbells","🧴 Botellas / Mancuernas"],["bands","➰ Banda elástica"]].map(([id,lb])=>`<button class="gym-eq-btn ${g.equip===id?"sel":""}" data-geq="${id}">${lb}</button>`).join("")}
+      </div>
+    </div>`;
+
+    if((!wp && !g.editing) || g.editingPlan){
+      html+=wpInfo.out.replace("💾 Guardar Plan Semanal y activar Misión Arcoíris","🚀 Guardar todo y activar mi Plan Semanal");
+    }else{
+      html+=`<div class="card">
+        <h3>🎯 Zonas para sesión libre</h3>
+        <div class="gym-focus-grid">
+          ${GYM_FOCUS_OPTIONS.map(o=>`<button class="gym-focus-btn ${g.focuses.includes(o.id)?"sel":""}" data-gfocus="${o.id}">
+            <span class="emo">${o.emo}</span><span><b>${o.t}</b><small>${o.d}</small></span>
+          </button>`).join("")}
+        </div>
+        <button class="wiz-btn" id="saveGymCfgBtn">⚡ Guardar y empezar rutina</button>
+        ${g.calibrated?`<button class="wiz-btn ghost" id="cancelGymCfgBtn">← Volver</button>`:""}
+      </div>`;
+    }
+
+    app.innerHTML=html;
+    const cfb1=document.getElementById("cornerFreeGymBtn");
+    if(cfb1) cfb1.addEventListener("click",()=>{
+      if(cornerIsBackToPlan){ g.editing=false; g.editingPlan=false; g.forceFree=false; }
+      else{ g.calibrated=true; g.editing=false; g.editingPlan=false; g.forceFree=true; }
+      saveGymData(g); SFX.check(); viewGym();
+    });
+    app.querySelectorAll("[data-geq]").forEach(b=>b.addEventListener("click",()=>{ g.equip=b.dataset.geq; saveGymData(g); viewGym(); }));
+    app.querySelectorAll("[data-gfocus]").forEach(b=>b.addEventListener("click",()=>{
+      const id=b.dataset.gfocus;
+      if(id==="completo"){ g.focuses=["completo"]; }
+      else{
+        let arr=g.focuses.filter(x=>x!=="completo");
+        if(arr.includes(id)){ if(arr.length>1) arr=arr.filter(x=>x!==id); }
+        else arr.push(id);
+        g.focuses=arr;
+      }
+      saveGymData(g); viewGym();
+    }));
+
+    const readReps=()=>{
+      g.reps={
+        push:Math.max(0,parseInt(document.getElementById("gRepPush").value,10)||0),
+        squat:Math.max(0,parseInt(document.getElementById("gRepSquat").value,10)||0),
+        plank:Math.max(5,parseInt(document.getElementById("gRepPlank").value,10)||15),
+        row:Math.max(0,parseInt(document.getElementById("gRepRow").value,10)||0)
+      };
+      g.calibrated=true;
+    };
+
+    const autoBtn=document.getElementById("wpAutoBtn");
+    if(autoBtn) autoBtn.addEventListener("click",()=>{
+      const goal=wpInfo.p.goal||"salud";
+      const presets={
+        volumen:{1:"pecho",2:"espalda",3:"piernas",4:"brazos",5:"core",6:"descanso",0:"descanso"},
+        define:{1:"completo",2:"core",3:"piernas",4:"brazos",5:"espalda",6:"descanso",0:"descanso"},
+        salud:{1:"completo",2:"descanso",3:"piernas",4:"descanso",5:"espalda",6:"descanso",0:"descanso"},
+        piel:{1:"espalda",2:"descanso",3:"completo",4:"descanso",5:"core",6:"descanso",0:"descanso"}
+      };
+      const chosen=presets[goal]||presets.salud;
+      app.querySelectorAll("[data-wpday]").forEach(sel=>{ sel.value=chosen[sel.dataset.wpday]||"descanso"; });
+      SFX.check(); showToast("✨ Plan semanal sugerido listo");
+    });
+
+    const saveWpBtn=document.getElementById("wpSaveBtn");
+    if(saveWpBtn) saveWpBtn.addEventListener("click",()=>{
+      readReps();
+      const days={};
+      app.querySelectorAll("[data-wpday]").forEach(sel=>{ days[sel.dataset.wpday]=sel.value; });
+      const tVal=document.getElementById("wpTimeInput").value||"17:00";
+      g.weeklyPlan={days,time:tVal,createdAt:Date.now(),lockedUntil:Date.now()+7*24*3600*1000};
+      const todayZ=days[String(dow)];
+      if(todayZ && todayZ!=="descanso") g.focuses=[todayZ];
+      g.editing=false; g.editingPlan=false; g.forceFree=false;
+      saveGymData(g);
+      SFX.rankUp(); confetti();
+      showToast("🌈 ¡Plan Semanal guardado! Misión Arcoíris activa en Hoy");
+      viewGym();
+    });
+
+    const saveCfgBtn=document.getElementById("saveGymCfgBtn");
+    if(saveCfgBtn) saveCfgBtn.addEventListener("click",()=>{
+      readReps();
+      g.editing=false; g.forceFree=false;
+      saveGymData(g);
+      SFX.bonus(); showToast("✅ Rutina adaptada a tus repeticiones");
+      viewGym();
+    });
+    const cb=document.getElementById("cancelGymCfgBtn");
+    if(cb) cb.addEventListener("click",()=>{ g.editing=false; g.editingPlan=false; g.forceFree=false; saveGymData(g); viewGym(); });
+    return;
+  }
+
+  // VISTA PRINCIPAL DE GYM EN CASA: 1) PLAN SEMANAL CON DÍAS ARCOÍRIS + VENTANA DE 5 HORAS
+  const wSt=wp?gymWindowStatus(wp):{state:"none"};
+  const dd=dayData();
+  const weeklyDone=!!(dd.items && dd.items.gym_weekly);
+  const now=Date.now();
+  const planLocked=!!(wp && wp.lockedUntil && now<wp.lockedUntil);
+  const daysLeft=planLocked?Math.max(1,Math.ceil((wp.lockedUntil-now)/(24*3600*1000))):0;
+  const todayScheduledZ=(wp && wp.days)?(wp.days[String(dow)]||"descanso"):"descanso";
+
+  if(wp && wp.days) html+=`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h3 style="margin:0">📅 Tu Plan Semanal · 🕒 ${wp.time||"17:00"}</h3>
+      ${planLocked?`<span class="chip" style="margin:0">🔒 Edita en ${daysLeft}d</span>`:`<button class="link-btn" id="editWeeklyPlanBtn">✏️ Editar semana</button>`}
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Los días con color arcoíris son tus días activos (ventana de <b>5 horas</b> desde tu hora elegida)</div>
+    <div class="wp-summary-grid">
+      ${[1,2,3,4,5,6,0].map(d=>{
+        const z=wp.days[String(d)]||"descanso";
+        const isAct=z!=="descanso";
+        return `<div class="wp-day-chip ${isAct?"rainbow":""} ${d===dow?"today":""}"><b>${isAct?"🌈 ":""}${dNames[d]}</b><span>${zShort[z]||"Descanso"}</span></div>`;
+      }).join("")}
+    </div>
+  </div>`;
+
+  // Banner de estado de la ventana de 5 horas
+  if(todayScheduledZ!=="descanso"){
+    const cls=weeklyDone?"done":wSt.state;
+    const msg=weeklyDone?"✅ ¡Rutina programada de hoy completada!":(wSt.state==="active"?"🌈 ¡Habilitada ahora! Completa tu rutina dentro de las 5 horas.":(wSt.state==="upcoming"?`🔒 Se habilita hoy a las ${wSt.time}`:`⌛ Ventana de 5h cerrada hoy (era de ${wSt.time} a +5h)`));
+    html+=`<div class="gym-window-banner ${cls}">
+      <div class="gym-win-top">
+        <div>
+          <div style="font-size:11px;opacity:.9;font-weight:700;text-transform:uppercase">Hoy toca · ${zShort[todayScheduledZ]}</div>
+          <div style="font-family:'Sora';font-size:14.5px;font-weight:800;margin-top:2px">${msg}</div>
+        </div>
+        ${!weeklyDone && (wSt.state==="active"||wSt.state==="upcoming")?`<span class="gym-win-timer" id="gymWinTimer">${wSt.leftTxt}</span>`:""}
+      </div>
+      ${!weeklyDone && wSt.state==="active" && !limitReached?`<button class="wiz-btn" id="startScheduledBtn" style="margin-top:10px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)">🚀 Cargar rutina programada (${zShort[todayScheduledZ]})</button>`:""}
+    </div>`;
+  }
+
+  // 2) SESIÓN ACTIVA CON EJERCICIOS, CRONÓMETRO Y RESPALDO CIENTÍFICO
+  const plan=buildGymPlan(g);
+  const focusNames=plan.zones.map(z=>(GYM_FOCUS_OPTIONS.find(o=>o.id===z)||{t:z}).t).join(" + ");
+  const sess=(g.sessionChecks && g.sessionChecks[today])||{};
+
+  html+=`<div class="gym-summary-bar">
+    <div class="gym-summary-top">
+      <div>
+        <div style="font-size:11px;opacity:.85;font-weight:700;text-transform:uppercase;letter-spacing:.7px">Sesión ${Math.min(todayCount+1,4)} de ${maxSessions} hoy</div>
+        <h3>🏋️ ${focusNames}</h3>
+      </div>
+      <button class="gym-edit-btn" id="editGymBtn">⚙️ Reps / Zonas</button>
+    </div>
+    <div class="gym-summary-meta">
+      <span class="gym-pill">📊 ${plan.lvlLabel}</span>
+      <span class="gym-pill">⚖️ ${plan.w} kg · IMC ${plan.bmi}</span>
+      <span class="gym-pill">🔄 ${todayCount}/${maxSessions} hoy</span>
+    </div>
+  </div>`;
+
+  if(limitReached){
+    html+=`<div class="finish-day-card closed">
+      <h4>🏆 ¡Completaste las 4 sesiones máximas de hoy!</h4>
+      <p>Tu cuerpo construye músculo y fuerza mientras descansa. Mañana a las 00:00 se habilitan nuevas sesiones.</p>
+    </div>`;
+  }else{
+    html+=`<div class="gym-warmup">🔥 <b>Calentamiento rápido (2 min):</b> 20 rotaciones de hombros + 15 sentadillas suaves + 30s de movilidad de cadera.</div>`;
+    html+=`<div class="gym-chrono-card">
+      <div class="gym-chrono-left">
+        <b>${GYM_CHRONO.restLeft>0?"⏳ Descanso activo":"⏱️ Cronómetro de sesión"}</b>
+        <div class="gym-chrono-time" id="gymChronoDisp">${GYM_CHRONO.restLeft>0?fmtSec(GYM_CHRONO.restLeft):fmtSec(GYM_CHRONO.sec)}</div>
+      </div>
+      <div class="gym-chrono-btns">
+        <button class="primary" id="gymChronoToggle">${GYM_CHRONO.run?"⏸ Pausar":"▶ Iniciar"}</button>
+        <button id="gymChronoReset">↺</button>
+        <button data-grest="45">45s</button>
+        <button data-grest="60">60s</button>
+        <button data-grest="90">90s</button>
+      </div>
+    </div>`;
+
+    let doneExCount=0;
+    plan.exercises.forEach(ex=>{
+      const exState=sess[ex.id]||{sets:Array(ex.sets).fill(false),reps:ex.target};
+      const setsArr=Array.from({length:ex.sets},(_,idx)=>!!(exState.sets && exState.sets[idx]));
+      const allDone=setsArr.every(Boolean);
+      if(allDone) doneExCount++;
+      const curReps=typeof exState.reps==="number"?exState.reps:ex.target;
+      const isPR=curReps>(Number(g.reps[ex.baseKey])||0);
+      html+=`<div class="gym-ex-card ${allDone?"all-done":""}">
+        <div class="gym-ex-head">
+          <h3>${allDone?"✅ ":""}${ex.n}</h3>
+          <span class="gym-muscle-tag">${ex.muscle}</span>
+        </div>
+        <div class="chips">
+          <span class="chip time">🔁 ${ex.sets} series × ${ex.target} ${ex.unit}</span>
+          <span class="chip dur">⏱️ Descanso ${ex.restSec}s</span>
+          ${isPR?`<span class="chip" style="background:#dcfce7;color:#047857;border-color:#a7f3d0">🔥 ¡Nuevo récord!</span>`:""}
+        </div>
+        <div style="font-size:12.5px;color:var(--violet);font-weight:700;margin-bottom:7px">🎯 Tu variante según peso y nivel: ${ex.variant}</div>
+        <ul class="steps">${ex.how.map(s=>`<li>${s}</li>`).join("")}</ul>
+        <div class="why"><b>🔬 Respaldo científico:</b> ${ex.sci}</div>
+        <div class="gym-sets-row">
+          ${setsArr.map((ok,sIdx)=>`<button class="gym-set-btn ${ok?"done":""}" data-gex="${ex.id}" data-gset="${sIdx}">${ok?"✓ ":""}Serie ${sIdx+1}</button>`).join("")}
+        </div>
+        <div class="gym-rep-logger">
+          <span>Reps reales logradas:</span>
+          <div class="gym-rep-step">
+            <button data-grep="-1" data-gex="${ex.id}">−</button>
+            <b>${curReps}</b>
+            <button data-grep="1" data-gex="${ex.id}">+</button>
+          </div>
+          <button class="quick-timer" style="margin:0;padding:5px 10px" data-grest="${ex.restSec}">⏱️ ${ex.restSec}s</button>
+        </div>
+      </div>`;
+    });
+
+    const xpReward=todayCount===0?35:15;
+    html+=`<div class="finish-day-card">
+      <h4>🏁 Terminar sesión (${todayCount+1} de ${maxSessions} hoy)</h4>
+      <p>Llevas <b>${doneExCount} de ${plan.exercises.length}</b> ejercicios completados. Al finalizar puedes retroceder y entrenar otra zona hasta 4 veces al día.</p>
+      <button class="finish-day-btn" id="finishGymBtn">🔥 Completar sesión y guardar (+${xpReward} XP)</button>
+    </div>`;
+
+    // 3) AL ÚLTIMO: OPCIÓN LIBRE PARA ENTRENAR EN CUALQUIER MOMENTO
+    html+=`<div class="free-session-box">
+      <h3 style="font-family:'Sora';font-size:15px;margin:0 0 4px">⚡ Entrenar Hoy (Sesión libre en cualquier momento)</h3>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Si quieres entrenar otras zonas fuera de tu plan semanal, elígelas aquí abajo:</div>
+      <div class="gym-focus-grid" style="margin:8px 0">
+        ${GYM_FOCUS_OPTIONS.map(o=>`<button class="gym-focus-btn ${g.focuses.includes(o.id)?"sel":""}" data-gfocus-free="${o.id}">
+          <span class="emo">${o.emo}</span><span><b>${o.t}</b><small>${o.d}</small></span>
+        </button>`).join("")}
+      </div>
+    </div>`;
+  }
+
+  app.innerHTML=html;
+  const cfb2=document.getElementById("cornerFreeGymBtn");
+  if(cfb2) cfb2.addEventListener("click",()=>{
+    if(cornerIsBackToPlan){ g.editing=false; g.editingPlan=false; g.forceFree=false; }
+    else{ g.editing=true; g.editingPlan=false; g.forceFree=true; }
+    saveGymData(g); SFX.check(); viewGym(); window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  if(window._gymWinInt) clearInterval(window._gymWinInt);
+  if(todayScheduledZ!=="descanso" && !weeklyDone && (wSt.state==="active"||wSt.state==="upcoming")){
+    window._gymWinInt=setInterval(()=>{
+      const curW=gymWindowStatus(wp);
+      const wt=document.getElementById("gymWinTimer");
+      if(wt) wt.textContent=curW.leftTxt;
+    },1000);
+  }
+
+  const editWpBtn=document.getElementById("editWeeklyPlanBtn");
+  if(editWpBtn) editWpBtn.addEventListener("click",()=>{ g.editing=true; g.editingPlan=true; saveGymData(g); viewGym(); });
+  const startSchBtn=document.getElementById("startScheduledBtn");
+  if(startSchBtn) startSchBtn.addEventListener("click",()=>{
+    g.focuses=[todayScheduledZ];
+    saveGymData(g);
+    SFX.check(); showToast(`🚀 Cargada tu rutina de ${zShort[todayScheduledZ]}`);
+    viewGym();
+  });
+  document.getElementById("editGymBtn").addEventListener("click",()=>{ g.editing=true; g.editingPlan=false; saveGymData(g); viewGym(); });
+
+  app.querySelectorAll("[data-gfocus-free]").forEach(b=>b.addEventListener("click",()=>{
+    const id=b.dataset.gfocusFree;
+    if(id==="completo"){ g.focuses=["completo"]; }
+    else{
+      let arr=g.focuses.filter(x=>x!=="completo");
+      if(arr.includes(id)){ if(arr.length>1) arr=arr.filter(x=>x!==id); }
+      else arr.push(id);
+      g.focuses=arr;
+    }
+    saveGymData(g); SFX.drop(); viewGym();
+  }));
+
+  if(!limitReached){
+    const updateChronoDisp=()=>{
+      const d=document.getElementById("gymChronoDisp");
+      if(d) d.textContent=GYM_CHRONO.restLeft>0?fmtSec(GYM_CHRONO.restLeft):fmtSec(GYM_CHRONO.sec);
+    };
+    document.getElementById("gymChronoToggle").addEventListener("click",()=>{
+      if(GYM_CHRONO.run){ clearInterval(GYM_CHRONO.iv); GYM_CHRONO.run=false; }
+      else{
+        GYM_CHRONO.run=true; clearInterval(GYM_CHRONO.iv);
+        GYM_CHRONO.iv=setInterval(()=>{ GYM_CHRONO.sec++; updateChronoDisp(); },1000);
+      }
+      const tb=document.getElementById("gymChronoToggle");
+      if(tb) tb.textContent=GYM_CHRONO.run?"⏸ Pausar":"▶ Iniciar";
+    });
+    document.getElementById("gymChronoReset").addEventListener("click",()=>{
+      clearInterval(GYM_CHRONO.iv); clearInterval(GYM_CHRONO.restIv);
+      GYM_CHRONO.run=false; GYM_CHRONO.sec=0; GYM_CHRONO.restLeft=0;
+      viewGym();
+    });
+    app.querySelectorAll("[data-grest]").forEach(b=>b.addEventListener("click",()=>{
+      clearInterval(GYM_CHRONO.restIv);
+      GYM_CHRONO.restLeft=+b.dataset.grest;
+      SFX.drop();
+      updateChronoDisp();
+      GYM_CHRONO.restIv=setInterval(()=>{
+        GYM_CHRONO.restLeft--;
+        updateChronoDisp();
+        if(GYM_CHRONO.restLeft<=0){
+          clearInterval(GYM_CHRONO.restIv);
+          GYM_CHRONO.restLeft=0;
+          SFX.bonus(); showToast("⏱️ ¡Descanso terminado! Siguiente serie");
+          updateChronoDisp();
+        }
+      },1000);
+    }));
+
+    app.querySelectorAll("[data-gset]").forEach(b=>b.addEventListener("click",()=>{
+      const exId=b.dataset.gex, sIdx=+b.dataset.gset;
+      const exObj=plan.exercises.find(x=>x.id===exId);
+      g.sessionChecks=g.sessionChecks||{};
+      g.sessionChecks[today]=g.sessionChecks[today]||{};
+      const cur=g.sessionChecks[today][exId]||{sets:Array(exObj.sets).fill(false),reps:exObj.target};
+      cur.sets[sIdx]=!cur.sets[sIdx];
+      g.sessionChecks[today][exId]=cur;
+      saveGymData(g);
+      if(cur.sets[sIdx]){ SFX.check(); spawnXpFloat(b, 5); }
+      else SFX.drop();
+      viewGym();
+    }));
+
+    app.querySelectorAll("[data-grep]").forEach(b=>b.addEventListener("click",()=>{
+      const exId=b.dataset.gex, delta=+b.dataset.grep;
+      const exObj=plan.exercises.find(x=>x.id===exId);
+      g.sessionChecks=g.sessionChecks||{};
+      g.sessionChecks[today]=g.sessionChecks[today]||{};
+      const cur=g.sessionChecks[today][exId]||{sets:Array(exObj.sets).fill(false),reps:exObj.target};
+      cur.reps=Math.max(1,(typeof cur.reps==="number"?cur.reps:exObj.target)+delta);
+      if(exObj.baseKey && cur.reps>(g.reps[exObj.baseKey]||0)){
+        g.reps[exObj.baseKey]=cur.reps;
+      }
+      g.sessionChecks[today][exId]=cur;
+      saveGymData(g);
+      SFX.drop();
+      viewGym();
+    }));
+
+    const finBtn=document.getElementById("finishGymBtn");
+    if(finBtn) finBtn.addEventListener("click",()=>{
+      if(todayCount>=maxSessions) return;
+      let totalSets=0, totalReps=0;
+      plan.exercises.forEach(ex=>{
+        const st=sess[ex.id];
+        const doneS=st&&Array.isArray(st.sets)?st.sets.filter(Boolean).length:ex.sets;
+        const repV=st&&typeof st.reps==="number"?st.reps:ex.target;
+        totalSets+=doneS;
+        totalReps+=doneS*repV;
+      });
+      g.history=Array.isArray(g.history)?g.history:[];
+      g.history.push({date:today,focuses:[...plan.zones],totalSets,totalReps,at:Date.now()});
+      if(g.sessionChecks) delete g.sessionChecks[today];
+      saveGymData(g);
+      const dd=dayData();
+      const curW=gymWindowStatus(wp);
+      if(!dd.items.tr1 && checklistItems().some(x=>x.id==="tr1")) dd.items.tr1=true;
+      if(curW.state==="active" && !dd.items.gym_weekly){
+        dd.items.gym_weekly=true;
+        showToast("🌈 ¡Misión Arcoíris de Hoy completada automáticamente!");
+      }
+      saveDayData(dd);
+      refreshTodayDone(dd);
+      addXP(todayCount===0?35:15,"Sesión Gym en Casa");
+      SFX.rankUp(); confetti(); fireBurst();
+      viewGym();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  }
+}
 function viewRutinas(){
-  const sub=RUTINA_SUB||"facial";
+  const sub=(RUTINA_SUB==="facial"||RUTINA_SUB==="postura"||RUTINA_SUB==="habitos")?RUTINA_SUB:"facial";
   const titles={
     facial:["🧴","Facial y Piel","Rutinas AM y PM paso a paso"],
     postura:["🧍","Postura y Columna","Movilidad, descompresión y cuello recto"],
-    fuerza:["💪","Fuerza en Casa","Entrenamiento progresivo sin gimnasio"]
+    habitos:["🥗","Hábitos y Alimentos","6 pilares diarios y guía de alimentación"]
   }[sub];
   let html=`<div class="hero plain"><span class="badge">Centro de Rutinas</span><h1>${titles[0]} <span class="g">${titles[1]}</span></h1><p>${titles[2]}</p></div>`;
   html+=`<div class="seg-tabs">
     <button data-sub="facial" class="${sub==="facial"?"active":""}">🧴 Facial</button>
     <button data-sub="postura" class="${sub==="postura"?"active":""}">🧍 Postura</button>
-    <button data-sub="fuerza" class="${sub==="fuerza"?"active":""}">💪 Fuerza</button>
+    <button data-sub="habitos" class="${sub==="habitos"?"active":""}">🥗 Hábitos</button>
   </div>`;
   if(sub==="facial") html+=viewFacial(true);
   else if(sub==="postura") html+=viewPostura(true);
-  else html+=viewFuerza(true);
+  else html+=viewHabitos(true);
   app.innerHTML=html;
   app.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>{
     RUTINA_SUB=b.dataset.sub; viewRutinas(); window.scrollTo({top:0,behavior:"smooth"});
@@ -4208,7 +5358,7 @@ function wizWelcome(){ return `
   <div class="tiny-note">🔒 Personaliza tu plan primero; luego podrás iniciar sesión para guardar en la nube y entrar al Ranking.</div>
  </div>`; }
 function wizLogin(){
-  const panel = (!IS_FILE && FB && FB.ready) ? fbAuthPanel() : localPanel();
+  const panel = (!IS_FILE && FIREBASE_CONFIG.apiKey && !(FB && FB.failed)) ? fbAuthPanel() : localPanel();
   return `<div class="wiz-welcome" style="justify-content:flex-start;padding-top:16px">
     ${panel}
     <button class="wiz-btn ghost" data-act="back-welcome">← Volver al inicio</button>
@@ -4306,6 +5456,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
 window.addEventListener("hashchange",()=>{ render(); window.scrollTo({top:0,behavior:"smooth"}); });
 fbInit();
 render();
+checkGymStartupAlert();
 setupLocalNotifications(false);
 
 if(!IS_FILE && 'serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
